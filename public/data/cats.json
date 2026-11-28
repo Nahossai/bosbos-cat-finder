@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-27T21:45:20.345845",
-  "updated_at_calgary": "Nov 27, 2026, 03:45 PM CST",
+  "updated_at": "2026-11-28T20:41:03.310216",
+  "updated_at_calgary": "Nov 28, 2026, 02:41 PM CST",
   "timezone": "America/Edmonton",
-  "total_candidates": 13,
+  "total_candidates": 11,
   "target_criteria": {
     "name": "Bosbos",
     "sex": "Female",
@@ -21,9 +21,9 @@
       "age_weeks": 8.7,
       "breed": "DSH",
       "personality": "Available for Adoption",
-      "image_url": "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b073b3f42786096f591295b_08260c7f-8c49-41df-88a9-3fb21240aaff.png",
+      "image_url": "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b0a12ddc70d3bc4b10f6632_Slide2.jpg",
       "images": [
-        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b073b3f42786096f591295b_08260c7f-8c49-41df-88a9-3fb21240aaff.png",
+        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b0a12ddc70d3bc4b10f6632_Slide2.jpg",
         "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b072e6a59f27248ae6cf574_3f4389f5-7302-498a-ac5e-1576ebc937a5.jpg",
         "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b072e6eb9b8c3c6c5aa093f_6028dcfd-4d76-4446-99cb-b4326b05367c.jpg"
       ],
@@ -32,52 +32,17 @@
       "bosbos_score": 98,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
-        "adorable",
-        "gentle",
+        "little",
         "sweet",
-        "little"
+        "gentle",
+        "adorable"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-11-27T21:45:20.332289",
+      "last_seen": "2026-11-28T20:41:03.296959",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 3
-    },
-    {
-      "id": "cochrane_oreo",
-      "name": "Oreo",
-      "shelter": "Cochrane & Area Humane Society",
-      "shelter_location": "Cochrane, AB (West Calgary commuter area)",
-      "shelter_phone": "(403) 932-2072",
-      "sex": "Female",
-      "age_str": "2 Months",
-      "age_weeks": 8.7,
-      "breed": "DSH",
-      "personality": "Available for Adoption",
-      "image_url": "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b073db1dd6b122853f75326_f2727a65-8e89-4c27-85e0-56c116acf483.png",
-      "images": [
-        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b073db1dd6b122853f75326_f2727a65-8e89-4c27-85e0-56c116acf483.png",
-        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b073db6ff28df65a85bf634_8b1f49c1-6160-4c4b-9a23-621c5ff81488.png"
-      ],
-      "bio": "Meet Oreo! Meet Oreo, an adorable two-month-old calico with beautiful markings and the sweetest little face! This little lady is just beginning her adventures in life and has a whole world of toys, cozy nap spots, and new experiences waiting to be discovered. With plenty of playtime, gentle socialization, and love, Oreo will have the opportunity to grow into a confident and happy companion. Could this colourful little cutie be the missing ingredient in your family? I may be able to live with other dogs and/or cats. I may be able to live with children. Email the filled-out adoption form to: adoption@cochranehumane.ca \u200d",
-      "adoption_url": "https://www.cochranehumane.ca/animals/oreo",
-      "bosbos_score": 90,
-      "color_category": "Pastel / Calico / Light Mix",
-      "cute_tags": [
-        "gentle",
-        "sweetest",
-        "adorable",
-        "sweet",
-        "cozy",
-        "little"
-      ],
-      "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-11-27T21:45:20.332289",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 2
     },
     {
       "id": "meow_14801",
@@ -99,50 +64,16 @@
       "bosbos_score": 90,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
+        "purr",
         "gentle",
-        "sweetest",
-        "sweet",
-        "purring",
         "little",
-        "soft"
+        "sweet",
+        "soft",
+        "purring"
       ],
       "first_seen": "2026-11-27T21:45:20.332289",
-      "last_seen": "2026-11-27T21:45:20.332289",
-      "is_new_today": true,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 1
-    },
-    {
-      "id": "meow_14811",
-      "name": "Sugar Pie",
-      "shelter": "MEOW Foundation",
-      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
-      "shelter_phone": "(403) 230-6033",
-      "sex": "Female",
-      "age_str": "14 weeks",
-      "age_weeks": 14.0,
-      "breed": "Domestic Shorthair / Rescue Mix",
-      "personality": "Kitten",
-      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14811",
-      "images": [
-        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14811"
-      ],
-      "bio": "*I am in a foster home. Meet Sugar Pie: Sweet as Sugar, Twice as Spicy! Female | Grey-and-white tabby | Chief Executive of Cuteness Some kittens need time to come out of their shells. Sugar Pie would like to know what shell you're talking about and whether there are treats inside. This ridiculously adorable grey-and-white tabby girl is exactly as sweet as her name suggests, but don't let all that sugar fool you. She's got confidence to spare, personality for days, and absolutely no intention of hiding her fabulous self from the world. Sugar Pie approaches life with the cheerful certainty that everything is wonderful, everyone is a potential friend, and every interesting situation deserves her immediate involvement. She's cute, she knows it, and frankly, she's not wrong. Her greatest weakness? Temptations. The crunchy little treats, that is, although we suspect she's responsible for quite a few temptations herself. Open a bag and you've got her undivided attention. Whether that attention lasts after the treats are gone is between you and Sugarpie. She's the perfect little combination of sweetness, confidence, and playful charm. No complicated introductions, no elaborate courtship. Sugarpie is ready to make herself right at home and bring a generous helping of joy to your everyday life. Warning: May cause excessive smiling, spontaneous baby talk, and an inexplicable increase in your Temptations budget. Sugar Pie is ready to sweeten your life. Are you ready for a little extra sugar? Littermates: Snowflake, Sleighbell",
-      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14811",
-      "bosbos_score": 90,
-      "color_category": "Bright White / Cream / Point",
-      "cute_tags": [
-        "adorable",
-        "sweet",
-        "cute",
-        "playful",
-        "little",
-        "baby"
-      ],
-      "first_seen": "2026-11-27T21:45:20.332289",
-      "last_seen": "2026-11-27T21:45:20.332289",
-      "is_new_today": true,
+      "last_seen": "2026-11-28T20:41:03.296959",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1
@@ -172,7 +103,7 @@
         "cuddle"
       ],
       "first_seen": "2026-11-18T21:02:19.105897",
-      "last_seen": "2026-11-27T21:45:20.332289",
+      "last_seen": "2026-11-28T20:41:03.296959",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -202,7 +133,7 @@
         "cute"
       ],
       "first_seen": "2026-11-18T21:02:19.105897",
-      "last_seen": "2026-11-27T21:45:20.332289",
+      "last_seen": "2026-11-28T20:41:03.296959",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -232,7 +163,7 @@
         "playful"
       ],
       "first_seen": "2026-11-18T21:02:19.105897",
-      "last_seen": "2026-11-27T21:45:20.332289",
+      "last_seen": "2026-11-28T20:41:03.296959",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -260,15 +191,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
+        "purr",
         "gentle",
-        "adorable",
-        "sweet",
-        "purring",
         "little",
-        "purr"
+        "sweet",
+        "adorable",
+        "purring"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-11-27T21:45:20.332289",
+      "last_seen": "2026-11-28T20:41:03.296959",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -301,14 +232,14 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "purring",
+        "purr",
         "playful",
         "little",
-        "purr"
+        "sweet",
+        "purring"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-11-27T21:45:20.332289",
+      "last_seen": "2026-11-28T20:41:03.296959",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -337,13 +268,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "loving",
-        "adorable",
+        "little",
         "sweet",
-        "little"
+        "adorable",
+        "loving"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-11-27T21:45:20.332289",
+      "last_seen": "2026-11-28T20:41:03.296959",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -369,12 +300,12 @@
       "bosbos_score": 56,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
+        "little",
         "sweet",
-        "little"
+        "gentle"
       ],
       "first_seen": "2026-11-20T20:52:57.902123",
-      "last_seen": "2026-11-27T21:45:20.332289",
+      "last_seen": "2026-11-28T20:41:03.296959",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -405,11 +336,11 @@
       "bosbos_score": 54,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
-        "sweet"
+        "sweet",
+        "gentle"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-11-27T21:45:20.332289",
+      "last_seen": "2026-11-28T20:41:03.296959",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -428,23 +359,22 @@
       "personality": "Available for Adoption",
       "image_url": "https://g.petango.com/photos/1997/5a464be1-80fe-42e5-951c-a243bdd5f1f2.jpg",
       "images": [
-        "https://g.petango.com/photos/1997/5a464be1-80fe-42e5-951c-a243bdd5f1f2.jpg",
-        "https://g.petango.com/photos/1997/82684af6-c348-4cb7-a8f2-a3b546ce7d03.jpg"
+        "https://g.petango.com/photos/1997/5a464be1-80fe-42e5-951c-a243bdd5f1f2.jpg"
       ],
       "bio": "Meet Nanner - the tiny bundle of love and energy that will keep you entertained and on your feet! This little one came in with a group and has had a good time romping around with her siblings, buy is now looking to step out and find her forever home! Kittens need a lot of exercise, mental stimulation, attention and affection and lots of playtime in between their naps! Come see Nanner and find out if she is your new fuzzy family member!",
       "adoption_url": "https://www.calgaryhumane.ca/adopt/cats/?id=2000512307",
       "bosbos_score": 54,
       "color_category": "Standard",
       "cute_tags": [
-        "tiny",
-        "little"
+        "little",
+        "tiny"
       ],
       "first_seen": "2026-11-27T21:45:20.332289",
-      "last_seen": "2026-11-27T21:45:20.332289",
-      "is_new_today": true,
+      "last_seen": "2026-11-28T20:41:03.296959",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 2
+      "photos_count": 1
     }
   ]
 }

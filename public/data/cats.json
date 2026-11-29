@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-28T20:41:03.310216",
-  "updated_at_calgary": "Nov 28, 2026, 02:41 PM CST",
+  "updated_at": "2026-11-29T21:04:05.874858",
+  "updated_at_calgary": "Nov 29, 2026, 03:04 PM CST",
   "timezone": "America/Edmonton",
-  "total_candidates": 11,
+  "total_candidates": 10,
   "target_criteria": {
     "name": "Bosbos",
     "sex": "Female",
@@ -32,13 +32,13 @@
       "bosbos_score": 98,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
-        "little",
-        "sweet",
         "gentle",
-        "adorable"
+        "sweet",
+        "adorable",
+        "little"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-11-28T20:41:03.296959",
+      "last_seen": "2026-11-29T21:04:05.865881",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -64,50 +64,19 @@
       "bosbos_score": 90,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
-        "purr",
-        "gentle",
-        "little",
         "sweet",
-        "soft",
-        "purring"
+        "little",
+        "purr",
+        "purring",
+        "gentle",
+        "soft"
       ],
       "first_seen": "2026-11-27T21:45:20.332289",
-      "last_seen": "2026-11-28T20:41:03.296959",
+      "last_seen": "2026-11-29T21:04:05.865881",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1
-    },
-    {
-      "id": "meow_14736",
-      "name": "West",
-      "shelter": "MEOW Foundation",
-      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
-      "shelter_phone": "(403) 230-6033",
-      "sex": "Female",
-      "age_str": "14 weeks",
-      "age_weeks": 14.0,
-      "breed": "Domestic Shorthair / Rescue Mix",
-      "personality": "Kitten",
-      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14736",
-      "images": [
-        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14736",
-        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14736&seq=2"
-      ],
-      "bio": "*I am in a Foster Home. West is a white kitten with a black tail. Even though she is the littlest kitten in this family, done be fooled, she is the biggest cuddler. Are you a fan of cuddles? Apply today! Littermates: North, South, East",
-      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14736",
-      "bosbos_score": 84,
-      "color_category": "Bright White / Cream / Point",
-      "cute_tags": [
-        "little",
-        "cuddle"
-      ],
-      "first_seen": "2026-11-18T21:02:19.105897",
-      "last_seen": "2026-11-28T20:41:03.296959",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 2
     },
     {
       "id": "meow_14734",
@@ -133,7 +102,7 @@
         "cute"
       ],
       "first_seen": "2026-11-18T21:02:19.105897",
-      "last_seen": "2026-11-28T20:41:03.296959",
+      "last_seen": "2026-11-29T21:04:05.865881",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -163,11 +132,72 @@
         "playful"
       ],
       "first_seen": "2026-11-18T21:02:19.105897",
-      "last_seen": "2026-11-28T20:41:03.296959",
+      "last_seen": "2026-11-29T21:04:05.865881",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 2
+    },
+    {
+      "id": "CLGR-A0963571",
+      "name": "A0963571",
+      "shelter": "City of Calgary Animal Services",
+      "shelter_location": "2201 Portland Street SE, Calgary, AB",
+      "shelter_phone": "(403) 268-2489",
+      "sex": "Female",
+      "age_str": "15 weeks old",
+      "age_weeks": 15.0,
+      "breed": "Domestic Shorthair",
+      "personality": "Available for Adoption",
+      "image_url": "https://24petconnect.com/image/720670328",
+      "images": [
+        "https://24petconnect.com/image/720670328"
+      ],
+      "bio": "I am a spayed female, black and white Domestic Shorthair....",
+      "adoption_url": "https://24petconnect.com/DetailsMain/CLGR/A0963571",
+      "bosbos_score": 80,
+      "color_category": "Bright White / Cream / Point",
+      "cute_tags": [],
+      "first_seen": "2026-11-29T21:04:05.865881",
+      "last_seen": "2026-11-29T21:04:05.865881",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1
+    },
+    {
+      "id": "chs_2000512314",
+      "name": "KC",
+      "shelter": "Calgary Humane Society",
+      "shelter_location": "Calgary, AB (4455 110 Ave SE)",
+      "shelter_phone": "(403) 205-4455",
+      "sex": "Female",
+      "age_str": "2 months",
+      "age_weeks": 8.7,
+      "breed": "Domestic Shorthair",
+      "personality": "Available for Adoption",
+      "image_url": "https://g.petango.com/shared/Photo-Not-Available-cat.gif",
+      "images": [
+        "https://g.petango.com/shared/Photo-Not-Available-cat.gif"
+      ],
+      "bio": "Meet KC! This adorable 2-month-old kitten wears a gorgeous coat of soft grey and warm orange. Equal parts playful explorer and professional cuddle bug, KC loves chasing feather wands before curling up in your lap for a cozy nap. She has a big heart, a tiny purr, and is ready to fill your home with endless love and joy!",
+      "adoption_url": "https://www.calgaryhumane.ca/adopt/cats/?id=2000512314",
+      "bosbos_score": 70,
+      "color_category": "Standard",
+      "cute_tags": [
+        "playful",
+        "purr",
+        "cuddle",
+        "cozy",
+        "tiny",
+        "adorable"
+      ],
+      "first_seen": "2026-11-29T21:04:05.865881",
+      "last_seen": "2026-11-29T21:04:05.865881",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1
     },
     {
       "id": "cochrane_shorty",
@@ -191,15 +221,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "purr",
-        "gentle",
-        "little",
         "sweet",
-        "adorable",
-        "purring"
+        "little",
+        "purr",
+        "purring",
+        "gentle",
+        "adorable"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-11-28T20:41:03.296959",
+      "last_seen": "2026-11-29T21:04:05.865881",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -227,19 +257,19 @@
         "https://static.wixstatic.com/media/84bb29_dc60f455955c482283782151c2377279~mv2.jpg",
         "https://static.wixstatic.com/media/5218b6_6537efb19edc447296ec0226f0e84412~mv2.jpg"
       ],
-      "bio": "Dearest little Dulce is as sweet as her name! Growing more confident daily, she\u2019s actively seeking out pets from her foster mom and purr, purr, purring away. Perpetually playful, she enjoys engaging with her equally sweet siblings, playing with toys and then relaxing by looking out the window. A hearty eater and fully litter box trained, Dulce will delight any calm and patient adoptive home, preferably with one of her purr-ecious sibs.\n\nDulce was born approximately August 2026. She is currently on-preview and will be available for adoption soon.",
+      "bio": "Dearest little Dulce is as sweet as her name! Growing more confident daily, she\u2019s actively seeking out pets from her foster mom and purr, purr, purring away. Perpetually playful, she enjoys engaging with her equally sweet siblings, playing with toys and then relaxing by looking out the window. A hearty eater and fully litter box trained, Dulce will delight any calm and patient adoptive home, preferably with one of her purr-ecious sibs.\n\nDulce was born approximately August 2026.",
       "adoption_url": "https://www.pawsitivematch.org/adoptable-cats-item/dulce",
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "purr",
-        "playful",
-        "little",
         "sweet",
+        "little",
+        "playful",
+        "purr",
         "purring"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-11-28T20:41:03.296959",
+      "last_seen": "2026-11-29T21:04:05.865881",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -268,13 +298,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
         "sweet",
         "adorable",
-        "loving"
+        "loving",
+        "little"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-11-28T20:41:03.296959",
+      "last_seen": "2026-11-29T21:04:05.865881",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -300,77 +330,12 @@
       "bosbos_score": 56,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
+        "gentle",
         "sweet",
-        "gentle"
+        "little"
       ],
       "first_seen": "2026-11-20T20:52:57.902123",
-      "last_seen": "2026-11-28T20:41:03.296959",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 1
-    },
-    {
-      "id": "pmrf-855b85d2-1ad0-400f-b3ef-2e95aa7256c8",
-      "name": "Guacamole",
-      "shelter": "Pawsitive Match Rescue Foundation",
-      "shelter_location": "Calgary, AB",
-      "shelter_phone": "(403) 456-5998",
-      "sex": "Female",
-      "age_str": "3 months old (born August 2026)",
-      "age_weeks": 13.0,
-      "breed": "Domestic Short Hair",
-      "personality": "Available for Adoption",
-      "image_url": "https://static.wixstatic.com/media/84bb29_6536730775a04097893aa1fb133da58f~mv2.jpg",
-      "images": [
-        "https://static.wixstatic.com/media/84bb29_6536730775a04097893aa1fb133da58f~mv2.jpg",
-        "https://static.wixstatic.com/media/84bb29_ddb1937ad42a44e6b3a7f1be395084c6~mv2.jpeg",
-        "https://static.wixstatic.com/media/84bb29_78bebb22bec94622b98eeb23777a46d9~mv2.jpg",
-        "https://static.wixstatic.com/media/84bb29_3c1f1f542581423a928ba252394e421f~mv2.jpeg",
-        "https://static.wixstatic.com/media/84bb29_4d989f6ec4a84352a1684a42c4b2c6e3~mv2.jpg",
-        "https://static.wixstatic.com/media/5218b6_a12c87b3bafe4159a326fcd0b7c2ebb5~mv2.jpg"
-      ],
-      "bio": "Give gentle Guacamole time and his sweetness shines through. Still skittish, however, where new people are concerned, he\u2019s following his siblings\u2019 example and learning to trust his foster mom more. Although he\u2019ll accept pets from her, he\u2019s not yet a lap cat, but he does enjoy looking out the window and playing with toys. Highly food motivated and litter box trained, Guacamole will grow into the Guacamole he was meant to be in a patient home, preferably with one of his sweet siblings.\n\nGuacamole was born approximately August 2026. She is currently on-preview and will be available for adoption soon.",
-      "adoption_url": "https://www.pawsitivematch.org/adoptable-cats-item/guacamole",
-      "bosbos_score": 54,
-      "color_category": "Standard",
-      "cute_tags": [
-        "sweet",
-        "gentle"
-      ],
-      "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-11-28T20:41:03.296959",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 6
-    },
-    {
-      "id": "chs_2000512307",
-      "name": "Nanner",
-      "shelter": "Calgary Humane Society",
-      "shelter_location": "Calgary, AB (4455 110 Ave SE)",
-      "shelter_phone": "(403) 205-4455",
-      "sex": "Female",
-      "age_str": "3 months",
-      "age_weeks": 13.0,
-      "breed": "Domestic Shorthair",
-      "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/photos/1997/5a464be1-80fe-42e5-951c-a243bdd5f1f2.jpg",
-      "images": [
-        "https://g.petango.com/photos/1997/5a464be1-80fe-42e5-951c-a243bdd5f1f2.jpg"
-      ],
-      "bio": "Meet Nanner - the tiny bundle of love and energy that will keep you entertained and on your feet! This little one came in with a group and has had a good time romping around with her siblings, buy is now looking to step out and find her forever home! Kittens need a lot of exercise, mental stimulation, attention and affection and lots of playtime in between their naps! Come see Nanner and find out if she is your new fuzzy family member!",
-      "adoption_url": "https://www.calgaryhumane.ca/adopt/cats/?id=2000512307",
-      "bosbos_score": 54,
-      "color_category": "Standard",
-      "cute_tags": [
-        "little",
-        "tiny"
-      ],
-      "first_seen": "2026-11-27T21:45:20.332289",
-      "last_seen": "2026-11-28T20:41:03.296959",
+      "last_seen": "2026-11-29T21:04:05.865881",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,

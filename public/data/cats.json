@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T11:30:19.934181",
-  "updated_at_calgary": "Dec 02, 2026, 05:30 AM CST",
+  "updated_at": "2026-12-03T15:27:26.004578",
+  "updated_at_calgary": "Dec 03, 2026, 09:27 AM CST",
   "timezone": "America/Edmonton",
   "total_candidates": 9,
   "target_criteria": {
@@ -32,13 +32,13 @@
       "bosbos_score": 98,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
-        "little",
         "sweet",
-        "gentle",
-        "adorable"
+        "adorable",
+        "little",
+        "gentle"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-12-02T11:30:19.902551",
+      "last_seen": "2026-12-03T15:27:25.994933",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -66,8 +66,8 @@
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [],
       "first_seen": "2026-12-02T11:30:19.902551",
-      "last_seen": "2026-12-02T11:30:19.902551",
-      "is_new_today": true,
+      "last_seen": "2026-12-03T15:27:25.994933",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 2
@@ -92,47 +92,15 @@
       "bosbos_score": 90,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
-        "little",
         "sweet",
         "sweetest",
         "soft",
         "purring",
-        "purr"
+        "purr",
+        "gentle"
       ],
       "first_seen": "2026-11-27T21:45:20.332289",
-      "last_seen": "2026-12-02T11:30:19.902551",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 1
-    },
-    {
-      "id": "meow_14700",
-      "name": "Tomeo",
-      "shelter": "MEOW Foundation",
-      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
-      "shelter_phone": "(403) 230-6033",
-      "sex": "Female",
-      "age_str": "16 weeks",
-      "age_weeks": 16.0,
-      "breed": "Domestic Shorthair / Rescue Mix",
-      "personality": "Kitten",
-      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14700",
-      "images": [
-        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14700"
-      ],
-      "bio": "*I am in a foster home. Our little diva has a big personality packed into one tiny kitten. She\u2019s never shy about letting you know what she wants, often with her signature sassy scream for attention. Underneath all that sass, however, is a total sweetheart. Give her a little love and she\u2019ll reward you with the loudest, happiest purrs. She\u2019s full of character, endlessly entertaining, and guaranteed to keep you on your toes. Littermates: Dookie, Splat, Gir, Spock",
-      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14700",
-      "bosbos_score": 83,
-      "color_category": "Bright White / Cream / Point",
-      "cute_tags": [
-        "tiny",
-        "little",
-        "sweet",
-        "purr"
-      ],
-      "first_seen": "2026-12-01T03:24:24.944437",
-      "last_seen": "2026-12-02T11:30:19.902551",
+      "last_seen": "2026-12-03T15:27:25.994933",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -159,11 +127,48 @@
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [],
       "first_seen": "2026-11-29T21:04:05.865881",
-      "last_seen": "2026-12-02T11:30:19.902551",
+      "last_seen": "2026-12-03T15:27:25.994933",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1
+    },
+    {
+      "id": "cochrane_toast",
+      "name": "Toast",
+      "shelter": "Cochrane & Area Humane Society",
+      "shelter_location": "Cochrane, AB (West Calgary commuter area)",
+      "shelter_phone": "(403) 932-2072",
+      "sex": "Female",
+      "age_str": "2 Months",
+      "age_weeks": 8.7,
+      "breed": "DSH",
+      "personality": "Available for Adoption",
+      "image_url": "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b106800ea21d71c7954dbb0_5904cdd5-3b71-4046-9465-b437dee473d5.jpg",
+      "images": [
+        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b106800ea21d71c7954dbb0_5904cdd5-3b71-4046-9465-b437dee473d5.jpg",
+        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b1067f946f7d664f7885316_c3ec19c5-1452-4321-ba32-28fa48f0b299.jpg",
+        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b1067fc07a977b2da1c8c45_3da84d73-d862-4bd8-8cce-441a4e8ae2d9.jpg",
+        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b10680650d73768314fdd39_66cc5109-d81a-4c7e-b11d-4b47e3a31bf6.jpg"
+      ],
+      "bio": "Meet Toast! This gorgeous fluffy black kitten is as sweet as they come. With her beautiful silky coat, adorable face and plenty of kitten charm, she's sure to steal your heart. Whether it's chasing toys, exploring new adventures or curling up for a cozy cuddle, this little one is ready to bring lots of love, laughter and a little mischief into their forever home. I may be able to live with other dogs and/or cats. I may be able to live with children. Email the filled-out adoption form to: adoption@cochranehumane.ca \u200d",
+      "adoption_url": "https://www.cochranehumane.ca/animals/toast",
+      "bosbos_score": 70,
+      "color_category": "Standard",
+      "cute_tags": [
+        "sweet",
+        "cuddle",
+        "fluffy",
+        "adorable",
+        "cozy",
+        "little"
+      ],
+      "first_seen": "2026-12-03T15:27:25.994933",
+      "last_seen": "2026-12-03T15:27:25.994933",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 4
     },
     {
       "id": "cochrane_shorty",
@@ -187,15 +192,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
-        "adorable",
         "sweet",
+        "adorable",
         "purring",
         "purr",
-        "gentle"
+        "gentle",
+        "little"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-02T11:30:19.902551",
+      "last_seen": "2026-12-03T15:27:25.994933",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -224,13 +229,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "loving",
-        "little",
         "sweet",
-        "adorable"
+        "adorable",
+        "loving",
+        "little"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-02T11:30:19.902551",
+      "last_seen": "2026-12-03T15:27:25.994933",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -256,12 +261,12 @@
       "bosbos_score": 56,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
         "sweet",
+        "little",
         "gentle"
       ],
       "first_seen": "2026-11-20T20:52:57.902123",
-      "last_seen": "2026-12-02T11:30:19.902551",
+      "last_seen": "2026-12-03T15:27:25.994933",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -294,14 +299,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
         "sweet",
         "purring",
+        "purr",
         "playful",
-        "purr"
+        "little"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-12-02T11:30:19.902551",
+      "last_seen": "2026-12-03T15:27:25.994933",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,

@@ -43,7 +43,12 @@
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 3
+      "photos_count": 3,
+      "local_images": [
+        "data/photos/dbcff0038957e5a5.jpg",
+        "data/photos/7929558b769d7d99.jpg",
+        "data/photos/efb2f79e76a03a00.jpg"
+      ]
     },
     {
       "id": "cochrane_boulder",
@@ -78,7 +83,12 @@
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 3
+      "photos_count": 3,
+      "local_images": [
+        "data/photos/5382090fe16f8a27.jpg",
+        "data/photos/1409fc0e6ad6bb14.jpg",
+        "data/photos/8e7a4ce02b7a2122.jpg"
+      ]
     },
     {
       "id": "aarcs_a2000499211",
@@ -116,7 +126,14 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 5
+      "photos_count": 5,
+      "local_images": [
+        "data/photos/e259254c23cc4ab8.jpg",
+        "data/photos/75dd0823dd10292a.jpg",
+        "data/photos/b3ca4a90ca9ddc6d.jpg",
+        "data/photos/310dc1d593223bc5.jpg",
+        "data/photos/c5bda77893f4728e.jpg"
+      ]
     },
     {
       "id": "ttt_2000490504",
@@ -150,7 +167,10 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 1
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/463296165fdfe051.jpg"
+      ]
     },
     {
       "id": "ttt_2000490506",
@@ -182,7 +202,10 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 1
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/ffd18ce10e3c3ac2.jpg"
+      ]
     },
     {
       "id": "cochrane_shorty",
@@ -218,7 +241,12 @@
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 3
+      "photos_count": 3,
+      "local_images": [
+        "data/photos/54f5cfa6ad6bde80.jpg",
+        "data/photos/c0e2a74cb76efd96.jpg",
+        "data/photos/6f363409d58d3526.jpg"
+      ]
     },
     {
       "id": "ttt_2000487295",
@@ -255,7 +283,13 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 4
+      "photos_count": 4,
+      "local_images": [
+        "data/photos/4312322e7f8d2bcb.jpg",
+        "data/photos/06e9c453c9410dcb.jpg",
+        "data/photos/74aabe9dd2e84a5f.jpg",
+        "data/photos/9a13bbfcfb6eeb18.jpg"
+      ]
     },
     {
       "id": "ttt_2000487297",
@@ -292,7 +326,13 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 4
+      "photos_count": 4,
+      "local_images": [
+        "data/photos/2483528c172d1046.jpg",
+        "data/photos/24af38b551293c68.jpg",
+        "data/photos/99a4c76d5e829947.jpg",
+        "data/photos/5e9aa51f6d629dda.jpg"
+      ]
     },
     {
       "id": "ttt_2000496999",
@@ -327,7 +367,11 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 2
+      "photos_count": 2,
+      "local_images": [
+        "data/photos/307af90f03c81f41.jpg",
+        "data/photos/9ac8c93fd869ee38.jpg"
+      ]
     },
     {
       "id": "wildrose_ivy",
@@ -356,7 +400,10 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 1
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/b9b650a17968a47d.jpg"
+      ]
     },
     {
       "id": "ttt_2000487301",
@@ -392,7 +439,14 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 5
+      "photos_count": 5,
+      "local_images": [
+        "data/photos/64f9917cb01f30e6.jpg",
+        "data/photos/ab403ee56db5fa82.jpg",
+        "data/photos/9eb1e70428f3d3d9.jpg",
+        "data/photos/fc72d47c74ba4463.jpg",
+        "data/photos/6a2b1eb13d40f5e2.jpg"
+      ]
     },
     {
       "id": "cochrane_taro",
@@ -425,7 +479,12 @@
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 3
+      "photos_count": 3,
+      "local_images": [
+        "data/photos/5582de507f100b73.jpg",
+        "data/photos/11d1338cba1e612b.jpg",
+        "data/photos/a4e413bafaaafd13.jpg"
+      ]
     },
     {
       "id": "aarcs_a2000511209",
@@ -459,7 +518,13 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 4
+      "photos_count": 4,
+      "local_images": [
+        "data/photos/f59c98d742307d1f.jpg",
+        "data/photos/ecdce69cd21211e6.jpg",
+        "data/photos/61168107602828a2.jpg",
+        "data/photos/0de349781687d133.jpg"
+      ]
     },
     {
       "id": "meow_14844",
@@ -492,7 +557,10 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 1
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/d72e2a0646815e38.jpg"
+      ]
     },
     {
       "id": "furball_71718e2f_17ca_48ea_b06a_e1619cabe353",
@@ -527,7 +595,11 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 2
+      "photos_count": 2,
+      "local_images": [
+        "data/photos/0f46336b1157dc21.jpg",
+        "data/photos/e6a01285d9c1b9a9.jpg"
+      ]
     },
     {
       "id": "pmrf-70c2cf3a-728c-458f-b58e-d4a3e891049f",
@@ -567,7 +639,17 @@
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 8
+      "photos_count": 8,
+      "local_images": [
+        "data/photos/1639fffee5fcfe20.jpg",
+        "data/photos/ade6fecef364bf72.jpg",
+        "data/photos/8a868daecd6d9768.jpg",
+        "data/photos/1edc82eaf711335c.jpg",
+        "data/photos/01775cc21a068e09.jpg",
+        "data/photos/2cf6ee3dfd076e68.jpg",
+        "data/photos/d5c2f7b396d9ac85.jpg",
+        "data/photos/05dfc82c487c3853.jpg"
+      ]
     },
     {
       "id": "meow_14845",
@@ -599,7 +681,10 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 1
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/4fdb66546ace5e3c.jpg"
+      ]
     },
     {
       "id": "meow_14759",
@@ -631,7 +716,10 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 1
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/3e319ba5eb651f25.jpg"
+      ]
     },
     {
       "id": "aarcs_a2000497114",
@@ -667,7 +755,12 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 3
+      "photos_count": 3,
+      "local_images": [
+        "data/photos/969c9a27d75ce8be.jpg",
+        "data/photos/5e85edd9dc5aa59b.jpg",
+        "data/photos/ad7c950278bae6e9.jpg"
+      ]
     },
     {
       "id": "furball_8fe13f7d_8435_4b5e_875e_d7f12e38ef73",
@@ -700,7 +793,11 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 2
+      "photos_count": 2,
+      "local_images": [
+        "data/photos/8b70cc54e0e647a7.jpg",
+        "data/photos/b962e348e84092d2.jpg"
+      ]
     },
     {
       "id": "furball_9d4f53b0_b1c0_4fc2_88ec_12b17314aa86",
@@ -734,7 +831,12 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 3
+      "photos_count": 3,
+      "local_images": [
+        "data/photos/c02d7c1f38cd6bdb.jpg",
+        "data/photos/fc880d04f16be9cd.jpg",
+        "data/photos/16161c1f5e463bc8.jpg"
+      ]
     },
     {
       "id": "wildrose_louise",
@@ -763,7 +865,10 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 1
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/2d2deebb1ea4a3ff.jpg"
+      ]
     },
     {
       "id": "wildrose_thelma",
@@ -792,7 +897,10 @@
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 1
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/3f3338e16cc3d852.jpg"
+      ]
     }
   ]
 }

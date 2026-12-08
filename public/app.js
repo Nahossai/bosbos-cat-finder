@@ -20,6 +20,14 @@ const MONITORED_SHELTERS = [
 
 const CLOUD_SYNC_URL = "https://api.restful-api.dev/objects/ff808181a09d98f701a1e0ce608e33ed";
 const FALLBACK_PHOTO = "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80";
+const ULTIMATE_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'>" +
+  "<rect width='600' height='450' fill='#fff1f2'/>" +
+  "<circle cx='300' cy='210' r='90' fill='#ffe4e6'/>" +
+  "<text x='300' y='230' text-anchor='middle' font-size='88'>🐱</text>" +
+  "<text x='300' y='340' text-anchor='middle' font-family='sans-serif' font-size='22' font-weight='700' fill='#9f1239'>Photo temporarily unavailable</text>" +
+  "</svg>"
+);
 
 let allCats = [];
 let localFavorites = readJsonStorage("bosbos_favorites", []);
@@ -39,9 +47,10 @@ let activeModalCatId = null;
 let lastFocusedElement = null;
 let db = null;
 
-// Track current photo index, failed photo URLs, and touch swipe state per cat
+// Track current photo index, failed photo URLs, local->remote mapping, and touch swipe state
 const catPhotoIndices = {};
 const brokenPhotoUrls = new Set();
+const localToRemoteUrl = new Map();
 const touchStartX = {};
 const touchStartY = {};
 let modalTouchStartX = null;
@@ -107,6 +116,8 @@ function escapeHtml(value) {
 function safeUrl(url, fallback = "#") {
   const raw = String(url || "").trim();
   if (/^https?:\/\//i.test(raw)) return raw;
+  if (/^data\/photos\/[a-z0-9_.-]+\.jpg$/i.test(raw)) return raw;
+  if (raw === ULTIMATE_FALLBACK_SVG || /^data:image\/svg\+xml;/i.test(raw)) return raw;
   return fallback;
 }
 
@@ -474,9 +485,18 @@ async function loadCats() {
 
     allCats = (data.cats || []).filter(c => !c.status || c.status === "active");
 
+    localToRemoteUrl.clear();
     allCats.forEach(c => {
       if (!(c.id in catPhotoIndices)) {
         catPhotoIndices[c.id] = 0;
+      }
+      if (Array.isArray(c.local_images) && Array.isArray(c.images)) {
+        c.local_images.forEach((localUrl, idx) => {
+          const remoteUrl = c.images[idx];
+          if (localUrl && remoteUrl && localUrl !== remoteUrl) {
+            localToRemoteUrl.set(localUrl, remoteUrl);
+          }
+        });
       }
     });
 
@@ -863,6 +883,9 @@ function setupEventListeners() {
 // ============================================================================
 
 function getCatPhotos(cat) {
+  if (cat && Array.isArray(cat.local_images) && cat.local_images.length > 0) {
+    return cat.local_images.map(url => safeUrl(url, FALLBACK_PHOTO));
+  }
   if (cat && Array.isArray(cat.images) && cat.images.length > 0) {
     return cat.images.map(url => safeUrl(url, FALLBACK_PHOTO));
   }
@@ -875,7 +898,7 @@ function preloadAdjacentPhotos(photos, currentIdx) {
   const prevIdx = (currentIdx - 1 + photos.length) % photos.length;
   [nextIdx, prevIdx].forEach((idx) => {
     const url = photos[idx];
-    if (!url || brokenPhotoUrls.has(url) || url === FALLBACK_PHOTO) return;
+    if (!url || brokenPhotoUrls.has(url) || url === FALLBACK_PHOTO || url === ULTIMATE_FALLBACK_SVG) return;
     const preloader = new Image();
     preloader.referrerPolicy = "no-referrer";
     preloader.src = url;
@@ -883,16 +906,32 @@ function preloadAdjacentPhotos(photos, currentIdx) {
 }
 
 function handleCatImageError(img, catId, isModal) {
-  const failedUrl = img.currentSrc || img.getAttribute("src") || "";
-  if (failedUrl && failedUrl !== FALLBACK_PHOTO) {
-    brokenPhotoUrls.add(failedUrl);
+  const attrSrc = img.getAttribute("src") || "";
+  const currentSrc = img.currentSrc || attrSrc;
+
+  if (attrSrc === ULTIMATE_FALLBACK_SVG) return;
+
+  if (attrSrc && attrSrc !== FALLBACK_PHOTO) {
+    brokenPhotoUrls.add(attrSrc);
+  }
+  if (currentSrc && currentSrc !== FALLBACK_PHOTO) {
+    brokenPhotoUrls.add(currentSrc);
   }
 
+  // 1. If a local mirrored photo failed, fall back to its original remote URL
+  const mappedRemote = localToRemoteUrl.get(attrSrc) || localToRemoteUrl.get(currentSrc);
+  if (mappedRemote && !brokenPhotoUrls.has(mappedRemote)) {
+    img.referrerPolicy = "no-referrer";
+    img.src = safeUrl(mappedRemote, ULTIMATE_FALLBACK_SVG);
+    return;
+  }
+
+  // 2. Try another unfailed photo of the same cat (local or remote)
   if (catId) {
     const cat = allCats.find(c => c.id === catId);
     if (cat) {
       const photos = getCatPhotos(cat);
-      const workingIdx = photos.findIndex(u => u && u !== failedUrl && !brokenPhotoUrls.has(u));
+      const workingIdx = photos.findIndex(u => u && u !== attrSrc && u !== currentSrc && !brokenPhotoUrls.has(u));
       if (workingIdx !== -1) {
         catPhotoIndices[catId] = workingIdx;
         if (isModal) {
@@ -901,14 +940,29 @@ function handleCatImageError(img, catId, isModal) {
         updateCardPhotoDisplay(cat, workingIdx, photos);
         return;
       }
+
+      if (Array.isArray(cat.images)) {
+        const remoteAlt = cat.images.find(u => u && u !== attrSrc && u !== currentSrc && !brokenPhotoUrls.has(u));
+        if (remoteAlt) {
+          img.referrerPolicy = "no-referrer";
+          img.src = safeUrl(remoteAlt, ULTIMATE_FALLBACK_SVG);
+          return;
+        }
+      }
     }
   }
 
-  if (img.getAttribute("src") !== FALLBACK_PHOTO && !img.dataset.fallbackApplied) {
+  // 3. Try network fallback photo once
+  if (attrSrc !== FALLBACK_PHOTO && !brokenPhotoUrls.has(FALLBACK_PHOTO) && !img.dataset.fallbackApplied) {
     img.dataset.fallbackApplied = "1";
     img.referrerPolicy = "no-referrer";
     img.src = FALLBACK_PHOTO;
+    return;
   }
+
+  // 4. Zero-network inline SVG fallback so a broken icon never appears
+  img.dataset.fallbackApplied = "1";
+  img.src = ULTIMATE_FALLBACK_SVG;
 }
 
 function changePhoto(catId, delta) {

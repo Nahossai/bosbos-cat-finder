@@ -18,6 +18,7 @@ from scraper.heavencanwait_scraper import scrape_heavencanwait_cats
 from scraper.happycat_scraper import scrape_happycat_cats
 from scraper.ranker import calculate_bosbos_score
 from scraper.database import save_and_update_cats
+from scraper.photo_mirror import mirror_shortlist_photos
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("bosbos_runner")
@@ -122,6 +123,12 @@ def run_pipeline():
     # 4. Save to database and export JSON
     saved_cats = save_and_update_cats(bosbos_candidates, all_raw_cats=unique_cats)
     logger.info(f"Saved {len(saved_cats)} active candidates to database and public/data/cats.json.")
+
+    if saved_cats:
+        try:
+            mirror_shortlist_photos()
+        except Exception as e:
+            logger.warning(f"Photo mirroring skipped due to error: {e}")
 
     # 5. Clean summary reporting
     print("\n" + "=" * 80)

@@ -39,10 +39,13 @@ let activeModalCatId = null;
 let lastFocusedElement = null;
 let db = null;
 
-// Track current photo index and touch swipe state per cat
+// Track current photo index, failed photo URLs, and touch swipe state per cat
 const catPhotoIndices = {};
+const brokenPhotoUrls = new Set();
 const touchStartX = {};
 const touchStartY = {};
+let modalTouchStartX = null;
+let modalTouchStartY = null;
 
 // ============================================================================
 // Initialization
@@ -753,6 +756,7 @@ function setupEventListeners() {
     });
 
     gridEl.addEventListener("touchstart", (e) => {
+      if (e.target.closest(".carousel-btn, .carousel-dot")) return;
       const wrap = e.target.closest(".card-image-wrap[data-cat-id]");
       if (!wrap || !e.touches || e.touches.length === 0) return;
       const catId = wrap.dataset.catId;
@@ -776,12 +780,12 @@ function setupEventListeners() {
       delete touchStartX[catId];
       delete touchStartY[catId];
     }, { passive: true });
+
     gridEl.addEventListener("error", (e) => {
       const img = e.target;
-      if (img && img.tagName === "IMG" && !img.dataset.fallbackApplied) {
-        img.dataset.fallbackApplied = "1";
-        img.src = FALLBACK_PHOTO;
-      }
+      if (!img || img.tagName !== "IMG") return;
+      const wrap = img.closest(".card-image-wrap[data-cat-id]");
+      handleCatImageError(img, wrap ? wrap.dataset.catId : null, false);
     }, true);
   }
 
@@ -812,12 +816,30 @@ function setupEventListeners() {
       }
     });
 
+    modalBody.addEventListener("touchstart", (e) => {
+      if (e.target.closest(".carousel-btn, .carousel-dot")) return;
+      if (!e.target.closest(".modal-gallery") || !e.touches || e.touches.length === 0) return;
+      modalTouchStartX = e.touches[0].clientX;
+      modalTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    modalBody.addEventListener("touchend", (e) => {
+      if (modalTouchStartX === null || !e.changedTouches || e.changedTouches.length === 0) return;
+      const deltaX = e.changedTouches[0].clientX - modalTouchStartX;
+      const deltaY = e.changedTouches[0].clientY - modalTouchStartY;
+
+      if (activeModalCatId && Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 35) {
+        changeModalPhoto(activeModalCatId, deltaX < 0 ? 1 : -1);
+      }
+
+      modalTouchStartX = null;
+      modalTouchStartY = null;
+    }, { passive: true });
+
     modalBody.addEventListener("error", (e) => {
       const img = e.target;
-      if (img && img.tagName === "IMG" && !img.dataset.fallbackApplied) {
-        img.dataset.fallbackApplied = "1";
-        img.src = FALLBACK_PHOTO;
-      }
+      if (!img || img.tagName !== "IMG") return;
+      handleCatImageError(img, activeModalCatId, true);
     }, true);
   }
 
@@ -845,6 +867,48 @@ function getCatPhotos(cat) {
     return cat.images.map(url => safeUrl(url, FALLBACK_PHOTO));
   }
   return [safeUrl(cat && cat.image_url, FALLBACK_PHOTO)];
+}
+
+function preloadAdjacentPhotos(photos, currentIdx) {
+  if (!Array.isArray(photos) || photos.length <= 1) return;
+  const nextIdx = (currentIdx + 1) % photos.length;
+  const prevIdx = (currentIdx - 1 + photos.length) % photos.length;
+  [nextIdx, prevIdx].forEach((idx) => {
+    const url = photos[idx];
+    if (!url || brokenPhotoUrls.has(url) || url === FALLBACK_PHOTO) return;
+    const preloader = new Image();
+    preloader.referrerPolicy = "no-referrer";
+    preloader.src = url;
+  });
+}
+
+function handleCatImageError(img, catId, isModal) {
+  const failedUrl = img.currentSrc || img.getAttribute("src") || "";
+  if (failedUrl && failedUrl !== FALLBACK_PHOTO) {
+    brokenPhotoUrls.add(failedUrl);
+  }
+
+  if (catId) {
+    const cat = allCats.find(c => c.id === catId);
+    if (cat) {
+      const photos = getCatPhotos(cat);
+      const workingIdx = photos.findIndex(u => u && u !== failedUrl && !brokenPhotoUrls.has(u));
+      if (workingIdx !== -1) {
+        catPhotoIndices[catId] = workingIdx;
+        if (isModal) {
+          syncModalPhotoDisplay(catId, workingIdx, photos);
+        }
+        updateCardPhotoDisplay(cat, workingIdx, photos);
+        return;
+      }
+    }
+  }
+
+  if (img.getAttribute("src") !== FALLBACK_PHOTO && !img.dataset.fallbackApplied) {
+    img.dataset.fallbackApplied = "1";
+    img.referrerPolicy = "no-referrer";
+    img.src = FALLBACK_PHOTO;
+  }
 }
 
 function changePhoto(catId, delta) {
@@ -878,8 +942,13 @@ function updateCardPhotoDisplay(cat, currentIdx, photos) {
 
   const imgEl = card.querySelector(".card-image");
   if (imgEl) {
+    delete imgEl.dataset.fallbackApplied;
+    imgEl.referrerPolicy = "no-referrer";
+    imgEl.loading = "eager";
     imgEl.src = photos[currentIdx];
   }
+
+  preloadAdjacentPhotos(photos, currentIdx);
 
   const counterEl = document.getElementById(`counter-${cat.id}`);
   if (counterEl) {
@@ -893,7 +962,13 @@ function updateCardPhotoDisplay(cat, currentIdx, photos) {
 
 function syncModalPhotoDisplay(catId, idx, photos) {
   const mImg = document.getElementById(`modal-img-${catId}`);
-  if (mImg) mImg.src = photos[idx];
+  if (mImg) {
+    delete mImg.dataset.fallbackApplied;
+    mImg.referrerPolicy = "no-referrer";
+    mImg.src = photos[idx];
+  }
+
+  preloadAdjacentPhotos(photos, idx);
 
   const mCounter = document.getElementById(`modal-counter-${catId}`);
   if (mCounter) mCounter.textContent = `${idx + 1} / ${photos.length}`;
@@ -946,6 +1021,7 @@ function openModal(cat) {
 
   const photos = getCatPhotos(cat);
   const modalPhotoIdx = catPhotoIndices[cat.id] || 0;
+  preloadAdjacentPhotos(photos, modalPhotoIdx);
   const breakdown = getScoreBreakdown(cat);
   const firstSpotted = formatCentralDateTime(cat.first_seen);
   const lastVerified = formatCentralDateTime(cat.last_seen);
@@ -954,7 +1030,7 @@ function openModal(cat) {
 
   const galleryHtml = `
     <div class="modal-gallery">
-      <img id="modal-img-${escapeHtml(cat.id)}" class="modal-gallery-img" src="${escapeHtml(photos[modalPhotoIdx])}" alt="${escapeHtml(cat.name)}" />
+      <img id="modal-img-${escapeHtml(cat.id)}" class="modal-gallery-img" src="${escapeHtml(photos[modalPhotoIdx])}" alt="${escapeHtml(cat.name)}" referrerpolicy="no-referrer" />
       <div class="badge-photo-count">
         <span aria-hidden="true">📷</span>
         <span id="modal-counter-${escapeHtml(cat.id)}">${modalPhotoIdx + 1} / ${photos.length}</span>
@@ -1345,7 +1421,7 @@ function render() {
     return `
       <article class="cat-card" id="card-${safeCatId}">
         <div class="card-image-wrap" data-cat-id="${safeCatId}">
-          <img class="card-image" src="${escapeHtml(currentPhotoUrl)}" alt="${escapeHtml(cat.name)} at ${escapeHtml(cat.shelter)}" loading="lazy" />
+          <img class="card-image" src="${escapeHtml(currentPhotoUrl)}" alt="${escapeHtml(cat.name)} at ${escapeHtml(cat.shelter)}" loading="lazy" referrerpolicy="no-referrer" />
 
           ${statusBadgesHtml ? `<div class="card-badges-left">${statusBadgesHtml}</div>` : ""}
           <span class="badge-score">⭐ ${escapeHtml(cat.bosbos_score)}% Match</span>

@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-08T06:47:15.241101",
-  "updated_at_calgary": "Dec 08, 2026, 12:47 AM CST",
-  "updated_at_central": "Dec 08, 2026, 12:47 AM CST",
+  "updated_at": "2026-12-08T07:03:23.403687",
+  "updated_at_calgary": "Dec 08, 2026, 01:03 AM CST",
+  "updated_at_central": "Dec 08, 2026, 01:03 AM CST",
   "timezone": "America/Edmonton",
   "total_candidates": 23,
   "target_criteria": {
@@ -33,13 +33,13 @@
       "bosbos_score": 88,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "adorable",
-        "gentle",
+        "little",
         "sweet",
-        "little"
+        "adorable",
+        "gentle"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -67,14 +67,14 @@
       "bosbos_score": 80,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "tiny",
-        "adorable",
         "cute",
+        "cozy",
+        "tiny",
         "little",
-        "cozy"
+        "adorable"
       ],
       "first_seen": "2026-12-05T21:03:50.575700",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -104,15 +104,15 @@
       "bosbos_score": 70,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "loving",
-        "little",
         "gentle",
-        "sweetest",
-        "cozy"
+        "cozy",
+        "loving",
+        "sweet",
+        "little",
+        "sweetest"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -138,15 +138,15 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
+        "cuddle",
+        "purr",
         "purring",
         "tiny",
         "sweet",
-        "adorable",
-        "little",
-        "sweetest"
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -172,13 +172,13 @@
       "bosbos_score": 64,
       "color_category": "Standard",
       "cute_tags": [
-        "snuggle",
+        "little",
         "cuddly",
-        "tiny",
-        "little"
+        "snuggle",
+        "tiny"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -206,15 +206,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
+        "purr",
+        "gentle",
         "purring",
         "sweet",
-        "adorable",
         "little",
-        "gentle",
-        "purr"
+        "adorable"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -243,15 +243,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
+        "purr",
+        "playful",
+        "cozy",
         "purring",
         "sweet",
-        "adorable",
-        "little",
-        "sweetest",
-        "playful"
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -280,15 +280,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
+        "cuddle",
+        "purr",
         "playful",
-        "purring",
         "affectionate",
-        "sweet",
-        "little",
-        "cuddle"
+        "cozy",
+        "purring"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -316,14 +316,14 @@
       "color_category": "Standard",
       "cute_tags": [
         "friendly",
+        "cuddle",
+        "purr",
         "sweet",
         "little",
-        "sweetest",
-        "cuddle",
-        "purr"
+        "sweetest"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -352,7 +352,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -382,13 +382,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "adorable",
+        "little",
         "playful",
         "sweet",
-        "little"
+        "adorable"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -416,12 +416,12 @@
       "bosbos_score": 56,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
+        "little",
         "fluffy",
-        "little"
+        "gentle"
       ],
       "first_seen": "2026-12-04T21:17:49.083747",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -455,7 +455,7 @@
         "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -481,14 +481,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
+        "playful",
         "snuggle",
         "affectionate",
         "sweet",
-        "little",
-        "playful"
+        "little"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -515,15 +515,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "snuggle",
-        "tiny",
-        "cuddle",
-        "affectionate",
         "friendly",
-        "sweet"
+        "cuddle",
+        "playful",
+        "snuggle",
+        "affectionate",
+        "tiny"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -556,14 +556,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
+        "purr",
+        "playful",
         "purring",
         "sweet",
-        "little",
-        "playful",
-        "purr"
+        "little"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -589,13 +589,13 @@
       "bosbos_score": 53,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
         "friendly",
+        "little",
         "loving",
-        "little"
+        "gentle"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -627,7 +627,7 @@
         "little"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -655,15 +655,15 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
-        "affectionate",
         "friendly",
+        "playful",
+        "gentle",
+        "affectionate",
         "sweet",
-        "adorable",
-        "little",
-        "gentle"
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -690,13 +690,13 @@
       "bosbos_score": 48,
       "color_category": "Standard",
       "cute_tags": [
-        "cute",
-        "playful",
         "friendly",
-        "little"
+        "little",
+        "playful",
+        "cute"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -724,13 +724,13 @@
       "bosbos_score": 48,
       "color_category": "Standard",
       "cute_tags": [
-        "playful",
-        "sweet",
         "friendly",
-        "little"
+        "little",
+        "playful",
+        "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -759,7 +759,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -788,7 +788,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T06:47:15.226048",
+      "last_seen": "2026-12-08T07:03:23.389527",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,

@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-08T07:15:48.862724",
-  "updated_at_calgary": "Dec 08, 2026, 01:15 AM CST",
-  "updated_at_central": "Dec 08, 2026, 01:15 AM CST",
+  "updated_at": "2026-12-08T23:25:49.212037",
+  "updated_at_calgary": "Dec 08, 2026, 05:25 PM CST",
+  "updated_at_central": "Dec 08, 2026, 05:25 PM CST",
   "timezone": "America/Edmonton",
-  "total_candidates": 23,
+  "total_candidates": 25,
   "target_criteria": {
     "name": "Bosbos",
     "sex": "Female",
@@ -33,13 +33,13 @@
       "bosbos_score": 88,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "sweet",
         "gentle",
         "little",
-        "adorable"
+        "adorable",
+        "sweet"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -72,14 +72,14 @@
       "bosbos_score": 80,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "adorable",
-        "little",
-        "cute",
         "cozy",
-        "tiny"
+        "little",
+        "tiny",
+        "adorable",
+        "cute"
       ],
       "first_seen": "2026-12-05T21:03:50.575700",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -88,6 +88,83 @@
         "data/photos/5382090fe16f8a27.jpg",
         "data/photos/1409fc0e6ad6bb14.jpg",
         "data/photos/8e7a4ce02b7a2122.jpg"
+      ]
+    },
+    {
+      "id": "ttt_2000514173",
+      "name": "Patsie",
+      "shelter": "Tails to Tell Animal Rescue Shelter",
+      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
+      "shelter_phone": "(403) 946-0400",
+      "sex": "Female",
+      "age_str": "15 weeks old",
+      "age_weeks": 15.0,
+      "breed": "Domestic Shorthair mix",
+      "personality": "Available for Adoption",
+      "image_url": "https://g.petango.com/photos/2124/518b1c48-ee78-4a7c-b7bf-ec36b81b8644.jpg",
+      "images": [
+        "https://g.petango.com/photos/2124/518b1c48-ee78-4a7c-b7bf-ec36b81b8644.jpg",
+        "https://g.petango.com/photos/2124/876308be-c958-4f9c-b020-cf6f6215434c.jpg"
+      ],
+      "bio": "My name is Patsie. I am a female, grey and white Domestic Shorthair mix. I have been at the shelter since Nov 23, 2026. Patsie is named after the legendary Patsy Cline, this sweetheart is a gentle, soulful little lady looking for a quiet, patient home where she can truly shine. Patsie starts off very shy and timid, preferring to find a cozy hiding spot while she takes her time adjusting to new surroundings. Once she feels safe and builds trust, though, she transforms into the ultimate lap cat\u2014 happy to curl up with you for hours on end, soaking up all the love and comfort you can give. If you have a peaceful home and a soft spot for helping a sensitive kitten blossom into a deeply devoted companion, Patsie is ready to steal your heart.",
+      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000514173",
+      "bosbos_score": 80,
+      "color_category": "Pastel / Calico / Light Mix",
+      "cute_tags": [
+        "cozy",
+        "little",
+        "soft",
+        "sweet",
+        "gentle"
+      ],
+      "first_seen": "2026-12-08T23:25:49.201943",
+      "last_seen": "2026-12-08T23:25:49.201943",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 2,
+      "local_images": [
+        "https://g.petango.com/photos/2124/518b1c48-ee78-4a7c-b7bf-ec36b81b8644.jpg",
+        "https://g.petango.com/photos/2124/876308be-c958-4f9c-b020-cf6f6215434c.jpg"
+      ]
+    },
+    {
+      "id": "ttt_2000514185",
+      "name": "Mindie",
+      "shelter": "Tails to Tell Animal Rescue Shelter",
+      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
+      "shelter_phone": "(403) 946-0400",
+      "sex": "Female",
+      "age_str": "15 weeks old",
+      "age_weeks": 15.0,
+      "breed": "Domestic Shorthair mix",
+      "personality": "Available for Adoption",
+      "image_url": "https://g.petango.com/photos/2124/a2dca173-a8b2-4dee-9891-86f3e447381d.jpg",
+      "images": [
+        "https://g.petango.com/photos/2124/a2dca173-a8b2-4dee-9891-86f3e447381d.jpg",
+        "https://g.petango.com/photos/2124/59302ce9-1a63-41e7-a36f-17a6e5f7cc40.jpg"
+      ],
+      "bio": "My name is Mindie. I am a female, orange and black Domestic Shorthair mix. I have been at the shelter since Nov 23, 2026. Mindie, named after country singer Mindy McCready, is a calico sweetheart who has the confidence of a true leading lady! Mindie is the best of both worlds\u2014she is wonderfully independent and bold enough to hold her own, yet she is also an outgoing cuddle bug who adores anyone willing to give her snuggles. Whether she\u2019s confidently exploring a new room or melting into your arms for affection, Mindie brings a fun, loving energy wherever she goes. She is great with kids and easily tolerates small, rambunctious dogs, making her a wonderful fit for a lively household. If you\u2019re looking for a spirited, sweet little companion who loves attention on her own terms and is always down for a good cuddle session, Mindie is ready to steal your heart!",
+      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000514185",
+      "bosbos_score": 80,
+      "color_category": "Pastel / Calico / Light Mix",
+      "cute_tags": [
+        "little",
+        "loving",
+        "cuddle",
+        "sweet",
+        "snuggles",
+        "snuggle"
+      ],
+      "first_seen": "2026-12-08T23:25:49.201943",
+      "last_seen": "2026-12-08T23:25:49.201943",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 2,
+      "local_images": [
+        "https://g.petango.com/photos/2124/a2dca173-a8b2-4dee-9891-86f3e447381d.jpg",
+        "https://g.petango.com/photos/2124/59302ce9-1a63-41e7-a36f-17a6e5f7cc40.jpg"
       ]
     },
     {
@@ -114,15 +191,15 @@
       "bosbos_score": 70,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
+        "cozy",
         "little",
-        "loving",
         "sweetest",
+        "loving",
         "sweet",
-        "cozy"
+        "gentle"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -155,15 +232,15 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "cuddle",
-        "purring",
-        "adorable",
-        "little",
         "purr",
-        "sweetest"
+        "little",
+        "tiny",
+        "sweetest",
+        "cuddle",
+        "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -192,13 +269,13 @@
       "bosbos_score": 64,
       "color_category": "Standard",
       "cute_tags": [
-        "cuddly",
-        "little",
         "snuggle",
-        "tiny"
+        "little",
+        "tiny",
+        "cuddly"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -229,15 +306,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "purring",
-        "adorable",
-        "gentle",
-        "little",
         "purr",
-        "sweet"
+        "little",
+        "sweet",
+        "adorable",
+        "purring",
+        "gentle"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -271,15 +348,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "purring",
-        "adorable",
-        "little",
         "purr",
+        "cozy",
+        "little",
         "playful",
-        "sweetest"
+        "sweetest",
+        "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -314,15 +391,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "cuddle",
-        "purring",
-        "little",
         "purr",
+        "cozy",
+        "little",
         "playful",
-        "affectionate"
+        "cuddle",
+        "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -355,15 +432,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "cuddle",
-        "little",
-        "soft",
         "purr",
+        "friendly",
+        "little",
         "sweetest",
-        "sweet"
+        "cuddle",
+        "soft"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -396,7 +473,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -429,13 +506,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "playful",
         "little",
-        "adorable"
+        "playful",
+        "adorable",
+        "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -446,6 +523,43 @@
         "data/photos/9eb1e70428f3d3d9.jpg",
         "data/photos/fc72d47c74ba4463.jpg",
         "data/photos/6a2b1eb13d40f5e2.jpg"
+      ]
+    },
+    {
+      "id": "ttt_2000514174",
+      "name": "Dollie",
+      "shelter": "Tails to Tell Animal Rescue Shelter",
+      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
+      "shelter_phone": "(403) 946-0400",
+      "sex": "Female",
+      "age_str": "15 weeks old",
+      "age_weeks": 15.0,
+      "breed": "Domestic Shorthair mix",
+      "personality": "Available for Adoption",
+      "image_url": "https://g.petango.com/photos/2124/e066c607-0fcb-40d7-ba4d-7455324504bb.jpg",
+      "images": [
+        "https://g.petango.com/photos/2124/e066c607-0fcb-40d7-ba4d-7455324504bb.jpg",
+        "https://g.petango.com/photos/2124/e76534fd-3dd1-454c-a780-be836052988c.jpg"
+      ],
+      "bio": "My name is Dollie. I am a female, grey and orange Domestic Shorthair mix. I have been at the shelter since Nov 23, 2026. Dollie is named after the incomparable Dolly Parton! This superstar turns heads everywhere she goes with her eye-catching, uniquely patterned coat. Just like her distinct face, Dollie has a charmingly dynamic personality\u2014she\u2019s a little bit sweet and a little bit sass! One moment she is an absolute doll who wants nothing more than to cuddle, and the next, she\u2019s showing off her strong, independent streak\u2014 making low grumbling tunes in the form of a Crescendo. She holds her own with true diva confidence and has quickly learned to tolerate both rambunctious dogs and larger adult cats. She\u2019s also wonderful with kids, making her a fantastic fit for an active family. If you\u2019re looking for a spunky, affectionate little queen with a big personality and even bigger love to give, Dollie is ready to take center stage in your home!",
+      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000514174",
+      "bosbos_score": 58,
+      "color_category": "Standard",
+      "cute_tags": [
+        "affectionate",
+        "little",
+        "sweet",
+        "cuddle"
+      ],
+      "first_seen": "2026-12-08T23:25:49.201943",
+      "last_seen": "2026-12-08T23:25:49.201943",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 2,
+      "local_images": [
+        "https://g.petango.com/photos/2124/e066c607-0fcb-40d7-ba4d-7455324504bb.jpg",
+        "https://g.petango.com/photos/2124/e76534fd-3dd1-454c-a780-be836052988c.jpg"
       ]
     },
     {
@@ -470,12 +584,12 @@
       "bosbos_score": 56,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
         "little",
+        "gentle",
         "fluffy"
       ],
       "first_seen": "2026-12-04T21:17:49.083747",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -484,46 +598,6 @@
         "data/photos/5582de507f100b73.jpg",
         "data/photos/11d1338cba1e612b.jpg",
         "data/photos/a4e413bafaaafd13.jpg"
-      ]
-    },
-    {
-      "id": "aarcs_a2000511209",
-      "name": "Waffle",
-      "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
-      "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (AARCS Safe Haven)",
-      "shelter_phone": "(403) 250-7377",
-      "sex": "Female",
-      "age_str": "13 weeks",
-      "age_weeks": 13.0,
-      "breed": "Domestic Short Hair",
-      "personality": "Pending Application",
-      "image_url": "https://aarcs.ca/wp-content/uploads/2026/11/Waffle.png",
-      "images": [
-        "https://aarcs.ca/wp-content/uploads/2026/11/Waffle.png",
-        "https://aarcs.ca/wp-content/uploads/2026/11/Waffle-1.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/11/Waffle-3.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/11/Waffle-2.jpeg"
-      ],
-      "bio": "Moderately shy Waffle is a lovely little girl who is still learning that people can be friends! She\u2019s currently quite shy and nervous, and new experiences can feel a little intimidating. Waffle will need a home that understands she may not be ready for cuddles and affection right away. She\u2019s not aggressive, just a timid kitten who needs time and space to feel safe. Her future family will need to be committed to gentle socialization, positive reinforcement, and helping her build trust at a pace that feels comfortable for her. Watching a shy kitten slowly come out of her shell can be incredibly rewarding, and Waffle is hoping to find someone willing to be part of that journey!",
-      "adoption_url": "https://aarcs.ca/animal/a2000511209/",
-      "bosbos_score": 56,
-      "color_category": "Standard",
-      "cute_tags": [
-        "cuddle",
-        "gentle",
-        "little"
-      ],
-      "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
-      "is_new_today": true,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 4,
-      "local_images": [
-        "data/photos/f59c98d742307d1f.jpg",
-        "data/photos/ecdce69cd21211e6.jpg",
-        "data/photos/61168107602828a2.jpg",
-        "data/photos/0de349781687d133.jpg"
       ]
     },
     {
@@ -548,12 +622,12 @@
       "cute_tags": [
         "little",
         "playful",
-        "snuggle",
+        "sweet",
         "affectionate",
-        "sweet"
+        "snuggle"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -583,15 +657,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "cuddle",
+        "friendly",
         "little",
-        "soft",
+        "tiny",
         "playful",
-        "snuggle",
-        "affectionate"
+        "cuddle",
+        "soft"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -628,14 +702,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "purring",
-        "little",
         "purr",
+        "little",
         "playful",
-        "sweet"
+        "sweet",
+        "purring"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -671,13 +745,13 @@
       "bosbos_score": 53,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
-        "little",
         "friendly",
+        "little",
+        "gentle",
         "loving"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -706,13 +780,13 @@
       "bosbos_score": 53,
       "color_category": "Standard",
       "cute_tags": [
-        "cuddle",
-        "little",
+        "purr",
         "soft",
-        "purr"
+        "little",
+        "cuddle"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -743,15 +817,15 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
-        "adorable",
-        "gentle",
+        "friendly",
         "little",
         "playful",
-        "affectionate",
-        "sweet"
+        "sweet",
+        "adorable",
+        "affectionate"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -783,13 +857,13 @@
       "bosbos_score": 48,
       "color_category": "Standard",
       "cute_tags": [
-        "playful",
-        "little",
         "friendly",
+        "little",
+        "playful",
         "cute"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -821,13 +895,13 @@
       "bosbos_score": 48,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "playful",
+        "friendly",
         "little",
-        "friendly"
+        "playful",
+        "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -861,7 +935,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
@@ -893,7 +967,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-08T07:15:48.848418",
+      "last_seen": "2026-12-08T23:25:49.201943",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,

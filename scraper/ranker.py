@@ -5,6 +5,40 @@ BRIGHT_WHITE_KEYWORDS = [
     "seal point", "ivory", "peach", "buff", "champagne", "snow", "pearl", "blonde"
 ]
 
+TRUE_BRIGHT_WHITE_PATTERNS = [
+    re.compile(r"\bpure white\b"),
+    re.compile(r"\ball white\b"),
+    re.compile(r"\bsolid white\b"),
+    re.compile(r"\bmostly white\b"),
+    re.compile(r"\bcream"),
+    re.compile(r"\bflame point"),
+    re.compile(r"\blynx point"),
+    re.compile(r"\blilac point"),
+    re.compile(r"\bcolor ?point"),
+    re.compile(r"\bseal point"),
+    re.compile(r"\bivory\b"),
+    re.compile(r"\bpeach"),
+    re.compile(r"\bbuff\b"),
+    re.compile(r"\bchampagne"),
+    re.compile(r"\bsnow"),
+    re.compile(r"\bpearl"),
+    re.compile(r"\bblond"),
+]
+
+STANDALONE_WHITE_COAT_RE = re.compile(r"\bwhite (?:short ?hair|long ?hair|domestic)\b")
+BICOLOR_PREFIX_RE = re.compile(
+    r"\b(?:black|tabby|grey|gray|orange|ginger|tortie|torbie|tortoiseshell|calico|brown)(?:\s*,\s*|\s+)(?:(?:and|&|with)\s+)?$"
+)
+
+MINOR_WHITE_MODIFIER_PATTERNS = [
+    re.compile(r"\b(?:black|tabby|grey|gray|orange|ginger|tortie|torbie|tortoiseshell)(?:,\s*(?:(?:and|&)\s+)?|\s+(?:(?:and|&|with)\s+)?)white\b"),
+    re.compile(r"\bbrown tabby\b"),
+    re.compile(r"\bblack (?:coat|kitten|cat|fur|shorthair|longhair|short hair|long hair)\b"),
+    re.compile(r"\ball black\b"),
+    re.compile(r"\bwhite (?:chest|patch|patches|paws?|locket|toes?|bib|chin|tips?|tipped|belly|tummy|socks?|mittens?|mitts?|boots?|spots?|blaze|whiskers?|streaks?|markings?|nose|muzzle)\b"),
+    re.compile(r"\b(?:calico|torbie|tortie|tortoiseshell|bicolor|bi color|tuxedo)\b"),
+]
+
 BRIGHT_ACCENT_KEYWORDS = [
     "calico", "torbie", "silver", "light grey", "light gray", "orange and white",
     "ginger and white", "bicolor", "bi-color", "tuxedo", "pastel"
@@ -160,18 +194,38 @@ def calculate_bosbos_score(cat: dict) -> dict:
         str(cat.get("colors") or ""),
         str(cat.get("bio") or "")
     ]).lower()
+    normalized_color_text = re.sub(r"\s+", " ", re.sub(r"[-/]+", " ", search_text))
     
     color_category = "Standard"
     color_score = 10 # base
     
-    # Check top tier bright/white
-    for kw in BRIGHT_WHITE_KEYWORDS:
-        if kw in search_text:
+    # Check true top-tier bright/white keywords first
+    for pattern in TRUE_BRIGHT_WHITE_PATTERNS:
+        if pattern.search(normalized_color_text):
             color_score = 40
             color_category = "Bright White / Cream / Point"
             break
-            
+
     if color_score < 40:
+        for match in STANDALONE_WHITE_COAT_RE.finditer(normalized_color_text):
+            if not BICOLOR_PREFIX_RE.search(normalized_color_text[:match.start()]):
+                color_score = 40
+                color_category = "Bright White / Cream / Point"
+                break
+
+    # Handle generic "white": guard against minor white markings or dark/tabby bicolor coats
+    if color_score < 40 and re.search(r"\bwhite\b", normalized_color_text):
+        has_minor_white_modifier = any(
+            pattern.search(normalized_color_text) for pattern in MINOR_WHITE_MODIFIER_PATTERNS
+        )
+        if has_minor_white_modifier:
+            color_score = 30
+            color_category = "Pastel / Calico / Light Mix"
+        else:
+            color_score = 40
+            color_category = "Bright White / Cream / Point"
+
+    if color_score < 30:
         for kw in BRIGHT_ACCENT_KEYWORDS:
             if kw in search_text:
                 color_score = 30

@@ -105,5 +105,66 @@ class TestBosbosRanker(unittest.TestCase):
         self.assertFalse(calculate_bosbos_score({"sex": 1, "age_str": "8 weeks"})["is_match"])
         self.assertFalse(calculate_bosbos_score({"sex": "Female", "age_str": 12})["is_match"])
 
+    def test_minor_white_markings_vs_true_bright_white(self):
+        # Dark/black coats with minor white markings must score 30 color pts ("Pastel / Calico / Light Mix")
+        minor_white_cases = [
+            ("DMH", "With her beautiful black coat and tiny white chest patch, Boulder is ready for a home."),
+            ("black and white Domestic Shorthair", "Sweet little kitten."),
+            ("Domestic Shorthair", "Meet Skye, a beautiful two-month-old tabby and white kitten!"),
+            ("Grey and white", "Playful kitten."),
+        ]
+        for breed, bio in minor_white_cases:
+            cat = {
+                "name": "ColorCheck",
+                "sex": "Female",
+                "age_str": "8 weeks",
+                "breed": breed,
+                "bio": bio,
+            }
+            res = calculate_bosbos_score(cat)
+            self.assertTrue(res["is_match"])
+            self.assertEqual(
+                res["score_breakdown"]["color_points"],
+                30,
+                f"Expected 30 color pts for breed='{breed}', bio='{bio}', got {res}",
+            )
+            self.assertEqual(res["color_category"], "Pastel / Calico / Light Mix")
+
+        # Pure white / cream / colorpoint coats must still score 40 color pts ("Bright White / Cream / Point")
+        bright_white_cases = [
+            ("Pure White", "Sweet kitten."),
+            ("White Short Hair", "Sweet kitten."),
+            ("Cream Point", "Sweet kitten."),
+            ("Domestic Shorthair - Pure White", "Fluffy baby."),
+        ]
+        for breed, bio in bright_white_cases:
+            cat = {
+                "name": "BrightCheck",
+                "sex": "Female",
+                "age_str": "8 weeks",
+                "breed": breed,
+                "bio": bio,
+            }
+            res = calculate_bosbos_score(cat)
+            self.assertTrue(res["is_match"])
+            self.assertEqual(
+                res["score_breakdown"]["color_points"],
+                40,
+                f"Expected 40 color pts for breed='{breed}', bio='{bio}', got {res}",
+            )
+            self.assertEqual(res["color_category"], "Bright White / Cream / Point")
+
+        # False substring like "scream" must not trigger "cream" 40 pts
+        scream_res = calculate_bosbos_score({
+            "name": "Scream",
+            "sex": "Female",
+            "age_str": "8 weeks",
+            "breed": "Domestic Shorthair",
+            "bio": "Loves to scream for treats.",
+        })
+        self.assertEqual(scream_res["score_breakdown"]["color_points"], 10)
+        self.assertEqual(scream_res["color_category"], "Standard")
+
+
 if __name__ == "__main__":
     unittest.main()

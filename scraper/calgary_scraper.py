@@ -21,21 +21,20 @@ def _fetch_calgary_detail(cat: dict) -> dict:
     Fetches the detail page for a City of Calgary animal to extract
     the rich biography from og:description and any additional image URLs.
     """
-    aid = cat.get("raw_id")
+    aid = cat.pop("raw_id", None)
     detail_url = cat.get("adoption_url")
     if not aid or not detail_url:
         return cat
 
     try:
-        resp = requests.get(detail_url, headers=HEADERS, timeout=8)
+        resp = requests.get(detail_url, headers=HEADERS, timeout=15)
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
-            
+
             # Extract og:description
             desc_meta = soup.find("meta", property="og:description")
             if desc_meta and desc_meta.get("content"):
                 content = desc_meta["content"].strip()
-                # Clean up any duplicate spacing or trailing ellipsis
                 clean_bio = re.sub(r"\s+", " ", content).strip()
                 if clean_bio:
                     cat["bio"] = clean_bio
@@ -44,19 +43,21 @@ def _fetch_calgary_detail(cat: dict) -> dict:
             photos = list(cat.get("images", []))
             for img in soup.find_all("img"):
                 src = img.get("src", "")
-                if "/image/" in src:
+                if "/image/" in src or "petango.com/photos/" in src:
                     full_src = src if src.startswith("http") else f"{BASE_URL}{src}"
                     if full_src not in photos:
                         photos.append(full_src)
 
-            if photos:
-                cat["images"] = photos
-                cat["image_url"] = photos[0]
-                cat["photos_count"] = len(photos)
+            cat["images"] = photos
+            cat["image_url"] = photos[0] if photos else ""
+            cat["photos_count"] = len(photos)
     except Exception as e:
         logger.warning(f"Could not fetch Calgary detail page for {cat.get('name')} ({aid}): {e}")
+    finally:
+        cat.pop("raw_id", None)
 
     return cat
+
 
 def scrape_calgary_cats() -> list[dict]:
     """
@@ -114,7 +115,7 @@ def scrape_calgary_cats() -> list[dict]:
                 raw_name = name_el.get_text(strip=True) if name_el else aid
                 clean_name = re.sub(r"\s*\(A\d+\)\s*$", "", raw_name, flags=re.I).strip().title()
                 if not clean_name:
-                    clean_name = raw_name.strip()
+                    clean_name = raw_name.strip() or aid
 
                 # Sex / Gender
                 gender_el = div.select_one("div.line_Gender span.text_Gender")
@@ -143,7 +144,7 @@ def scrape_calgary_cats() -> list[dict]:
 
                 # Primary Image
                 img_el = div.select_one("img")
-                img_src = img_el.get("src", "") if img_el else ""
+                img_src = img_el.get("src", "").strip() if img_el else ""
                 if img_src and not img_src.startswith("http"):
                     img_src = f"{BASE_URL}{img_src}"
                 photos = [img_src] if img_src else []
@@ -152,7 +153,7 @@ def scrape_calgary_cats() -> list[dict]:
                 fallback_bio = f"{clean_name} is a {sex.lower()} {breed} ({age_str}) currently available for adoption at City of Calgary Animal Services."
 
                 cats.append({
-                    "id": f"CLGR-{aid}",
+                    "id": f"clgr_{aid.lower()}",
                     "raw_id": aid,
                     "name": clean_name,
                     "shelter": SHELTER_NAME,
@@ -162,7 +163,7 @@ def scrape_calgary_cats() -> list[dict]:
                     "age_str": age_str,
                     "breed": breed,
                     "personality": "Available for Adoption",
-                    "image_url": img_src,
+                    "image_url": photos[0] if photos else "",
                     "images": photos,
                     "photos_count": len(photos),
                     "bio": fallback_bio,
@@ -172,10 +173,14 @@ def scrape_calgary_cats() -> list[dict]:
 
         # Fetch detail pages in parallel to enrich bio and images
         if cats:
-            with ThreadPoolExecutor(max_workers=6) as executor:
+            with ThreadPoolExecutor(max_workers=4) as executor:
                 cats = list(executor.map(_fetch_calgary_detail, cats))
 
     except Exception as e:
         logger.error(f"Error scraping City of Calgary Animal Services: {e}")
 
+    for c in cats:
+        c.pop("raw_id", None)
+
     return cats
+

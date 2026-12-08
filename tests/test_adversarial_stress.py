@@ -22,6 +22,13 @@ from scraper.pawsitive_scraper import scrape_pawsitive_cats
 from scraper.arf_scraper import scrape_arf_cats
 from scraper.frfa_scraper import scrape_frfa_cats
 from scraper.aarcs_scraper import scrape_aarcs_cats
+from scraper.furball_scraper import scrape_furball_cats
+from scraper.cars_scraper import scrape_cars_cats
+from scraper.tailstotell_scraper import scrape_tailstotell_cats
+from scraper.wildrose_scraper import scrape_wildrose_cats
+from scraper.bowvalley_scraper import scrape_bowvalley_cats
+from scraper.heavencanwait_scraper import scrape_heavencanwait_cats
+from scraper.happycat_scraper import scrape_happycat_cats
 
 
 class TestAdversarialAgeParsing(unittest.TestCase):
@@ -133,7 +140,7 @@ class TestAdversarialSexFiltering(unittest.TestCase):
 
 
 class TestScraperNetworkFailureInjection(unittest.TestCase):
-    """Network failure injection across all 8 shelter scrapers: 404, 500, ConnectionError, ReadTimeout."""
+    """Network failure injection across all 15 shelter scrapers: 404, 500, ConnectionError, ReadTimeout."""
 
     SCRAPER_FUNCS = [
         ("meow_scraper", scrape_meow_cats),
@@ -144,6 +151,13 @@ class TestScraperNetworkFailureInjection(unittest.TestCase):
         ("arf_scraper", scrape_arf_cats),
         ("frfa_scraper", scrape_frfa_cats),
         ("aarcs_scraper", scrape_aarcs_cats),
+        ("furball_scraper", scrape_furball_cats),
+        ("cars_scraper", scrape_cars_cats),
+        ("tailstotell_scraper", scrape_tailstotell_cats),
+        ("wildrose_scraper", scrape_wildrose_cats),
+        ("bowvalley_scraper", scrape_bowvalley_cats),
+        ("heavencanwait_scraper", scrape_heavencanwait_cats),
+        ("happycat_scraper", scrape_happycat_cats),
     ]
 
     def _mock_http_error(self, status_code):
@@ -153,7 +167,7 @@ class TestScraperNetworkFailureInjection(unittest.TestCase):
         return mock_resp
 
     def test_all_scrapers_handle_404_not_found(self):
-        """All 8 scrapers must handle HTTP 404 gracefully without raising exceptions."""
+        """All 15 scrapers must handle HTTP 404 gracefully without raising exceptions."""
         for name, fn in self.SCRAPER_FUNCS:
             with patch("requests.get", return_value=self._mock_http_error(404)), \
                  patch("requests.post", return_value=self._mock_http_error(404)):
@@ -164,7 +178,7 @@ class TestScraperNetworkFailureInjection(unittest.TestCase):
                     self.fail(f"{name} raised unhandled exception on HTTP 404: {e}")
 
     def test_all_scrapers_handle_500_server_error(self):
-        """All 8 scrapers must handle HTTP 500 gracefully without raising exceptions."""
+        """All 15 scrapers must handle HTTP 500 gracefully without raising exceptions."""
         for name, fn in self.SCRAPER_FUNCS:
             with patch("requests.get", return_value=self._mock_http_error(500)), \
                  patch("requests.post", return_value=self._mock_http_error(500)):
@@ -175,7 +189,7 @@ class TestScraperNetworkFailureInjection(unittest.TestCase):
                     self.fail(f"{name} raised unhandled exception on HTTP 500: {e}")
 
     def test_all_scrapers_handle_connection_error(self):
-        """All 8 scrapers must handle requests.exceptions.ConnectionError gracefully."""
+        """All 15 scrapers must handle requests.exceptions.ConnectionError gracefully."""
         for name, fn in self.SCRAPER_FUNCS:
             with patch("requests.get", side_effect=requests.exceptions.ConnectionError("Failed to resolve host")), \
                  patch("requests.post", side_effect=requests.exceptions.ConnectionError("Failed to resolve host")):
@@ -186,7 +200,7 @@ class TestScraperNetworkFailureInjection(unittest.TestCase):
                     self.fail(f"{name} raised unhandled exception on ConnectionError: {e}")
 
     def test_all_scrapers_handle_read_timeout(self):
-        """All 8 scrapers must handle requests.exceptions.ReadTimeout gracefully."""
+        """All 15 scrapers must handle requests.exceptions.ReadTimeout gracefully."""
         for name, fn in self.SCRAPER_FUNCS:
             with patch("requests.get", side_effect=requests.exceptions.ReadTimeout("Read timed out")), \
                  patch("requests.post", side_effect=requests.exceptions.ReadTimeout("Read timed out")):

@@ -1,39 +1,287 @@
 // Bosbos Cat Finder Frontend App
+
+const MONITORED_SHELTERS = [
+  "MEOW Foundation",
+  "Calgary Humane Society",
+  "City of Calgary Animal Services",
+  "Cochrane & Area Humane Society",
+  "Alberta Animal Rescue Crew Society (AARCS)",
+  "Pawsitive Match Rescue Foundation",
+  "Animal Rescue Foundation (ARF) Alberta",
+  "Feline Rescue Foundation of Alberta (FRFA)",
+  "Furball Force Animal Rescue",
+  "Calgary Animal Rescue Society (CARS)",
+  "Tails to Tell Animal Rescue Shelter",
+  "Heaven Can Wait Animal Rescue Foundation",
+  "Happy Cat Sanctuary Society of Alberta",
+  "Wild Rose Humane Society",
+  "Bow Valley SPCA"
+];
+
+const CLOUD_SYNC_URL = "https://api.restful-api.dev/objects/ff808181a09d98f701a1e0ce608e33ed";
+const FALLBACK_PHOTO = "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80";
+
 let allCats = [];
-let localFavorites = JSON.parse(localStorage.getItem("bosbos_favorites") || "[]");
-let globalLikes = JSON.parse(localStorage.getItem("bosbos_community_likes") || "{}");
-let catVoters = JSON.parse(localStorage.getItem("bosbos_cat_voters") || "{}");
+let localFavorites = readJsonStorage("bosbos_favorites", []);
+let globalLikes = readJsonStorage("bosbos_community_likes", {});
+let catVoters = readJsonStorage("bosbos_cat_voters", {});
+let seenIds = readJsonStorage("bosbos_seen_ids", []);
+
 let activeTab = "all";
-let activeSort = "most_liked";
+let activeSort = "newest";
 let selectedShelter = "all";
 let maxAge = 20;
 let searchQuery = "";
 
-// Cloud synchronization endpoint (Free cloud store with real-time sync & zero setup)
-const CLOUD_SYNC_URL = "https://api.restful-api.dev/objects/ff808181a09d98f701a1e0ce608e33ed";
 let cloudSyncTimeout = null;
+let toastTimer = null;
+let activeModalCatId = null;
+let lastFocusedElement = null;
+let db = null;
 
-// Map to track current photo index for each cat (catId -> index)
+// Track current photo index and touch swipe state per cat
 const catPhotoIndices = {};
-
-// Touch tracking for finger swipe navigation
 const touchStartX = {};
 const touchStartY = {};
 
-// Initialize App
+// ============================================================================
+// Initialization
+// ============================================================================
+
 document.addEventListener("DOMContentLoaded", async () => {
   initFirebase();
+  syncControlDefaults();
   await loadCats();
   setupEventListeners();
   populateShelterDropdown();
   updateMyPicksCount();
   checkUrlParamsForVotes();
-  await syncFromCloud();
+  updateUnseenBanner();
   render();
+  await syncFromCloud();
   startCloudPolling();
 });
 
-// Cloud Synchronization
+function readJsonStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed ?? fallback;
+  } catch (err) {
+    return fallback;
+  }
+}
+
+function syncControlDefaults() {
+  const sortEl = document.getElementById("sort-select");
+  if (sortEl) sortEl.value = activeSort;
+
+  const sliderEl = document.getElementById("age-slider");
+  const ageDisplayEl = document.getElementById("age-val");
+  if (sliderEl) sliderEl.value = String(maxAge);
+  if (ageDisplayEl) ageDisplayEl.textContent = `${maxAge} wks`;
+
+  const voterInput = document.getElementById("voter-name-input");
+  if (voterInput) {
+    voterInput.value = localStorage.getItem("bosbos_voter_name") || "";
+  }
+}
+
+// ============================================================================
+// Formatting, Escaping & Score Helpers
+// ============================================================================
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeUrl(url, fallback = "#") {
+  const raw = String(url || "").trim();
+  if (/^https?:\/\//i.test(raw)) return raw;
+  return fallback;
+}
+
+function parseUtcTimestamp(raw) {
+  if (!raw) return NaN;
+  const str = String(raw).trim();
+  if (!str) return NaN;
+  const hasTz = /Z$|[+-]\d{2}:?\d{2}$/i.test(str);
+  return Date.parse(hasTz ? str : `${str}Z`);
+}
+
+function parseFirstSeenMs(cat) {
+  const ts = parseUtcTimestamp(cat && cat.first_seen);
+  return Number.isNaN(ts) ? 0 : ts;
+}
+
+function formatCentralDateTime(raw) {
+  const ts = parseUtcTimestamp(raw);
+  if (Number.isNaN(ts)) return raw ? String(raw) : "Unknown";
+  try {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+      timeZoneName: "short"
+    }).format(new Date(ts));
+  } catch (err) {
+    return new Date(ts).toLocaleString();
+  }
+}
+
+function formatCentralShortDate(raw) {
+  const ts = parseUtcTimestamp(raw);
+  if (Number.isNaN(ts)) return "";
+  try {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      month: "short",
+      day: "numeric"
+    }).format(new Date(ts));
+  } catch (err) {
+    return "";
+  }
+}
+
+function formatRelativeAgo(raw) {
+  const ts = parseUtcTimestamp(raw);
+  if (Number.isNaN(ts)) return "recently";
+  const diffMs = Math.max(0, Date.now() - ts);
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 2) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return "1d ago";
+  if (days < 14) return `${days}d ago`;
+  const weeks = Math.floor(days / 7);
+  return `${weeks}w ago`;
+}
+
+function formatAddedFreshness(firstSeen) {
+  if (!firstSeen) return "Recently listed";
+  const rel = formatRelativeAgo(firstSeen);
+  const shortDate = formatCentralShortDate(firstSeen);
+  const prefix = rel === "just now" ? "Added just now" : `Added ${rel}`;
+  return shortDate ? `${prefix} • ${shortDate}` : prefix;
+}
+
+function isNew24h(cat) {
+  if (cat && cat.is_new_today) return true;
+  const ts = parseUtcTimestamp(cat && cat.first_seen);
+  if (Number.isNaN(ts)) return false;
+  const diff = Date.now() - ts;
+  return diff >= -3600000 && diff <= 24 * 60 * 60 * 1000;
+}
+
+function isAddedThisWeek(cat) {
+  if (isNew24h(cat)) return true;
+  const ts = parseUtcTimestamp(cat && cat.first_seen);
+  if (Number.isNaN(ts)) return false;
+  const diff = Date.now() - ts;
+  return diff >= -3600000 && diff <= 7 * 24 * 60 * 60 * 1000;
+}
+
+function isPendingAdoption(cat) {
+  return String((cat && cat.personality) || "").toLowerCase().includes("pending");
+}
+
+function getScoreBreakdown(cat) {
+  if (cat && cat.score_breakdown && typeof cat.score_breakdown === "object") {
+    const sb = cat.score_breakdown;
+    return {
+      youth: Math.min(40, Math.max(0, Number(sb.age_points) || 0)),
+      coat: Math.min(40, Math.max(0, Number(sb.color_points) || 0)),
+      temperament: Math.min(20, Math.max(0, Number(sb.cute_points) || 0))
+    };
+  }
+
+  const weeks = Number(cat && cat.age_weeks);
+  let youth = 25;
+  if (!Number.isNaN(weeks) && weeks > 0) {
+    if (weeks <= 9.0) youth = 40;
+    else if (weeks <= 12.0) youth = 36;
+    else if (weeks <= 15.0) youth = 30;
+    else if (weeks <= 18.0) youth = 25;
+    else youth = 20;
+  }
+
+  const colorText = String((cat && cat.color_category) || "").toLowerCase();
+  let coat = 10;
+  if (
+    colorText.includes("bright") ||
+    colorText.includes("white") ||
+    colorText.includes("cream") ||
+    colorText.includes("point")
+  ) {
+    coat = 40;
+  } else if (
+    colorText.includes("pastel") ||
+    colorText.includes("calico") ||
+    colorText.includes("light")
+  ) {
+    coat = 30;
+  }
+
+  const totalScore = Number(cat && cat.bosbos_score);
+  let temperament;
+  if (!Number.isNaN(totalScore) && totalScore > 0) {
+    const inferred = totalScore - youth - coat;
+    if (inferred >= 10 && inferred <= 20) {
+      temperament = inferred;
+    } else {
+      temperament = Math.max(0, Math.min(20, totalScore - youth - coat));
+    }
+  } else {
+    const tagCount = Array.isArray(cat && cat.cute_tags) ? cat.cute_tags.length : 0;
+    temperament = Math.min(20, 10 + tagCount * 2);
+  }
+
+  return { youth, coat, temperament };
+}
+
+function showToast(message) {
+  const toastEl = document.getElementById("toast-notification");
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove("show");
+  }, 3600);
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  document.execCommand("copy");
+  document.body.removeChild(textarea);
+}
+
+// ============================================================================
+// Cloud Synchronization & Firebase
+// ============================================================================
+
 async function syncFromCloud() {
   try {
     const res = await fetch(CLOUD_SYNC_URL, { cache: "no-store" });
@@ -44,7 +292,6 @@ async function syncFromCloud() {
       const cloudVoters = json.data.voters || {};
       let hasChanges = false;
 
-      // Merge community likes taking the maximum
       Object.keys(cloudLikes).forEach(id => {
         const cVal = Number(cloudLikes[id]) || 0;
         const lVal = Number(globalLikes[id]) || 0;
@@ -54,7 +301,6 @@ async function syncFromCloud() {
         }
       });
 
-      // Merge voters
       Object.keys(cloudVoters).forEach(id => {
         if (!catVoters[id]) catVoters[id] = [];
         (cloudVoters[id] || []).forEach(name => {
@@ -108,14 +354,13 @@ function pushToCloud() {
 
 function updateVotesCounter() {
   const totalVotes = Object.values(globalLikes).reduce((sum, v) => sum + (Number(v) || 0), 0);
-  const syncPill = document.getElementById("sync-status-pill");
-  if (syncPill) {
-    syncPill.innerHTML = `🟢 Live Votes: <strong id="community-votes-count">${totalVotes}</strong>`;
+  const countEl = document.getElementById("community-votes-count");
+  if (countEl) {
+    countEl.textContent = String(totalVotes);
   }
 }
 
 function startCloudPolling() {
-  // Sync live votes every 10 seconds while the tab is active
   setInterval(() => {
     if (!document.hidden) {
       syncFromCloud();
@@ -123,69 +368,6 @@ function startCloudPolling() {
   }, 10000);
 }
 
-// URL-based Pick Sharing & Import
-function checkUrlParamsForVotes() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const votesParam = params.get("votes") || params.get("picks") || params.get("likes");
-    const voterName = params.get("by") || params.get("friend") || params.get("from");
-
-    if (votesParam) {
-      const catIds = votesParam.split(",").map(id => id.trim()).filter(Boolean);
-      const importedCatNames = [];
-      let addedCount = 0;
-
-      catIds.forEach(id => {
-        const cat = allCats.find(c => c.id === id);
-        if (cat) {
-          importedCatNames.push(cat.name);
-          globalLikes[id] = (globalLikes[id] || 0) + 1;
-          addedCount++;
-
-          if (voterName) {
-            if (!catVoters[id]) catVoters[id] = [];
-            if (!catVoters[id].includes(voterName)) {
-              catVoters[id].push(voterName);
-            }
-          }
-        }
-      });
-
-      if (addedCount > 0) {
-        localStorage.setItem("bosbos_community_likes", JSON.stringify(globalLikes));
-        localStorage.setItem("bosbos_cat_voters", JSON.stringify(catVoters));
-
-        // Show welcome friend banner
-        const bannerEl = document.getElementById("friend-picks-banner");
-        if (bannerEl) {
-          const sender = voterName ? `<strong>${voterName}</strong>` : "A friend";
-          bannerEl.innerHTML = `
-            <div class="friend-banner-content">
-              <span class="friend-banner-icon">🎉</span>
-              <div>
-                <strong>Friend Votes Imported!</strong><br />
-                ${sender} shared their favorite picks: <strong>${importedCatNames.join(", ")}</strong>! Their votes have been added to the community total.
-              </div>
-            </div>
-            <button class="friend-banner-close" onclick="document.getElementById('friend-picks-banner').style.display='none'">×</button>
-          `;
-          bannerEl.style.display = "flex";
-        }
-
-        pushToCloud();
-
-        // Clean query params so refresh doesn't re-add
-        const cleanUrl = window.location.pathname;
-        window.history.replaceState({}, document.title, cleanUrl);
-      }
-    }
-  } catch (err) {
-    console.warn("Failed checking url votes:", err);
-  }
-}
-
-// Optional Firebase Realtime Database
-let db = null;
 function initFirebase() {
   try {
     if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.projectId && window.firebase) {
@@ -209,77 +391,252 @@ function initFirebase() {
   }
 }
 
+// ============================================================================
+// URL-based Pick Sharing & Import
+// ============================================================================
+
+function checkUrlParamsForVotes() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const votesParam = params.get("votes") || params.get("picks") || params.get("likes");
+    const voterName = params.get("by") || params.get("friend") || params.get("from");
+
+    if (!votesParam) return;
+
+    const catIds = votesParam.split(",").map(id => id.trim()).filter(Boolean);
+    const importedCatNames = [];
+    let addedCount = 0;
+
+    catIds.forEach(id => {
+      const cat = allCats.find(c => c.id === id);
+      if (cat) {
+        importedCatNames.push(cat.name);
+        globalLikes[id] = (globalLikes[id] || 0) + 1;
+        addedCount++;
+
+        if (voterName) {
+          if (!catVoters[id]) catVoters[id] = [];
+          if (!catVoters[id].includes(voterName)) {
+            catVoters[id].push(voterName);
+          }
+        }
+      }
+    });
+
+    if (addedCount > 0) {
+      localStorage.setItem("bosbos_community_likes", JSON.stringify(globalLikes));
+      localStorage.setItem("bosbos_cat_voters", JSON.stringify(catVoters));
+
+      const bannerEl = document.getElementById("friend-picks-banner");
+      if (bannerEl) {
+        const sender = voterName ? `<strong>${escapeHtml(voterName)}</strong>` : "A friend";
+        bannerEl.innerHTML = `
+          <div class="friend-banner-content">
+            <span class="friend-banner-icon" aria-hidden="true">🎉</span>
+            <div>
+              <strong>Friend Votes Imported!</strong><br />
+              ${sender} shared their favorite picks: <strong>${escapeHtml(importedCatNames.join(", "))}</strong>. Their votes have been added to the community total.
+            </div>
+          </div>
+          <button type="button" class="friend-banner-close" aria-label="Dismiss imported votes banner">&times;</button>
+        `;
+        bannerEl.hidden = false;
+        const closeBtn = bannerEl.querySelector(".friend-banner-close");
+        if (closeBtn) {
+          closeBtn.addEventListener("click", () => {
+            bannerEl.hidden = true;
+          });
+        }
+      }
+
+      pushToCloud();
+
+      const cleanUrl = window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
+  } catch (err) {
+    console.warn("Failed checking url votes:", err);
+  }
+}
+
+// ============================================================================
+// Data Loading & Unseen Tracking
+// ============================================================================
+
 async function loadCats() {
   try {
-    const res = await fetch("data/cats.json?t=" + Date.now());
+    const res = await fetch(`data/cats.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    
-    // Strict adoption removal: only keep cats that are active and available
+
     allCats = (data.cats || []).filter(c => !c.status || c.status === "active");
-    
-    // Initialize photo indices
+
     allCats.forEach(c => {
       if (!(c.id in catPhotoIndices)) {
         catPhotoIndices[c.id] = 0;
       }
     });
 
-    // Update stats bar
     const totalEl = document.getElementById("total-cats-count");
-    if (totalEl) totalEl.textContent = allCats.length;
-    
-    const newCount = allCats.filter(c => c.is_new_today).length;
+    if (totalEl) totalEl.textContent = String(allCats.length);
+
+    const new24hCount = allCats.filter(isNew24h).length;
     const newEl = document.getElementById("new-today-count");
-    if (newEl) newEl.textContent = newCount;
-    
-    if (data.updated_at || data.updated_at_calgary) {
-      const updatedEl = document.getElementById("last-updated");
-      if (updatedEl) {
-        if (data.updated_at_calgary) {
-          updatedEl.textContent = data.updated_at_calgary;
-          updatedEl.title = "Calgary Local Time (America/Edmonton)";
-        } else {
-          try {
-            const rawIso = String(data.updated_at);
-            const isoStr = (!rawIso.endsWith("Z") && !rawIso.includes("+")) ? rawIso + "Z" : rawIso;
-            const dt = new Date(isoStr);
-            updatedEl.textContent = dt.toLocaleString("en-US", {
-              timeZone: "America/Edmonton",
-              month: "short",
-              day: "numeric",
-              hour: "numeric",
-              minute: "2-digit",
-              hour12: true,
-              timeZoneName: "short"
-            });
-            updatedEl.title = "Calgary Local Time (America/Edmonton)";
-          } catch (e) {
-            updatedEl.textContent = String(data.updated_at);
-          }
-        }
+    if (newEl) newEl.textContent = String(new24hCount);
+
+    const weekCount = allCats.filter(isAddedThisWeek).length;
+    const weekEl = document.getElementById("new-week-count");
+    if (weekEl) weekEl.textContent = String(weekCount);
+
+    const monitoredSet = new Set([
+      ...MONITORED_SHELTERS,
+      ...allCats.map(c => c.shelter).filter(Boolean)
+    ]);
+    const sheltersMonitoredEl = document.getElementById("shelters-monitored-count");
+    if (sheltersMonitoredEl) {
+      sheltersMonitoredEl.textContent = `${monitoredSet.size} Live`;
+    }
+
+    const updatedEl = document.getElementById("last-updated");
+    if (updatedEl) {
+      if (data.updated_at_central) {
+        updatedEl.textContent = data.updated_at_central;
+        updatedEl.title = "Central Time (America/Chicago)";
+      } else if (data.updated_at) {
+        updatedEl.textContent = formatCentralDateTime(data.updated_at);
+        updatedEl.title = "Central Time (America/Chicago)";
+      } else if (data.updated_at_calgary) {
+        updatedEl.textContent = data.updated_at_calgary;
       }
     }
+
     updateVotesCounter();
   } catch (err) {
     console.error("Failed to load cats data:", err);
+    showToast("Could not refresh kitten shortlist. Please reload the page.");
   }
+}
+
+function getUnseenCats() {
+  const seenSet = new Set(Array.isArray(seenIds) ? seenIds : []);
+  return allCats.filter(c => !seenSet.has(c.id));
+}
+
+function updateUnseenBanner() {
+  const unseenCats = getUnseenCats();
+  const unseenCountEl = document.getElementById("unseen-tab-count");
+  if (unseenCountEl) {
+    unseenCountEl.textContent = String(unseenCats.length);
+  }
+
+  const bannerEl = document.getElementById("unseen-banner");
+  const titleEl = document.getElementById("unseen-banner-title");
+  const subEl = document.getElementById("unseen-banner-sub");
+  if (!bannerEl || !titleEl || !subEl) return;
+
+  if (unseenCats.length === 0) {
+    bannerEl.hidden = true;
+    return;
+  }
+
+  const hasSeenHistory = localStorage.getItem("bosbos_seen_ids") !== null;
+  const noun = unseenCats.length === 1 ? "kitten" : "kittens";
+  titleEl.textContent = hasSeenHistory
+    ? `${unseenCats.length} new ${noun} added since your last visit`
+    : `${unseenCats.length} unseen ${noun} ready to review`;
+
+  const previewNames = unseenCats.slice(0, 4).map(c => c.name).join(", ");
+  const overflow = unseenCats.length > 4 ? ` +${unseenCats.length - 4} more` : "";
+  subEl.textContent = `Fresh matches: ${previewNames}${overflow}`;
+  bannerEl.hidden = false;
+}
+
+function showOnlyUnseen() {
+  setActiveTab("unseen");
+  render();
+}
+
+function markAllSeen() {
+  const merged = new Set(Array.isArray(seenIds) ? seenIds : []);
+  allCats.forEach(c => {
+    if (c.id) merged.add(c.id);
+  });
+  seenIds = Array.from(merged);
+  localStorage.setItem("bosbos_seen_ids", JSON.stringify(seenIds));
+  updateUnseenBanner();
+  if (activeTab === "unseen") {
+    setActiveTab("all");
+  }
+  render();
+  showToast("All current kittens marked as seen.");
 }
 
 function populateShelterDropdown() {
   const shelterEl = document.getElementById("shelter-select");
   if (!shelterEl) return;
-  
-  const shelters = Array.from(new Set(allCats.map(c => c.shelter).filter(Boolean)));
-  ["MEOW Foundation", "Calgary Humane Society", "Cochrane & Area Humane Society"].forEach(s => {
-    if (!shelters.includes(s)) shelters.push(s);
+
+  const countsByShelter = {};
+  allCats.forEach(c => {
+    if (c.shelter) {
+      countsByShelter[c.shelter] = (countsByShelter[c.shelter] || 0) + 1;
+    }
   });
-  
-  shelterEl.innerHTML = `<option value="all">🏠 All Shelters (${shelters.length} Available)</option>` +
-    shelters.map(s => `<option value="${s}">${s}</option>`).join("");
+
+  const shelters = Array.from(
+    new Set([...MONITORED_SHELTERS, ...Object.keys(countsByShelter)])
+  );
+
+  shelterEl.innerHTML =
+    `<option value="all">All ${shelters.length} Monitored Shelters (${allCats.length} matches)</option>` +
+    shelters
+      .map(s => {
+        const count = countsByShelter[s] || 0;
+        return `<option value="${escapeHtml(s)}">${escapeHtml(s)} (${count})</option>`;
+      })
+      .join("");
+
+  if (shelters.includes(selectedShelter)) {
+    shelterEl.value = selectedShelter;
+  } else {
+    selectedShelter = "all";
+    shelterEl.value = "all";
+  }
+}
+
+// ============================================================================
+// Event Listeners & Safe Delegation
+// ============================================================================
+
+function setActiveTab(tabKey) {
+  activeTab = tabKey;
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    const isMatch = btn.dataset.tab === tabKey;
+    btn.classList.toggle("active", isMatch);
+    btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+  });
+}
+
+function resetFilters() {
+  searchQuery = "";
+  selectedShelter = "all";
+  maxAge = 20;
+  setActiveTab("all");
+
+  const searchEl = document.getElementById("search-input");
+  if (searchEl) searchEl.value = "";
+
+  const shelterEl = document.getElementById("shelter-select");
+  if (shelterEl) shelterEl.value = "all";
+
+  const sliderEl = document.getElementById("age-slider");
+  const ageDisplayEl = document.getElementById("age-val");
+  if (sliderEl) sliderEl.value = "20";
+  if (ageDisplayEl) ageDisplayEl.textContent = "20 wks";
+
+  render();
 }
 
 function setupEventListeners() {
-  // Search Input
   const searchEl = document.getElementById("search-input");
   if (searchEl) {
     searchEl.addEventListener("input", (e) => {
@@ -288,7 +645,6 @@ function setupEventListeners() {
     });
   }
 
-  // Shelter Select
   const shelterEl = document.getElementById("shelter-select");
   if (shelterEl) {
     shelterEl.addEventListener("change", (e) => {
@@ -297,7 +653,6 @@ function setupEventListeners() {
     });
   }
 
-  // Sort Dropdown
   const sortEl = document.getElementById("sort-select");
   if (sortEl) {
     sortEl.addEventListener("change", (e) => {
@@ -306,17 +661,13 @@ function setupEventListeners() {
     });
   }
 
-  // Filter Tabs
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeTab = btn.dataset.tab;
+      setActiveTab(btn.dataset.tab || "all");
       render();
     });
   });
 
-  // Age Slider
   const sliderEl = document.getElementById("age-slider");
   const ageDisplayEl = document.getElementById("age-val");
   if (sliderEl) {
@@ -327,7 +678,33 @@ function setupEventListeners() {
     });
   }
 
-  // Share Buttons
+  const resetBtn = document.getElementById("reset-filters-btn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", resetFilters);
+  }
+
+  const showUnseenBtn = document.getElementById("show-unseen-btn");
+  if (showUnseenBtn) {
+    showUnseenBtn.addEventListener("click", showOnlyUnseen);
+  }
+
+  const markSeenBtn = document.getElementById("mark-seen-btn");
+  if (markSeenBtn) {
+    markSeenBtn.addEventListener("click", markAllSeen);
+  }
+
+  const voterInput = document.getElementById("voter-name-input");
+  if (voterInput) {
+    voterInput.addEventListener("input", (e) => {
+      const cleaned = e.target.value.trim();
+      if (cleaned) {
+        localStorage.setItem("bosbos_voter_name", cleaned);
+      } else {
+        localStorage.removeItem("bosbos_voter_name");
+      }
+    });
+  }
+
   const shareBtn = document.getElementById("share-btn");
   if (shareBtn) {
     shareBtn.addEventListener("click", shareGeneralLink);
@@ -338,54 +715,159 @@ function setupEventListeners() {
     sharePicksBtn.addEventListener("click", shareMyPicks);
   }
 
-  // Modal Close
+  // Card grid click & touch swipe delegation
+  const gridEl = document.getElementById("cats-grid");
+  if (gridEl) {
+    gridEl.addEventListener("click", (e) => {
+      const actionEl = e.target.closest("[data-action]");
+      if (!actionEl) return;
+
+      const action = actionEl.dataset.action;
+      const catId = actionEl.dataset.catId;
+
+      if (action === "reset-filters") {
+        resetFilters();
+        return;
+      }
+
+      if (!catId) return;
+
+      if (action === "prev-photo") {
+        e.preventDefault();
+        e.stopPropagation();
+        changePhoto(catId, -1);
+      } else if (action === "next-photo") {
+        e.preventDefault();
+        e.stopPropagation();
+        changePhoto(catId, 1);
+      } else if (action === "set-photo") {
+        e.preventDefault();
+        e.stopPropagation();
+        setPhoto(catId, Number(actionEl.dataset.photoIndex));
+      } else if (action === "like") {
+        toggleLike(catId);
+      } else if (action === "details") {
+        const cat = allCats.find(c => c.id === catId);
+        if (cat) openModal(cat);
+      }
+    });
+
+    gridEl.addEventListener("touchstart", (e) => {
+      const wrap = e.target.closest(".card-image-wrap[data-cat-id]");
+      if (!wrap || !e.touches || e.touches.length === 0) return;
+      const catId = wrap.dataset.catId;
+      touchStartX[catId] = e.touches[0].clientX;
+      touchStartY[catId] = e.touches[0].clientY;
+    }, { passive: true });
+
+    gridEl.addEventListener("touchend", (e) => {
+      const wrap = e.target.closest(".card-image-wrap[data-cat-id]");
+      if (!wrap || !e.changedTouches || e.changedTouches.length === 0) return;
+      const catId = wrap.dataset.catId;
+      if (touchStartX[catId] === undefined) return;
+
+      const deltaX = e.changedTouches[0].clientX - touchStartX[catId];
+      const deltaY = e.changedTouches[0].clientY - touchStartY[catId];
+
+      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 35) {
+        changePhoto(catId, deltaX < 0 ? 1 : -1);
+      }
+
+      delete touchStartX[catId];
+      delete touchStartY[catId];
+    }, { passive: true });
+    gridEl.addEventListener("error", (e) => {
+      const img = e.target;
+      if (img && img.tagName === "IMG" && !img.dataset.fallbackApplied) {
+        img.dataset.fallbackApplied = "1";
+        img.src = FALLBACK_PHOTO;
+      }
+    }, true);
+  }
+
+  // Modal controls & keyboard accessibility
   const modalClose = document.getElementById("modal-close");
   const modalOverlay = document.getElementById("modal-overlay");
-  if (modalClose && modalOverlay) {
-    modalClose.addEventListener("click", () => modalOverlay.classList.remove("active"));
+  const modalBody = document.getElementById("modal-body");
+
+  if (modalClose) {
+    modalClose.addEventListener("click", closeModal);
+  }
+  if (modalOverlay) {
     modalOverlay.addEventListener("click", (e) => {
-      if (e.target === modalOverlay) modalOverlay.classList.remove("active");
+      if (e.target === modalOverlay) closeModal();
     });
   }
+  if (modalBody) {
+    modalBody.addEventListener("click", (e) => {
+      const actionEl = e.target.closest("[data-action]");
+      if (!actionEl || !activeModalCatId) return;
+      const action = actionEl.dataset.action;
+      if (action === "modal-prev-photo") {
+        changeModalPhoto(activeModalCatId, -1);
+      } else if (action === "modal-next-photo") {
+        changeModalPhoto(activeModalCatId, 1);
+      } else if (action === "modal-set-photo") {
+        setModalPhoto(activeModalCatId, Number(actionEl.dataset.photoIndex));
+      }
+    });
+
+    modalBody.addEventListener("error", (e) => {
+      const img = e.target;
+      if (img && img.tagName === "IMG" && !img.dataset.fallbackApplied) {
+        img.dataset.fallbackApplied = "1";
+        img.src = FALLBACK_PHOTO;
+      }
+    }, true);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (!modalOverlay || !modalOverlay.classList.contains("active")) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal();
+    } else if (e.key === "ArrowLeft" && activeModalCatId) {
+      e.preventDefault();
+      changeModalPhoto(activeModalCatId, -1);
+    } else if (e.key === "ArrowRight" && activeModalCatId) {
+      e.preventDefault();
+      changeModalPhoto(activeModalCatId, 1);
+    }
+  });
 }
 
-// Photo Navigation & Swipe Handlers
+// ============================================================================
+// Photo Navigation & Modal
+// ============================================================================
+
 function getCatPhotos(cat) {
-  if (cat.images && Array.isArray(cat.images) && cat.images.length > 0) {
-    return cat.images;
+  if (cat && Array.isArray(cat.images) && cat.images.length > 0) {
+    return cat.images.map(url => safeUrl(url, FALLBACK_PHOTO));
   }
-  return [cat.image_url || 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80'];
+  return [safeUrl(cat && cat.image_url, FALLBACK_PHOTO)];
 }
 
-function changePhoto(catId, delta, e) {
-  if (e) {
-    e.stopPropagation();
-    e.preventDefault();
-  }
+function changePhoto(catId, delta) {
   const cat = allCats.find(c => c.id === catId);
   if (!cat) return;
-  
+
   const photos = getCatPhotos(cat);
   if (photos.length <= 1) return;
-  
+
   let currentIdx = catPhotoIndices[catId] || 0;
   currentIdx = (currentIdx + delta + photos.length) % photos.length;
   catPhotoIndices[catId] = currentIdx;
-  
+
   updateCardPhotoDisplay(cat, currentIdx, photos);
 }
 
-function setPhoto(catId, targetIdx, e) {
-  if (e) {
-    e.stopPropagation();
-    e.preventDefault();
-  }
+function setPhoto(catId, targetIdx) {
   const cat = allCats.find(c => c.id === catId);
   if (!cat) return;
-  
+
   const photos = getCatPhotos(cat);
   if (targetIdx < 0 || targetIdx >= photos.length) return;
-  
+
   catPhotoIndices[catId] = targetIdx;
   updateCardPhotoDisplay(cat, targetIdx, photos);
 }
@@ -393,82 +875,236 @@ function setPhoto(catId, targetIdx, e) {
 function updateCardPhotoDisplay(cat, currentIdx, photos) {
   const card = document.getElementById(`card-${cat.id}`);
   if (!card) return;
-  
+
   const imgEl = card.querySelector(".card-image");
   if (imgEl) {
     imgEl.src = photos[currentIdx];
   }
-  
+
   const counterEl = document.getElementById(`counter-${cat.id}`);
   if (counterEl) {
     counterEl.textContent = `${currentIdx + 1} / ${photos.length}`;
   }
-  
-  // Update dots
-  const dots = card.querySelectorAll(".carousel-dot");
-  dots.forEach((dot, idx) => {
-    if (idx === currentIdx) {
-      dot.classList.add("active");
-    } else {
-      dot.classList.remove("active");
-    }
+
+  card.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
+    dot.classList.toggle("active", idx === currentIdx);
   });
 }
 
-// Touch swipe handlers
-function onTouchStart(catId, e) {
-  if (e.touches && e.touches.length > 0) {
-    touchStartX[catId] = e.touches[0].clientX;
-    touchStartY[catId] = e.touches[0].clientY;
+function syncModalPhotoDisplay(catId, idx, photos) {
+  const mImg = document.getElementById(`modal-img-${catId}`);
+  if (mImg) mImg.src = photos[idx];
+
+  const mCounter = document.getElementById(`modal-counter-${catId}`);
+  if (mCounter) mCounter.textContent = `${idx + 1} / ${photos.length}`;
+
+  const modalBody = document.getElementById("modal-body");
+  if (modalBody) {
+    modalBody.querySelectorAll(".carousel-dot").forEach((dot, dotIdx) => {
+      dot.classList.toggle("active", dotIdx === idx);
+    });
   }
 }
 
-function onTouchEnd(catId, e) {
-  if (!touchStartX[catId]) return;
-  
-  const touchEndX = e.changedTouches[0].clientX;
-  const touchEndY = e.changedTouches[0].clientY;
-  
-  const deltaX = touchEndX - touchStartX[catId];
-  const deltaY = touchEndY - touchStartY[catId];
-  
-  // If horizontal swipe is dominant and exceeds threshold (35px)
-  if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 35) {
-    if (deltaX < 0) {
-      // Swipe Left -> Next Photo
-      changePhoto(catId, 1, e);
-    } else {
-      // Swipe Right -> Prev Photo
-      changePhoto(catId, -1, e);
-    }
-  }
-  
-  delete touchStartX[catId];
-  delete touchStartY[catId];
+function changeModalPhoto(catId, delta) {
+  const cat = allCats.find(c => c.id === catId);
+  if (!cat) return;
+  const photos = getCatPhotos(cat);
+  if (photos.length <= 1) return;
+
+  let cur = catPhotoIndices[catId] || 0;
+  cur = (cur + delta + photos.length) % photos.length;
+  catPhotoIndices[catId] = cur;
+
+  syncModalPhotoDisplay(catId, cur, photos);
+  updateCardPhotoDisplay(cat, cur, photos);
 }
+
+function setModalPhoto(catId, targetIdx) {
+  const cat = allCats.find(c => c.id === catId);
+  if (!cat) return;
+  const photos = getCatPhotos(cat);
+  if (targetIdx < 0 || targetIdx >= photos.length) return;
+
+  catPhotoIndices[catId] = targetIdx;
+  syncModalPhotoDisplay(catId, targetIdx, photos);
+  updateCardPhotoDisplay(cat, targetIdx, photos);
+}
+
+window.changeModalPhoto = changeModalPhoto;
+window.setModalPhoto = setModalPhoto;
+
+function openModal(cat) {
+  const modalOverlay = document.getElementById("modal-overlay");
+  const modalTitle = document.getElementById("modal-title");
+  const modalBody = document.getElementById("modal-body");
+  const modalClose = document.getElementById("modal-close");
+  if (!modalOverlay || !modalTitle || !modalBody) return;
+
+  lastFocusedElement = document.activeElement;
+  activeModalCatId = cat.id;
+
+  const photos = getCatPhotos(cat);
+  const modalPhotoIdx = catPhotoIndices[cat.id] || 0;
+  const breakdown = getScoreBreakdown(cat);
+  const firstSpotted = formatCentralDateTime(cat.first_seen);
+  const lastVerified = formatCentralDateTime(cat.last_seen);
+  const ageWeeksText = cat.age_weeks ? ` (~${cat.age_weeks} wks)` : "";
+  const statusText = cat.personality || "Available for Adoption";
+
+  const galleryHtml = `
+    <div class="modal-gallery">
+      <img id="modal-img-${escapeHtml(cat.id)}" class="modal-gallery-img" src="${escapeHtml(photos[modalPhotoIdx])}" alt="${escapeHtml(cat.name)}" />
+      <div class="badge-photo-count">
+        <span aria-hidden="true">📷</span>
+        <span id="modal-counter-${escapeHtml(cat.id)}">${modalPhotoIdx + 1} / ${photos.length}</span>
+      </div>
+      ${photos.length > 1 ? `
+        <button type="button" class="carousel-btn carousel-prev" data-action="modal-prev-photo" aria-label="Previous photo">‹</button>
+        <button type="button" class="carousel-btn carousel-next" data-action="modal-next-photo" aria-label="Next photo">›</button>
+        <div class="carousel-dots">
+          ${photos.map((_, i) => `
+            <button type="button" class="carousel-dot ${i === modalPhotoIdx ? "active" : ""}" data-action="modal-set-photo" data-photo-index="${i}" aria-label="Photo ${i + 1}"></button>
+          `).join("")}
+        </div>
+      ` : ""}
+    </div>
+  `;
+
+  modalTitle.textContent = `${cat.name} — ${cat.shelter}`;
+  modalBody.innerHTML = `
+    ${galleryHtml}
+
+    <section class="modal-score-section" aria-label="Bosbos Score Breakdown">
+      <div class="modal-score-header">
+        <span class="modal-score-heading">Bosbos Score Breakdown</span>
+        <span class="modal-score-total">${escapeHtml(cat.bosbos_score)} / 100</span>
+      </div>
+      <div class="score-bars-grid">
+        <div class="score-bar-row">
+          <div class="score-bar-header">
+            <span>Youth (&le; 20 wks)</span>
+            <span>${breakdown.youth} / 40</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill fill-youth" data-bar-pct="${Math.round((breakdown.youth / 40) * 100)}"></div>
+          </div>
+        </div>
+        <div class="score-bar-row">
+          <div class="score-bar-header">
+            <span>Coat &amp; Palette</span>
+            <span>${breakdown.coat} / 40</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill fill-coat" data-bar-pct="${Math.round((breakdown.coat / 40) * 100)}"></div>
+          </div>
+        </div>
+        <div class="score-bar-row">
+          <div class="score-bar-header">
+            <span>Temperament &amp; Cute Traits</span>
+            <span>${breakdown.temperament} / 20</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill fill-temperament" data-bar-pct="${Math.round((breakdown.temperament / 20) * 100)}"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-meta-grid">
+      <div class="modal-meta-card">
+        <span class="modal-meta-label">Age</span>
+        <span class="modal-meta-value">${escapeHtml(cat.age_str || "Kitten")}${escapeHtml(ageWeeksText)}</span>
+      </div>
+      <div class="modal-meta-card">
+        <span class="modal-meta-label">Sex</span>
+        <span class="modal-meta-value">${escapeHtml(cat.sex || "Female")}</span>
+      </div>
+      <div class="modal-meta-card">
+        <span class="modal-meta-label">Breed</span>
+        <span class="modal-meta-value">${escapeHtml(cat.breed || "Rescue Mix")}</span>
+      </div>
+      <div class="modal-meta-card">
+        <span class="modal-meta-label">Color Palette</span>
+        <span class="modal-meta-value">${escapeHtml(cat.color_category || "Standard")}</span>
+      </div>
+      <div class="modal-meta-card">
+        <span class="modal-meta-label">Status</span>
+        <span class="modal-meta-value">${escapeHtml(statusText)}</span>
+      </div>
+      <div class="modal-meta-card">
+        <span class="modal-meta-label">Shelter Phone</span>
+        <span class="modal-meta-value">${escapeHtml(cat.shelter_phone || "See shelter website")}</span>
+      </div>
+      <div class="modal-meta-card">
+        <span class="modal-meta-label">Shelter Location</span>
+        <span class="modal-meta-value">${escapeHtml(cat.shelter_location || "Calgary, AB")}</span>
+      </div>
+    </div>
+
+    <div class="modal-timestamps">
+      <div class="modal-meta-card">
+        <span class="modal-meta-label">First Spotted</span>
+        <span class="modal-meta-value">${escapeHtml(firstSpotted)}</span>
+      </div>
+      <div class="modal-meta-card">
+        <span class="modal-meta-label">Last Verified</span>
+        <span class="modal-meta-value">${escapeHtml(lastVerified)}</span>
+      </div>
+    </div>
+
+    <div class="modal-bio-box">
+      <span class="modal-bio-title">Bio &amp; Personality</span>
+      <p>${escapeHtml(cat.bio || "Gentle and lovely kitten ready for meeting and adoption.")}</p>
+    </div>
+
+    <a href="${escapeHtml(safeUrl(cat.adoption_url))}" target="_blank" rel="noopener noreferrer" class="btn-adopt modal-adopt-btn">
+      Apply to Adopt ${escapeHtml(cat.name)} on Shelter Website ↗
+    </a>
+  `;
+
+  modalBody.querySelectorAll(".score-bar-fill[data-bar-pct]").forEach(bar => {
+    bar.style.width = `${bar.dataset.barPct}%`;
+  });
+
+  modalOverlay.classList.add("active");
+  modalOverlay.setAttribute("aria-hidden", "false");
+  if (modalClose) modalClose.focus();
+}
+
+function closeModal() {
+  const modalOverlay = document.getElementById("modal-overlay");
+  if (!modalOverlay) return;
+  modalOverlay.classList.remove("active");
+  modalOverlay.setAttribute("aria-hidden", "true");
+  activeModalCatId = null;
+  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+    lastFocusedElement.focus();
+  }
+  lastFocusedElement = null;
+}
+
+// ============================================================================
+// Friend Voting & Sharing (Toast Notifications, No alert())
+// ============================================================================
 
 function toggleLike(catId) {
   const isCurrentlyFav = localFavorites.includes(catId);
   const currentLikes = Number(globalLikes[catId]) || 0;
-  let voterName = localStorage.getItem("bosbos_voter_name") || "";
+  const voterInput = document.getElementById("voter-name-input");
+  const voterName = (voterInput ? voterInput.value : localStorage.getItem("bosbos_voter_name") || "").trim();
+
+  if (voterName) {
+    localStorage.setItem("bosbos_voter_name", voterName);
+  }
 
   if (isCurrentlyFav) {
-    // Remove like
     localFavorites = localFavorites.filter(id => id !== catId);
     globalLikes[catId] = Math.max(0, currentLikes - 1);
     if (voterName && catVoters[catId]) {
       catVoters[catId] = catVoters[catId].filter(n => n !== voterName);
     }
   } else {
-    // Add like
-    if (!voterName) {
-      const input = prompt("🐾 What is your name? (Your friend will see your name alongside the kittens you vote for!):", "");
-      if (input && input.trim()) {
-        voterName = input.trim();
-        localStorage.setItem("bosbos_voter_name", voterName);
-      }
-    }
-
     localFavorites.push(catId);
     globalLikes[catId] = currentLikes + 1;
 
@@ -491,174 +1127,136 @@ function toggleLike(catId) {
 
 function updateMyPicksCount() {
   const countEl = document.getElementById("my-picks-count");
-  if (countEl) countEl.textContent = localFavorites.length;
+  if (countEl) countEl.textContent = String(localFavorites.length);
 }
 
-function shareMyPicks() {
+async function shareMyPicks() {
   if (localFavorites.length === 0) {
-    alert("🐾 You haven't voted for any kittens yet!\n\nClick the heart (🤍) on any kittens you like first, then tap 'Send My Picks' to share them with your friend.");
+    showToast("Tap the heart on at least one kitten first, then tap Send My Picks.");
     return;
   }
 
-  let voterName = localStorage.getItem("bosbos_voter_name") || "";
-  if (!voterName) {
-    const input = prompt("What is your name so your friend knows who these picks are from? (e.g. Sarah):", "");
-    if (input && input.trim()) {
-      voterName = input.trim();
-      localStorage.setItem("bosbos_voter_name", voterName);
-    }
+  const voterInput = document.getElementById("voter-name-input");
+  const voterName = (voterInput ? voterInput.value : localStorage.getItem("bosbos_voter_name") || "").trim();
+  if (voterName) {
+    localStorage.setItem("bosbos_voter_name", voterName);
   }
 
   const base = window.location.origin + window.location.pathname;
-  const shareUrl = `${base}?picks=${localFavorites.join(",")}${voterName ? `&by=${encodeURIComponent(voterName)}` : ''}`;
+  const shareUrl = `${base}?picks=${localFavorites.join(",")}${voterName ? `&by=${encodeURIComponent(voterName)}` : ""}`;
 
   const shareData = {
-    title: `My favorite kittens for Bosbos! 🐾`,
-    text: `Hey! I voted for ${localFavorites.length} kitten${localFavorites.length > 1 ? 's' : ''} on the Bosbos adoption shortlist. Check out my picks here: ${shareUrl}`,
+    title: "My favorite kittens for Bosbos!",
+    text: `Hey! I voted for ${localFavorites.length} kitten${localFavorites.length > 1 ? "s" : ""} on the Bosbos adoption shortlist. Check out my picks here: ${shareUrl}`,
     url: shareUrl
   };
 
   if (navigator.share) {
-    navigator.share(shareData).catch(() => {});
-  } else {
-    navigator.clipboard.writeText(shareUrl).then(() => {
-      alert(`🎉 Link with your picks copied to clipboard!\n\nSend this link to your friend on WhatsApp, iMessage, or text so they can see all the kittens you voted for.`);
-    });
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  try {
+    await copyTextToClipboard(shareUrl);
+    showToast(`Copied link with ${localFavorites.length} favorite pick${localFavorites.length > 1 ? "s" : ""} to clipboard!`);
+  } catch (err) {
+    showToast("Unable to copy automatically — copy the URL from your address bar.");
   }
 }
 
-function shareGeneralLink() {
+async function shareGeneralLink() {
   const base = window.location.origin + window.location.pathname;
   const shareData = {
-    title: "Help me find Bosbos! 🐾",
-    text: "Hey! I'm planning to adopt a kitten named Bosbos in December. Check out the shortlisted kittens in Calgary and vote for your favorites!",
+    title: "Help me find Bosbos!",
+    text: "Check out the daily shortlisted kittens across 15 Calgary & area shelters and vote for your favorites!",
     url: base
   };
 
   if (navigator.share) {
-    navigator.share(shareData).catch(() => {});
-  } else {
-    navigator.clipboard.writeText(base).then(() => {
-      alert("🐾 Link copied to clipboard! Share it with friends to vote on kittens.");
-    });
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  try {
+    await copyTextToClipboard(base);
+    showToast("Shortlist link copied to clipboard! Share it with friends to vote.");
+  } catch (err) {
+    showToast("Unable to copy automatically — share the page URL from your browser.");
   }
 }
 
-function openModal(cat) {
-  const modalOverlay = document.getElementById("modal-overlay");
-  const modalTitle = document.getElementById("modal-title");
-  const modalBody = document.getElementById("modal-body");
-  
-  const photos = getCatPhotos(cat);
-  let modalPhotoIdx = catPhotoIndices[cat.id] || 0;
-  
-  const renderModalGallery = () => {
-    return `
-      <div style="position: relative; width: 100%; height: 280px; border-radius: 14px; overflow: hidden; background: #f1f5f9; margin-bottom: 16px;">
-        <img id="modal-img-${cat.id}" src="${photos[modalPhotoIdx]}" alt="${cat.name}" style="width: 100%; height: 100%; object-fit: cover;" />
-        <div class="badge-photo-count">
-          <span>📷</span> <span id="modal-counter-${cat.id}">${modalPhotoIdx + 1} / ${photos.length}</span>
-        </div>
-        ${photos.length > 1 ? `
-          <button class="carousel-btn carousel-prev" onclick="changeModalPhoto('${cat.id}', -1)">‹</button>
-          <button class="carousel-btn carousel-next" onclick="changeModalPhoto('${cat.id}', 1)">›</button>
-          <div class="carousel-dots" style="bottom: 12px; left: 16px;">
-            ${photos.map((_, i) => `<span class="carousel-dot ${i === modalPhotoIdx ? 'active' : ''}" onclick="setModalPhoto('${cat.id}', ${i})"></span>`).join("")}
-          </div>
-        ` : ''}
-      </div>
-    `;
-  };
+// ============================================================================
+// Filtering, Sorting & Rendering
+// ============================================================================
 
-  modalTitle.textContent = `${cat.name} — ${cat.shelter}`;
-  modalBody.innerHTML = `
-    ${renderModalGallery()}
-    <div style="display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
-      <div style="flex: 1; min-width: 200px;">
-        <p style="margin-bottom: 6px;"><strong>Age:</strong> ${cat.age_str} (~${cat.age_weeks} weeks)</p>
-        <p style="margin-bottom: 6px;"><strong>Sex:</strong> ${cat.sex}</p>
-        <p style="margin-bottom: 6px;"><strong>Breed:</strong> ${cat.breed || 'Rescue Mix'}</p>
-        <p style="margin-bottom: 6px;"><strong>Color:</strong> ${cat.color_category}</p>
-        <p style="margin-bottom: 6px;"><strong>Shelter:</strong> ${cat.shelter} (${cat.shelter_location || 'Calgary'})</p>
-        <p style="margin-bottom: 6px;"><strong>Phone:</strong> ${cat.shelter_phone || 'See website'}</p>
-        <p style="margin-bottom: 6px;"><strong>Bosbos Score:</strong> <span style="color: #f43f5e; font-weight: bold;">${cat.bosbos_score}/100</span></p>
-      </div>
-    </div>
-    <div style="background: #f8fafc; padding: 14px; border-radius: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; color: #334155;">
-      <strong>Bio & Personality:</strong><br/>
-      ${cat.bio || 'Gentle and lovely kitten ready for meeting and adoption.'}
-    </div>
-    <a href="${cat.adoption_url}" target="_blank" class="btn-adopt" style="display: block; text-align: center;">
-      Apply to Adopt ${cat.name} on Shelter Website →
-    </a>
-  `;
-  modalOverlay.classList.add("active");
+function updateFilterSummary(filteredCount) {
+  const summaryEl = document.getElementById("results-summary");
+  if (summaryEl) {
+    const noun = filteredCount === 1 ? "match" : "matches";
+    summaryEl.textContent = `Showing ${filteredCount} of ${allCats.length} ${noun}`;
+  }
+
+  const hasActiveFilters =
+    activeTab !== "all" ||
+    selectedShelter !== "all" ||
+    maxAge < 20 ||
+    searchQuery !== "";
+
+  const resetBtn = document.getElementById("reset-filters-btn");
+  if (resetBtn) {
+    resetBtn.hidden = !hasActiveFilters;
+  }
 }
-
-window.changeModalPhoto = function(catId, delta) {
-  const cat = allCats.find(c => c.id === catId);
-  if (!cat) return;
-  const photos = getCatPhotos(cat);
-  let cur = catPhotoIndices[catId] || 0;
-  cur = (cur + delta + photos.length) % photos.length;
-  catPhotoIndices[catId] = cur;
-  
-  const mImg = document.getElementById(`modal-img-${catId}`);
-  if (mImg) mImg.src = photos[cur];
-  const mCounter = document.getElementById(`modal-counter-${catId}`);
-  if (mCounter) mCounter.textContent = `${cur + 1} / ${photos.length}`;
-  
-  // also sync card
-  updateCardPhotoDisplay(cat, cur, photos);
-};
-
-window.setModalPhoto = function(catId, targetIdx) {
-  const cat = allCats.find(c => c.id === catId);
-  if (!cat) return;
-  const photos = getCatPhotos(cat);
-  if (targetIdx < 0 || targetIdx >= photos.length) return;
-  catPhotoIndices[catId] = targetIdx;
-  
-  const mImg = document.getElementById(`modal-img-${catId}`);
-  if (mImg) mImg.src = photos[targetIdx];
-  const mCounter = document.getElementById(`modal-counter-${catId}`);
-  if (mCounter) mCounter.textContent = `${targetIdx + 1} / ${photos.length}`;
-  
-  // also sync card
-  updateCardPhotoDisplay(cat, targetIdx, photos);
-};
 
 function render() {
   const gridEl = document.getElementById("cats-grid");
   if (!gridEl) return;
 
+  const seenSet = new Set(Array.isArray(seenIds) ? seenIds : []);
+
   // 1. Filter
-  let filtered = allCats.filter(cat => {
-    // Strict adoption removal
+  const filtered = allCats.filter(cat => {
     if (cat.status && cat.status !== "active") return false;
+    if (selectedShelter !== "all" && cat.shelter !== selectedShelter) return false;
+    if (cat.age_weeks && Number(cat.age_weeks) > maxAge) return false;
 
-    // Shelter filter
-    if (selectedShelter !== "all" && cat.shelter !== selectedShelter) {
-      return false;
-    }
-
-    // Age check
-    if (cat.age_weeks && cat.age_weeks > maxAge) return false;
-
-    // Search query
     if (searchQuery) {
-      const matchText = [cat.name, cat.shelter, cat.breed, cat.bio, cat.color_category].join(" ").toLowerCase();
+      const matchText = [
+        cat.name,
+        cat.shelter,
+        cat.breed,
+        cat.bio,
+        cat.color_category,
+        cat.personality
+      ].join(" ").toLowerCase();
       if (!matchText.includes(searchQuery)) return false;
     }
 
-    // Tabs
     const likesCount = globalLikes[cat.id] || 0;
     const isFav = localFavorites.includes(cat.id);
+    const colorLower = String(cat.color_category || "").toLowerCase();
 
     if (activeTab === "liked" && likesCount <= 0) return false;
     if (activeTab === "favorites" && !isFav) return false;
-    if (activeTab === "new" && !cat.is_new_today) return false;
-    if (activeTab === "white" && !cat.color_category.toLowerCase().includes("white") && !cat.color_category.toLowerCase().includes("cream")) return false;
+    if (activeTab === "new" && !isNew24h(cat)) return false;
+    if (activeTab === "week" && !isAddedThisWeek(cat)) return false;
+    if (activeTab === "unseen" && seenSet.has(cat.id)) return false;
+    if (
+      activeTab === "white" &&
+      !colorLower.includes("white") &&
+      !colorLower.includes("cream") &&
+      !colorLower.includes("point")
+    ) {
+      return false;
+    }
 
     return true;
   });
@@ -668,28 +1266,39 @@ function render() {
     const likesA = globalLikes[a.id] || 0;
     const likesB = globalLikes[b.id] || 0;
 
+    if (activeSort === "newest") {
+      const timeDiff = parseFirstSeenMs(b) - parseFirstSeenMs(a);
+      if (timeDiff !== 0) return timeDiff;
+      return (b.bosbos_score || 0) - (a.bosbos_score || 0);
+    }
     if (activeSort === "most_liked") {
       if (likesB !== likesA) return likesB - likesA;
-      return b.bosbos_score - a.bosbos_score;
+      return (b.bosbos_score || 0) - (a.bosbos_score || 0);
     }
     if (activeSort === "score") {
-      return b.bosbos_score - a.bosbos_score;
-    }
-    if (activeSort === "youngest") {
+      if ((b.bosbos_score || 0) !== (a.bosbos_score || 0)) {
+        return (b.bosbos_score || 0) - (a.bosbos_score || 0);
+      }
       return (a.age_weeks || 99) - (b.age_weeks || 99);
     }
-    if (activeSort === "newest") {
-      return (b.is_new_today ? 1 : 0) - (a.is_new_today ? 1 : 0);
+    if (activeSort === "youngest") {
+      if ((a.age_weeks || 99) !== (b.age_weeks || 99)) {
+        return (a.age_weeks || 99) - (b.age_weeks || 99);
+      }
+      return (b.bosbos_score || 0) - (a.bosbos_score || 0);
     }
     return 0;
   });
+
+  updateFilterSummary(filtered.length);
 
   // 3. Render Cards
   if (filtered.length === 0) {
     gridEl.innerHTML = `
       <div class="empty-state">
         <h3>No kittens matching current filters 🐾</h3>
-        <p>Try switching the shelter filter or adjusting the age slider.</p>
+        <p>Try clearing a filter, switching shelters, or increasing the max age slider.</p>
+        <button type="button" class="btn-reset" data-action="reset-filters">Reset All Filters</button>
       </div>
     `;
     return;
@@ -703,80 +1312,94 @@ function render() {
     const currentPhotoUrl = photos[curPhotoIdx] || photos[0];
     const hasMultiplePhotos = photos.length > 1;
 
+    const isNew = isNew24h(cat);
+    const isUnseen = !seenSet.has(cat.id);
+    const isPending = isPendingAdoption(cat);
+
+    const statusBadgesHtml = [
+      isNew
+        ? '<span class="badge-new">NEW</span>'
+        : isUnseen
+          ? '<span class="badge-unseen">UNSEEN</span>'
+          : "",
+      isPending ? '<span class="badge-pending">⏳ Pending</span>' : ""
+    ].filter(Boolean).join("");
+
     const cuteTagsHtml = (cat.cute_tags || [])
-      .map(tag => `<span class="cute-tag">✨ ${tag}</span>`)
+      .slice(0, 4)
+      .map(tag => `<span class="cute-tag">✨ ${escapeHtml(tag)}</span>`)
       .join("");
 
     const voters = catVoters[cat.id] || [];
     const votersHtml = voters.length > 0
-      ? `<div class="voters-tag" title="Voted by ${voters.join(', ')}">👥 Liked by ${voters.slice(0, 3).join(", ")}${voters.length > 3 ? ` +${voters.length - 3}` : ''}</div>`
-      : '';
+      ? `<div class="voters-tag" title="Voted by ${escapeHtml(voters.join(", "))}">👥 Liked by ${escapeHtml(voters.slice(0, 3).join(", "))}${voters.length > 3 ? ` +${voters.length - 3}` : ""}</div>`
+      : "";
+
+    const ageLabel = cat.age_weeks
+      ? `~${Math.round(Number(cat.age_weeks))} wks`
+      : (cat.age_str || "Kitten");
+
+    const freshnessLine = formatAddedFreshness(cat.first_seen);
+    const safeCatId = escapeHtml(cat.id);
 
     return `
-      <div class="cat-card" id="card-${cat.id}">
-        <!-- Image with Touch Swipe and Photo Counter -->
-        <div class="card-image-wrap" 
-             ontouchstart="onTouchStart('${cat.id}', event)" 
-             ontouchend="onTouchEnd('${cat.id}', event)">
-          
-          <img class="card-image" src="${currentPhotoUrl}" alt="${cat.name}" loading="lazy" />
-          
-          ${cat.is_new_today ? '<span class="badge-new">NEW TODAY</span>' : ''}
-          <span class="badge-score">⭐ ${cat.bosbos_score}% Match</span>
-          
-          <!-- Photo Counter Badge -->
+      <article class="cat-card" id="card-${safeCatId}">
+        <div class="card-image-wrap" data-cat-id="${safeCatId}">
+          <img class="card-image" src="${escapeHtml(currentPhotoUrl)}" alt="${escapeHtml(cat.name)} at ${escapeHtml(cat.shelter)}" loading="lazy" />
+
+          ${statusBadgesHtml ? `<div class="card-badges-left">${statusBadgesHtml}</div>` : ""}
+          <span class="badge-score">⭐ ${escapeHtml(cat.bosbos_score)}% Match</span>
+
           <div class="badge-photo-count">
-            <span>📷</span>
-            <span id="counter-${cat.id}">
-              ${hasMultiplePhotos ? `${curPhotoIdx + 1} / ${photos.length}` : '1 photo'}
+            <span aria-hidden="true">📷</span>
+            <span id="counter-${safeCatId}">
+              ${hasMultiplePhotos ? `${curPhotoIdx + 1} / ${photos.length}` : "1 photo"}
             </span>
           </div>
 
-          <!-- Carousel Controls if multiple pictures -->
           ${hasMultiplePhotos ? `
-            <button class="carousel-btn carousel-prev" 
-                    title="Previous photo" 
-                    onclick="changePhoto('${cat.id}', -1, event)">‹</button>
-            <button class="carousel-btn carousel-next" 
-                    title="Next photo" 
-                    onclick="changePhoto('${cat.id}', 1, event)">›</button>
-            
+            <button type="button" class="carousel-btn carousel-prev" data-action="prev-photo" data-cat-id="${safeCatId}" aria-label="Previous photo of ${escapeHtml(cat.name)}">‹</button>
+            <button type="button" class="carousel-btn carousel-next" data-action="next-photo" data-cat-id="${safeCatId}" aria-label="Next photo of ${escapeHtml(cat.name)}">›</button>
             <div class="carousel-dots">
               ${photos.map((_, i) => `
-                <span class="carousel-dot ${i === curPhotoIdx ? 'active' : ''}" 
-                      onclick="setPhoto('${cat.id}', ${i}, event)" 
-                      title="Photo ${i + 1}"></span>
+                <button type="button" class="carousel-dot ${i === curPhotoIdx ? "active" : ""}" data-action="set-photo" data-cat-id="${safeCatId}" data-photo-index="${i}" aria-label="Show photo ${i + 1}"></button>
               `).join("")}
             </div>
-
-            <div class="swipe-hint">👈 Swipe for more photos 👉</div>
-          ` : ''}
+          ` : ""}
         </div>
 
         <div class="card-content">
           <div class="card-header-row">
-            <div>
-              <h2 class="cat-name">${cat.name}</h2>
+            <div class="card-title-group">
+              <h2 class="cat-name">${escapeHtml(cat.name)}</h2>
+              <p class="cat-freshness">${escapeHtml(freshnessLine)}</p>
               ${votersHtml}
             </div>
-            <button class="like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${cat.id}')" title="Vote for ${cat.name}">
-              <span>${isLiked ? '❤️' : '🤍'}</span>
-              <span id="likes-count-${cat.id}">${likesCount}</span>
+            <button type="button" class="like-btn ${isLiked ? "liked" : ""}" data-action="like" data-cat-id="${safeCatId}" aria-pressed="${isLiked ? "true" : "false"}" aria-label="Vote for ${escapeHtml(cat.name)}">
+              <span aria-hidden="true">${isLiked ? "❤️" : "🤍"}</span>
+              <span id="likes-count-${safeCatId}">${likesCount}</span>
             </button>
           </div>
+
           <div class="info-pills">
-            <span class="pill pill-age">🍼 ${cat.age_str} (~${cat.age_weeks} wks)</span>
-            <span class="pill pill-shelter">🏠 ${cat.shelter}</span>
-            <span class="pill pill-palette">🎨 ${cat.color_category}</span>
+            <span class="pill pill-age">🍼 ${escapeHtml(ageLabel)}</span>
+            <span class="pill pill-shelter">🏠 ${escapeHtml(cat.shelter)}</span>
+            <span class="pill pill-palette">🎨 ${escapeHtml(cat.color_category || "Standard")}</span>
           </div>
-          <p class="cat-bio">${cat.bio || 'Gentle and affectionate kitten available for adoption in Calgary.'}</p>
-          <div class="cute-tags">${cuteTagsHtml}</div>
+
+          <p class="cat-bio">${escapeHtml(cat.bio || "Gentle and affectionate kitten available for adoption.")}</p>
+          ${cuteTagsHtml ? `<div class="cute-tags">${cuteTagsHtml}</div>` : ""}
+
           <div class="card-actions">
-            <button class="btn-details" onclick='openModal(${JSON.stringify(cat).replace(/'/g, "&apos;")})'>Details (${photos.length} 📷)</button>
-            <a href="${cat.adoption_url}" target="_blank" rel="noopener noreferrer" class="btn-adopt">Meet / Apply →</a>
+            <button type="button" class="btn-details" data-action="details" data-cat-id="${safeCatId}">
+              Details (${photos.length} ${photos.length === 1 ? "photo" : "photos"})
+            </button>
+            <a href="${escapeHtml(safeUrl(cat.adoption_url))}" target="_blank" rel="noopener noreferrer" class="btn-adopt">
+              Meet / Apply ↗
+            </a>
           </div>
         </div>
-      </div>
+      </article>
     `;
   }).join("");
 }

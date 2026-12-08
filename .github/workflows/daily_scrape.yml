@@ -2,8 +2,8 @@ name: Calgary Cat Scraper & Live Deployment
 
 on:
   schedule:
-    # Runs every morning at 6:00 AM Calgary Local Time (13:00 UTC MST)
-    - cron: '0 13 * * *'
+    # Runs every morning at 6:00 AM Central Time (12:00 UTC CST)
+    - cron: '0 12 * * *'
   push:
     branches:
       - main
@@ -45,7 +45,7 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add data/ public/data/
-          git diff --staged --quiet || (git commit -m "chore(data): automated twice-daily kitten shortlist update [skip ci]" && git push)
+          git diff --staged --quiet || (git commit -m "chore(data): automated daily 6am CT kitten shortlist update [skip ci]" && git push)
 
       - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v3

@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bosbos Kitten Finder 🐾 Calgary Daily Adoption Shortlist</title>
+  <title>Finding Bosbos — Calgary &amp; Area Daily Kitten Shortlist</title>
+  <meta name="description" content="Daily curated shortlist of adoptable female kittens (under 20 weeks) across 15 Calgary and surrounding Alberta animal shelters and rescues.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>">
-  
+
   <!-- Firebase SDKs for Realtime Community Likes -->
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
@@ -14,101 +18,157 @@
 </head>
 <body>
   <div class="container">
-    <!-- Navigation Bar -->
-    <nav class="nav-bar">
-      <div class="nav-brand">🐾 <strong>Finding Bosbos</strong></div>
-      <div class="nav-links">
-        <a href="index.html" class="nav-link active">🐱 Daily Shortlist</a>
-        <a href="shelters.html" class="nav-link">🏛️ Shelters & Fees Guide</a>
+    <!-- Sticky Navigation Bar -->
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-brand-mark" aria-hidden="true">🐾</span>
+        <span>Finding <span class="nav-brand-accent">Bosbos</span></span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="index.html" class="nav-link active" aria-current="page">Daily Shortlist</a>
+          <a href="shelters.html" class="nav-link">Shelters &amp; Fees (15)</a>
+        </div>
+        <span class="nav-schedule-badge" title="Automated shelter sync schedule">Daily 6:00 AM CT</span>
       </div>
     </nav>
 
-    <!-- Hero Header -->
+    <!-- Editorial Hero & Compact KPI Strip -->
     <header class="hero">
-      <div class="hero-badge">🐾 Calgary Kitten Search • December 2026 Target</div>
-      <h1>Finding <span>Bosbos</span></h1>
-      <p>
-        Daily automated shortlist of female kittens (&le; 20 weeks) with bright/white colors and cute features across Calgary Humane Society, MEOW Foundation, and regional rescues.
+      <p class="hero-eyebrow">Calgary &amp; Foothills Adoption Monitor</p>
+      <h1>Finding <span class="hero-accent">Bosbos</span></h1>
+      <p class="hero-subtitle">
+        Daily automated shortlist of female kittens (&le; 20 weeks) scored for youth, bright/cream coat traits, and gentle temperament across 15 Calgary and area rescues.
       </p>
 
-      <div class="stats-bar">
-        <div class="stat-pill">Total Candidates: <strong id="total-cats-count">0</strong></div>
-        <div class="stat-pill">New Today: <strong id="new-today-count">0</strong></div>
-        <div class="stat-pill">Shelters Monitored: <strong>3+ Live</strong></div>
-        <div class="stat-pill" id="sync-status-pill">🟢 Live Votes: <strong id="community-votes-count">0</strong></div>
-        <div class="stat-pill" title="Calgary Local Time (MST/MDT)">Updated: <strong id="last-updated">Just now</strong></div>
+      <div class="stats-bar" aria-label="Shortlist metrics">
+        <div class="stat-pill">
+          <span>Active Matches</span>
+          <strong id="total-cats-count">0</strong>
+        </div>
+        <div class="stat-pill stat-pill-highlight">
+          <span>New (24h)</span>
+          <strong id="new-today-count">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span>Added This Week</span>
+          <strong id="new-week-count">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span>Shelters Monitored</span>
+          <strong id="shelters-monitored-count">15 Live</strong>
+        </div>
+        <div class="stat-pill stat-pill-live" id="sync-status-pill">
+          <span>Live Votes</span>
+          <strong id="community-votes-count">0</strong>
+        </div>
+        <div class="stat-pill" title="Central Time (America/Chicago)">
+          <span>Last Updated</span>
+          <strong id="last-updated">Loading…</strong>
+        </div>
       </div>
     </header>
 
     <!-- Social Action Bar -->
-    <div class="actions-bar">
+    <section class="actions-bar" aria-label="Friend voting and sharing">
       <div>
-        <strong style="color: #0f172a; font-size: 15px;">👥 Friend Voting Active</strong>
-        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Tap the heart on any kitten to vote. Votes sync live across all friends!</p>
+        <strong class="actions-info-title">Friend Voting Active</strong>
+        <p class="actions-info-desc">Tap the heart on any kitten to vote and share your shortlist link with friends.</p>
       </div>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-        <button class="btn-share" id="share-picks-btn" style="background: linear-gradient(135deg, #ec4899, #f43f5e);" title="Send the kittens you liked directly to your friend">
-          <span>💌</span> Send My Picks (<span id="my-picks-count">0</span>)
+      <div class="actions-controls">
+        <div class="voter-name-wrap">
+          <label for="voter-name-input" class="voter-name-label">Your Name:</label>
+          <input type="text" id="voter-name-input" class="voter-name-input" maxlength="24" placeholder="Optional" aria-label="Your name for friend voting" />
+        </div>
+        <button type="button" class="btn-share btn-share-primary" id="share-picks-btn" title="Copy a link with the kittens you liked">
+          <span aria-hidden="true">💌</span>
+          <span>Send My Picks (<span id="my-picks-count">0</span>)</span>
         </button>
-        <button class="btn-share" id="share-btn" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-          <span>🔗</span> Share Link
+        <button type="button" class="btn-share btn-share-secondary" id="share-btn">
+          <span aria-hidden="true">🔗</span> Share Link
         </button>
       </div>
-    </div>
+    </section>
 
     <!-- Friend Welcome & Import Banner -->
-    <div id="friend-picks-banner" class="friend-banner" style="display: none;"></div>
+    <div id="friend-picks-banner" class="friend-banner" role="status" hidden></div>
+
+    <!-- New Since Last Visit Banner -->
+    <section id="unseen-banner" class="unseen-banner" aria-label="New kittens since your last visit" hidden>
+      <div class="unseen-banner-body">
+        <span class="unseen-banner-icon" aria-hidden="true">✨</span>
+        <div>
+          <p class="unseen-banner-title" id="unseen-banner-title">New kittens since your last visit</p>
+          <p class="unseen-banner-sub" id="unseen-banner-sub"></p>
+        </div>
+      </div>
+      <div class="unseen-banner-actions">
+        <button type="button" class="btn-banner-primary" id="show-unseen-btn">Show Only Unseen</button>
+        <button type="button" class="btn-banner-ghost" id="mark-seen-btn">Mark All Seen</button>
+      </div>
+    </section>
 
     <!-- Filter & Sort Controls -->
-    <section class="controls-card">
+    <section class="controls-card" aria-label="Filter and sort kittens">
       <div class="filter-row">
-        <input type="text" id="search-input" class="search-input" placeholder="🔍 Search by kitten name, shelter, breed, or personality..." />
-        
-        <!-- Shelter Filter Dropdown -->
-        <select id="shelter-select" class="shelter-select">
-          <option value="all">🏠 All Shelters</option>
-          <option value="MEOW Foundation">MEOW Foundation</option>
-          <option value="Calgary Humane Society">Calgary Humane Society</option>
-          <option value="Cochrane & Area Humane Society">Cochrane & Area Humane Society</option>
+        <input type="search" id="search-input" class="search-input" placeholder="Search by kitten name, shelter, breed, or personality…" aria-label="Search kittens" />
+
+        <select id="shelter-select" class="shelter-select" aria-label="Filter by shelter">
+          <option value="all">All 15 Monitored Shelters</option>
         </select>
 
-        <!-- Sort Dropdown -->
-        <select id="sort-select" class="sort-select">
-          <option value="most_liked">🔥 Most Liked by Friends</option>
-          <option value="score">🎯 Bosbos Match Score (High to Low)</option>
-          <option value="youngest">🍼 Youngest Age First</option>
-          <option value="newest">✨ Newly Added First</option>
+        <select id="sort-select" class="sort-select" aria-label="Sort kittens">
+          <option value="newest" selected>✨ Newest First</option>
+          <option value="score">🎯 Bosbos Match Score</option>
+          <option value="youngest">🍼 Youngest First</option>
+          <option value="most_liked">❤️ Most Liked by Friends</option>
         </select>
       </div>
 
-      <div class="filter-tabs">
-        <button class="tab-btn active" data-tab="all">All Matches</button>
-        <button class="tab-btn" data-tab="liked">❤️ Liked by Friends</button>
-        <button class="tab-btn" data-tab="favorites">⭐ My Favorites</button>
-        <button class="tab-btn" data-tab="new">🌟 New Today</button>
-        <button class="tab-btn" data-tab="white">🤍 White / Cream Palette</button>
+      <div class="filter-tabs" role="tablist" aria-label="Quick category filters">
+        <button type="button" class="tab-btn active" data-tab="all" role="tab" aria-selected="true">All Matches</button>
+        <button type="button" class="tab-btn" data-tab="new" role="tab" aria-selected="false">New 24h</button>
+        <button type="button" class="tab-btn" data-tab="week" role="tab" aria-selected="false">This Week</button>
+        <button type="button" class="tab-btn" data-tab="unseen" role="tab" aria-selected="false">Unseen <span class="tab-count" id="unseen-tab-count">0</span></button>
+        <button type="button" class="tab-btn" data-tab="white" role="tab" aria-selected="false">Bright White / Cream</button>
+        <button type="button" class="tab-btn" data-tab="favorites" role="tab" aria-selected="false">My Favorites</button>
+        <button type="button" class="tab-btn" data-tab="liked" role="tab" aria-selected="false">Liked by Friends</button>
       </div>
 
-      <div class="slider-container">
-        <label for="age-slider">Max Age: <strong id="age-val" style="color: #f43f5e;">20 wks</strong></label>
-        <input type="range" id="age-slider" class="age-slider" min="6" max="20" step="1" value="20" />
+      <div class="controls-footer">
+        <div class="slider-container">
+          <label for="age-slider">Max Age: <strong id="age-val" class="age-value">20 wks</strong></label>
+          <input type="range" id="age-slider" class="age-slider" min="6" max="20" step="1" value="20" />
+        </div>
+        <div class="results-meta">
+          <span class="results-summary" id="results-summary">Showing 0 matches</span>
+          <button type="button" class="btn-reset" id="reset-filters-btn" hidden>Reset Filters</button>
+        </div>
       </div>
     </section>
 
     <!-- Kitten Cards Grid -->
-    <main class="cats-grid" id="cats-grid">
+    <main class="cats-grid" id="cats-grid" aria-live="polite">
       <!-- Dynamically populated via app.js -->
     </main>
+
+    <footer class="site-footer">
+      <span>Finding Bosbos • Automated daily check at 6:00 AM CT across 15 Calgary &amp; regional rescues.</span>
+      <a href="shelters.html">Compare all 15 shelters, fees &amp; inclusions →</a>
+    </footer>
   </div>
 
   <!-- Detail Modal -->
-  <div class="modal-overlay" id="modal-overlay">
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal-card">
-      <button class="modal-close" id="modal-close">&times;</button>
-      <h2 id="modal-title" style="margin-bottom: 16px; font-size: 1.4rem; color: #0f172a;"></h2>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <h2 id="modal-title" class="modal-title"></h2>
       <div id="modal-body"></div>
     </div>
   </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="app.js"></script>
 </body>

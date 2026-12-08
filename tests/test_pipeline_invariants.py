@@ -441,8 +441,10 @@ class TestSortingAndRankingInvariants(unittest.TestCase):
             data = json.load(f)
 
         self.assertIn("cats", data)
+        self.assertIn("updated_at_central", data)
         cats = data["cats"]
         self.assertGreater(len(cats), 0, "Production cats.json must contain candidate cats")
+        self.assertEqual(data.get("total_candidates"), len(cats))
 
         for i in range(len(cats) - 1):
             c1 = cats[i]
@@ -466,10 +468,12 @@ class TestSortingAndRankingInvariants(unittest.TestCase):
 
         # Invariant 3: All exported cats must be active, female, <= 20.5 weeks
         for c in cats:
+            self.assertEqual(c["id"], c["id"].lower(), f"Exported id must be lowercase: {c['id']}")
             self.assertEqual(c["status"], "active")
             self.assertIn(c["sex"], ["Female", "F"])
             self.assertLessEqual(c["age_weeks"], 20.5)
             self.assertGreaterEqual(c["bosbos_score"], 40, "Candidate matches must have a score >= 40")
+            self.assertEqual(c["photos_count"], len(c["images"]))
 
     def test_synthetic_permutations_strictly_satisfy_score_desc_age_asc(self):
         """Stress-test export_to_json with a randomized dataset containing multiple tied scores,
@@ -558,7 +562,7 @@ class TestMasterPipelineEndToEndExecution(unittest.TestCase):
 
     @patch("scrape_and_update.save_and_update_cats")
     def test_run_pipeline_handles_scraper_exceptions_gracefully(self, mock_save):
-        """If half of the scrapers throw exceptions and others return valid data,
+        """If half of the 15 scrapers throw exceptions and others return valid data,
         run_pipeline must continue and pass valid unique cats to save_and_update_cats."""
         mock_save.return_value = []
 
@@ -587,7 +591,14 @@ class TestMasterPipelineEndToEndExecution(unittest.TestCase):
              patch("scrape_and_update.scrape_pawsitive_cats", side_effect=Exception("Simulated Pawsitive 500")), \
              patch("scrape_and_update.scrape_arf_cats", return_value=[]), \
              patch("scrape_and_update.scrape_frfa_cats", side_effect=RuntimeError("Simulated FRFA failure")), \
-             patch("scrape_and_update.scrape_aarcs_cats", return_value=[]):
+             patch("scrape_and_update.scrape_aarcs_cats", return_value=[]), \
+             patch("scrape_and_update.scrape_furball_cats", side_effect=ConnectionError("Simulated Furball failure")), \
+             patch("scrape_and_update.scrape_cars_cats", return_value=[]), \
+             patch("scrape_and_update.scrape_tailstotell_cats", side_effect=TimeoutError("Simulated Tails to Tell timeout")), \
+             patch("scrape_and_update.scrape_wildrose_cats", return_value=[]), \
+             patch("scrape_and_update.scrape_bowvalley_cats", side_effect=RuntimeError("Simulated Bow Valley failure")), \
+             patch("scrape_and_update.scrape_heavencanwait_cats", return_value=[]), \
+             patch("scrape_and_update.scrape_happycat_cats", side_effect=Exception("Simulated Happy Cat 500")):
 
             res = scrape_and_update.run_pipeline()
 

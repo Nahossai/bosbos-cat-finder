@@ -51,6 +51,13 @@ ALL_SHELTER_SPECS = [
     ("arf", "scraper.arf_scraper", "scrape_arf_cats", "Animal Rescue Foundation (ARF)"),
     ("frfa", "scraper.frfa_scraper", "scrape_frfa_cats", "Feline Rescue Foundation of Alberta"),
     ("aarcs", "scraper.aarcs_scraper", "scrape_aarcs_cats", "AARCS"),
+    ("furball", "scraper.furball_scraper", "scrape_furball_cats", "Furball Force Animal Rescue"),
+    ("cars", "scraper.cars_scraper", "scrape_cars_cats", "Calgary Animal Rescue Society (CARS)"),
+    ("tailstotell", "scraper.tailstotell_scraper", "scrape_tailstotell_cats", "Tails to Tell Animal Rescue Shelter"),
+    ("wildrose", "scraper.wildrose_scraper", "scrape_wildrose_cats", "Wild Rose Humane Society"),
+    ("bowvalley", "scraper.bowvalley_scraper", "scrape_bowvalley_cats", "Bow Valley SPCA"),
+    ("heavencanwait", "scraper.heavencanwait_scraper", "scrape_heavencanwait_cats", "Heaven Can Wait Animal Rescue Foundation"),
+    ("happycat", "scraper.happycat_scraper", "scrape_happycat_cats", "Happy Cat Sanctuary Society of Alberta"),
 ]
 
 
@@ -90,10 +97,10 @@ def validate_cat_record_contract(test_case: unittest.TestCase, cat: dict):
 # ==============================================================================
 
 class TestTier1ScraperContracts(unittest.TestCase):
-    """Verifies that all 8 shelter scraper contracts conform to specification."""
+    """Verifies that all 15 shelter scraper contracts conform to specification."""
 
     def test_standard_contract_validator_with_synthetic_shelter_records(self):
-        """Tests that synthetic conforming records for all 8 shelters pass contract validation."""
+        """Tests that synthetic conforming records for all 15 shelters pass contract validation."""
         sample_shelter_records = [
             {
                 "id": "chs_12345",
@@ -147,7 +154,7 @@ class TestTier1ScraperContracts(unittest.TestCase):
                 "source_type": "Cat-Only Rescue Shelter"
             },
             {
-                "id": "calgary_a0963248",
+                "id": "clgr_a0963248",
                 "name": "Apple Crumble",
                 "shelter": "City of Calgary Animal Services",
                 "shelter_location": "Calgary, AB (2201 Portland St SE)",
@@ -164,11 +171,11 @@ class TestTier1ScraperContracts(unittest.TestCase):
                 "source_type": "Municipal Shelter"
             },
             {
-                "id": "pm_azul",
+                "id": "pmrf-azul",
                 "name": "Azul",
                 "shelter": "Pawsitive Match Rescue Foundation",
                 "shelter_location": "Calgary, AB",
-                "shelter_phone": "",
+                "shelter_phone": "(403) 456-5998",
                 "sex": "Female",
                 "age_str": "4 months",
                 "breed": "Domestic Longhair",
@@ -181,11 +188,11 @@ class TestTier1ScraperContracts(unittest.TestCase):
                 "source_type": "Foster Rescue"
             },
             {
-                "id": "arf_c4569f",
+                "id": "arf-4569",
                 "name": "Bella",
-                "shelter": "Animal Rescue Foundation (ARF)",
+                "shelter": "Animal Rescue Foundation (ARF) Alberta",
                 "shelter_location": "Calgary, AB",
-                "shelter_phone": "",
+                "shelter_phone": "(403) 243-1910",
                 "sex": "Female",
                 "age_str": "10 weeks",
                 "breed": "Domestic Shorthair",
@@ -198,11 +205,11 @@ class TestTier1ScraperContracts(unittest.TestCase):
                 "source_type": "Rescue Foundation"
             },
             {
-                "id": "frfa_ace",
+                "id": "frfa-ace",
                 "name": "Ace",
-                "shelter": "Feline Rescue Foundation of Alberta",
+                "shelter": "Feline Rescue Foundation of Alberta (FRFA)",
                 "shelter_location": "Calgary, AB",
-                "shelter_phone": "",
+                "shelter_phone": "(403) 247-2489",
                 "sex": "Male",
                 "age_str": "8 weeks",
                 "breed": "Domestic Shorthair",
@@ -217,9 +224,9 @@ class TestTier1ScraperContracts(unittest.TestCase):
             {
                 "id": "aarcs_misty",
                 "name": "Misty",
-                "shelter": "AARCS",
-                "shelter_location": "Calgary, AB",
-                "shelter_phone": "",
+                "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
+                "shelter_location": "5060 74 Avenue Southeast, Calgary, AB",
+                "shelter_phone": "(403) 250-7377",
                 "sex": "Female",
                 "age_str": "14 weeks",
                 "breed": "Siamese Mix",
@@ -230,7 +237,126 @@ class TestTier1ScraperContracts(unittest.TestCase):
                 "bio": "Beautiful point kitten",
                 "adoption_url": "https://aarcs.ca/adoptable-cats/misty",
                 "source_type": "Rescue Organization"
-            }
+            },
+            {
+                "id": "furball_jam_01",
+                "name": "Jam",
+                "shelter": "Furball Force Animal Rescue",
+                "shelter_location": "Calgary, AB",
+                "shelter_phone": "info@furballforce.org",
+                "sex": "Female",
+                "age_str": "16 weeks",
+                "breed": "Domestic Short Hair",
+                "personality": "Available for Adoption",
+                "image_url": "https://static.wixstatic.com/media/jam.jpg",
+                "images": ["https://static.wixstatic.com/media/jam.jpg"],
+                "photos_count": 1,
+                "bio": "Sweet playful kitten",
+                "adoption_url": "https://www.furballforce.org/adoptable-cats/jam",
+                "source_type": "Foster-Based Rescue"
+            },
+            {
+                "id": "cars_551122",
+                "name": "Clover",
+                "shelter": "Calgary Animal Rescue Society (CARS)",
+                "shelter_location": "Calgary, AB",
+                "shelter_phone": "(403) 816-0759",
+                "sex": "Female",
+                "age_str": "12 weeks",
+                "breed": "Domestic Shorthair (White)",
+                "personality": "Available for Adoption",
+                "image_url": "https://g.petango.com/photos/clover.jpg",
+                "images": ["https://g.petango.com/photos/clover.jpg"],
+                "photos_count": 1,
+                "bio": "Friendly kitten",
+                "adoption_url": "https://ws.petango.com/webservices/adoptablesearch/wsAdoptableAnimalDetails2.aspx?id=551122",
+                "source_type": "Foster-Based Rescue"
+            },
+            {
+                "id": "ttt_2000490504",
+                "name": "Turtle",
+                "shelter": "Tails to Tell Animal Rescue Shelter",
+                "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
+                "shelter_phone": "(403) 946-0400",
+                "sex": "Female",
+                "age_str": "11 weeks old",
+                "breed": "Domestic Shorthair",
+                "personality": "Available for Adoption",
+                "image_url": "https://24petconnect.com/image/turtle.jpg",
+                "images": ["https://24petconnect.com/image/turtle.jpg"],
+                "photos_count": 1,
+                "bio": "Adorable sweet kitten",
+                "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000490504",
+                "source_type": "Cat-Only Rescue Shelter"
+            },
+            {
+                "id": "wildrose_ivy",
+                "name": "Ivy",
+                "shelter": "Wild Rose Humane Society",
+                "shelter_location": "Didsbury, AB (~45 min N of Calgary)",
+                "shelter_phone": "(403) 335-8297",
+                "sex": "Female",
+                "age_str": "11 weeks",
+                "breed": "Domestic Shorthair",
+                "personality": "Available for Adoption",
+                "image_url": "https://static.wixstatic.com/media/ivy.jpg",
+                "images": ["https://static.wixstatic.com/media/ivy.jpg"],
+                "photos_count": 1,
+                "bio": "Curious young kitten",
+                "adoption_url": "https://www.wildrosehumane.ca/adoptable-animals/ivy",
+                "source_type": "Humane Society"
+            },
+            {
+                "id": "bvspca_101",
+                "name": "Willow",
+                "shelter": "Bow Valley SPCA",
+                "shelter_location": "123 Bow Meadows Cres, Canmore, AB (~55 min W of Calgary)",
+                "shelter_phone": "(403) 609-2022",
+                "sex": "Female",
+                "age_str": "14 weeks",
+                "breed": "Domestic Shorthair (Calico)",
+                "personality": "Available for Adoption",
+                "image_url": "https://www.bowvalleyspca.org/media/images/willow.jpg",
+                "images": ["https://www.bowvalleyspca.org/media/images/willow.jpg"],
+                "photos_count": 1,
+                "bio": "Gentle and affectionate",
+                "adoption_url": "https://www.bowvalleyspca.org/adopt/cats/willow/",
+                "source_type": "No-Kill SPCA"
+            },
+            {
+                "id": "hcw_prod_01",
+                "name": "Peony",
+                "shelter": "Heaven Can Wait Animal Rescue Foundation",
+                "shelter_location": "High River / Foothills, AB (~35 min S of Calgary)",
+                "shelter_phone": "(403) 601-2520",
+                "sex": "Female",
+                "age_str": "12 weeks",
+                "breed": "Domestic Shorthair",
+                "personality": "Available for Adoption",
+                "image_url": "https://static.wixstatic.com/media/peony.jpg",
+                "images": ["https://static.wixstatic.com/media/peony.jpg"],
+                "photos_count": 1,
+                "bio": "Sweet kitten looking for a forever home",
+                "adoption_url": "https://www.heavencanwait.ca/product-page/peony",
+                "source_type": "Rescue Sanctuary"
+            },
+            {
+                "id": "happycat_daisy",
+                "name": "Daisy",
+                "shelter": "Happy Cat Sanctuary Society of Alberta",
+                "shelter_location": "Strathmore, AB (~35 min E of Calgary)",
+                "shelter_phone": "(403) 983-2287",
+                "sex": "Female",
+                "age_str": "13 weeks",
+                "breed": "Domestic Short Hair",
+                "personality": "Available for Adoption",
+                "image_url": "https://static.wixstatic.com/media/daisy.jpg",
+                "images": ["https://static.wixstatic.com/media/daisy.jpg"],
+                "photos_count": 1,
+                "bio": "Playful sanctuary kitten",
+                "adoption_url": "https://www.happycatsanctuary.net/adoptable-cats/daisy",
+                "source_type": "Cat-Only Rescue"
+            },
         ]
         for record in sample_shelter_records:
             validate_cat_record_contract(self, record)
@@ -260,7 +386,7 @@ class TestTier1ScraperContracts(unittest.TestCase):
                         self.fail(f"{func_name} raised uncaught exception on network failure: {e}")
 
     def test_existing_scrapers_mocked_contract_compliance(self):
-        """Tests that CHS, Cochrane, and MEOW scraper parsing produces schema-compliant cat records."""
+        """Tests that CHS, Cochrane, MEOW, and FRFA scraper parsing produces schema-compliant cat records."""
         # 1. Test CHS parsing with sample HTML
         from scraper.chs_scraper import scrape_chs_cats
         chs_html = """
@@ -323,6 +449,69 @@ class TestTier1ScraperContracts(unittest.TestCase):
             validate_cat_record_contract(self, cats[0])
             self.assertEqual(cats[0]["name"], "Frosty")
             self.assertEqual(cats[0]["sex"], "Female")
+
+        # 4. Test FRFA parsing (_extract_cats_from_html and scrape_frfa_cats mocked HTML)
+        from scraper.frfa_scraper import _extract_cats_from_html, scrape_frfa_cats, FRFA_PAGES
+        frfa_individual_html = """
+        <div class="foogallery-container">
+            <div class="fg-item">
+                <a data-attachment-id="9001"
+                   data-caption-title="Pearl"
+                   data-caption-desc="Pearl is a sweet 10 weeks old female kitten. She loves toys and cuddles."
+                   href="https://frfa.ca/wp-content/uploads/pearl-full.jpg">
+                    <img alt="Pearl" src="https://frfa.ca/wp-content/uploads/pearl-thumb.jpg" />
+                </a>
+            </div>
+        </div>
+        """
+        frfa_bonded_html = """
+        <div class="foogallery-container">
+            <div class="fg-item">
+                <a data-attachment-id="9002"
+                   data-caption-title="Milo &amp; Otis"
+                   data-caption-desc="Born August 2026. He is a playful boy looking for a home with his brother."
+                   href="https://frfa.ca/wp-content/uploads/milo-otis.jpg">
+                    <img alt="Milo &amp; Otis" data-src-fg="https://frfa.ca/wp-content/uploads/milo-otis-fg.jpg" />
+                </a>
+            </div>
+        </div>
+        """
+        direct_cats = _extract_cats_from_html(frfa_individual_html, FRFA_PAGES[0])
+        self.assertEqual(len(direct_cats), 1)
+        validate_cat_record_contract(self, direct_cats[0])
+        self.assertEqual(direct_cats[0]["id"], "frfa-9001")
+        self.assertEqual(direct_cats[0]["name"], "Pearl")
+        self.assertEqual(direct_cats[0]["sex"], "Female")
+        self.assertEqual(direct_cats[0]["age_str"], "10 weeks old")
+
+        def mock_frfa_get(url, **kwargs):
+            resp = MagicMock()
+            if "wp-json/wp/v2/pages/2766" in url:
+                resp.status_code = 403
+                resp.text = "One moment, please..."
+            elif "adopt-a-cat/individuals" in url:
+                resp.status_code = 200
+                resp.text = frfa_individual_html
+            elif "wp-json/wp/v2/pages/2761" in url:
+                resp.status_code = 200
+                resp.json.return_value = {"content": {"rendered": frfa_bonded_html}}
+            else:
+                resp.status_code = 404
+                resp.text = ""
+            return resp
+
+        with patch("requests.get", side_effect=mock_frfa_get):
+            cats = scrape_frfa_cats()
+            self.assertEqual(len(cats), 2)
+            for cat_rec in cats:
+                validate_cat_record_contract(self, cat_rec)
+            self.assertEqual(cats[0]["id"], "frfa-9001")
+            self.assertEqual(cats[0]["name"], "Pearl")
+            self.assertEqual(cats[1]["id"], "frfa-9002")
+            self.assertEqual(cats[1]["name"], "Milo & Otis")
+            self.assertEqual(cats[1]["sex"], "Male")
+            self.assertEqual(cats[1]["personality"], "Bonded Pair")
+            self.assertIsNotNone(parse_age_to_weeks(cats[1]["age_str"]))
 
 
 class TestTier1RankerAndDatabaseContracts(unittest.TestCase):

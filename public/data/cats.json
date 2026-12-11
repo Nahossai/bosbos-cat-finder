@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-10T02:46:52.127224",
-  "updated_at_calgary": "Dec 09, 2026, 08:46 PM CST",
-  "updated_at_central": "Dec 09, 2026, 08:46 PM CST",
+  "updated_at": "2026-12-11T05:41:46.204511",
+  "updated_at_calgary": "Dec 10, 2026, 11:41 PM CST",
+  "updated_at_central": "Dec 10, 2026, 11:41 PM CST",
   "timezone": "America/Edmonton",
-  "total_candidates": 29,
+  "total_candidates": 28,
   "target_criteria": {
     "name": "Bosbos",
     "sex": "Female",
@@ -34,15 +34,15 @@
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
         "snuggle",
-        "little",
         "purring",
-        "loving",
         "purr",
+        "loving",
+        "little",
         "fluffy"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-10T02:46:52.100663",
-      "is_new_today": true,
+      "last_seen": "2026-12-11T05:41:46.187399",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 3,
@@ -75,12 +75,12 @@
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
         "little",
-        "adorable",
         "sweet",
-        "gentle"
+        "gentle",
+        "adorable"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -111,15 +111,15 @@
       "bosbos_score": 85,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
-        "little",
-        "sweet",
-        "soft",
         "purring",
-        "sweetest",
-        "purr"
+        "purr",
+        "soft",
+        "little",
+        "gentle",
+        "sweetest"
       ],
       "first_seen": "2026-11-27T21:45:20.332289",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -150,13 +150,13 @@
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
         "cozy",
-        "little",
-        "sweet",
         "soft",
-        "gentle"
+        "little",
+        "gentle",
+        "sweet"
       ],
       "first_seen": "2026-12-08T23:25:49.201943",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -189,13 +189,13 @@
       "cute_tags": [
         "snuggle",
         "cuddle",
-        "little",
-        "sweet",
+        "loving",
         "snuggles",
-        "loving"
+        "little",
+        "sweet"
       ],
       "first_seen": "2026-12-08T23:25:49.201943",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -212,8 +212,8 @@
       "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
       "shelter_phone": "(403) 250-7377",
       "sex": "Female",
-      "age_str": "5 weeks",
-      "age_weeks": 5.0,
+      "age_str": "6 weeks",
+      "age_weeks": 6.0,
       "breed": "Domestic Short Hair",
       "personality": "Pending Application",
       "image_url": "https://aarcs.ca/wp-content/uploads/2026/11/Elvira-Zheng-2.jpg",
@@ -230,14 +230,14 @@
       "color_category": "Standard",
       "cute_tags": [
         "cozy",
-        "little",
-        "sweet",
         "loving",
+        "little",
+        "gentle",
         "sweetest",
-        "gentle"
+        "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -261,9 +261,9 @@
       "age_weeks": 8.7,
       "breed": "Domestic Medium Hair",
       "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/shared/Photo-Not-Available-cat.gif",
+      "image_url": "https://g.petango.com/photos/1997/5d53261d-fac4-4e56-b572-1e3b7177136a.jpg",
       "images": [
-        "https://g.petango.com/shared/Photo-Not-Available-cat.gif"
+        "https://g.petango.com/photos/1997/5d53261d-fac4-4e56-b572-1e3b7177136a.jpg"
       ],
       "bio": "Ditto is a sweet little kitten who has already been through quite a journey in her young life. Found as a stray, this brave little girl has undergone surgery to remove an eye, but having one eye doesn't make her any less wonderful! This lovely kitten deserves a fresh start filled with warmth, kindness, playful adventures, and all the comforts of a loving home. Ditto may see the world a little differently, but she's every bit as special and deserving of a lifetime of love!",
       "adoption_url": "https://www.calgaryhumane.ca/adopt/cats/?id=2000509149",
@@ -271,18 +271,18 @@
       "color_category": "Standard",
       "cute_tags": [
         "little",
-        "loving",
         "playful",
-        "sweet"
+        "sweet",
+        "loving"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-10T02:46:52.100663",
-      "is_new_today": true,
+      "last_seen": "2026-12-11T05:41:46.187399",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
-        "data/photos/cd908062ebf8a374.jpg"
+        "data/photos/611145767d735a82.jpg"
       ]
     },
     {
@@ -310,8 +310,8 @@
         "sweet"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-10T02:46:52.100663",
-      "is_new_today": true,
+      "last_seen": "2026-12-11T05:41:46.187399",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
@@ -339,15 +339,15 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "adorable",
         "cuddle",
+        "purring",
+        "purr",
         "little",
-        "sweet",
-        "tiny",
-        "purring"
+        "adorable",
+        "tiny"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -378,11 +378,11 @@
       "cute_tags": [
         "little",
         "tiny",
-        "snuggle",
-        "cuddly"
+        "cuddly",
+        "snuggle"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -413,15 +413,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "adorable",
-        "little",
-        "sweet",
         "purring",
         "purr",
-        "gentle"
+        "little",
+        "gentle",
+        "adorable",
+        "sweet"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -455,15 +455,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "adorable",
+        "purring",
+        "purr",
         "cozy",
-        "playful",
         "little",
-        "sweet",
-        "purring"
+        "adorable",
+        "playful"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -496,15 +496,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "cuddle",
-        "little",
-        "sweet",
-        "soft",
         "friendly",
+        "cuddle",
+        "purr",
+        "soft",
+        "little",
         "sweetest"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -537,7 +537,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -571,12 +571,12 @@
       "color_category": "Standard",
       "cute_tags": [
         "little",
-        "adorable",
         "playful",
-        "sweet"
+        "sweet",
+        "adorable"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -587,43 +587,6 @@
         "data/photos/9eb1e70428f3d3d9.jpg",
         "data/photos/fc72d47c74ba4463.jpg",
         "data/photos/6a2b1eb13d40f5e2.jpg"
-      ]
-    },
-    {
-      "id": "ttt_2000514174",
-      "name": "Dollie",
-      "shelter": "Tails to Tell Animal Rescue Shelter",
-      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
-      "shelter_phone": "(403) 946-0400",
-      "sex": "Female",
-      "age_str": "15 weeks old",
-      "age_weeks": 15.0,
-      "breed": "Domestic Shorthair mix",
-      "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/photos/2124/e066c607-0fcb-40d7-ba4d-7455324504bb.jpg",
-      "images": [
-        "https://g.petango.com/photos/2124/e066c607-0fcb-40d7-ba4d-7455324504bb.jpg",
-        "https://g.petango.com/photos/2124/e76534fd-3dd1-454c-a780-be836052988c.jpg"
-      ],
-      "bio": "My name is Dollie. I am a female, grey and orange Domestic Shorthair mix. I have been at the shelter since Nov 23, 2026. Dollie is named after the incomparable Dolly Parton! This superstar turns heads everywhere she goes with her eye-catching, uniquely patterned coat. Just like her distinct face, Dollie has a charmingly dynamic personality\u2014she\u2019s a little bit sweet and a little bit sass! One moment she is an absolute doll who wants nothing more than to cuddle, and the next, she\u2019s showing off her strong, independent streak\u2014 making low grumbling tunes in the form of a Crescendo. She holds her own with true diva confidence and has quickly learned to tolerate both rambunctious dogs and larger adult cats. She\u2019s also wonderful with kids, making her a fantastic fit for an active family. If you\u2019re looking for a spunky, affectionate little queen with a big personality and even bigger love to give, Dollie is ready to take center stage in your home!",
-      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000514174",
-      "bosbos_score": 58,
-      "color_category": "Standard",
-      "cute_tags": [
-        "affectionate",
-        "little",
-        "cuddle",
-        "sweet"
-      ],
-      "first_seen": "2026-12-08T23:25:49.201943",
-      "last_seen": "2026-12-10T02:46:52.100663",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 2,
-      "local_images": [
-        "data/photos/2d0df80f1f295c77.jpg",
-        "data/photos/7ce781d553f71bf2.jpg"
       ]
     },
     {
@@ -648,12 +611,12 @@
       "bosbos_score": 56,
       "color_category": "Standard",
       "cute_tags": [
-        "fluffy",
         "little",
+        "fluffy",
         "gentle"
       ],
       "first_seen": "2026-12-04T21:17:49.083747",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -685,13 +648,13 @@
       "color_category": "Standard",
       "cute_tags": [
         "affectionate",
-        "playful",
         "snuggle",
         "little",
+        "playful",
         "sweet"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -721,15 +684,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "affectionate",
-        "playful",
         "snuggle",
+        "friendly",
         "cuddle",
-        "little",
-        "sweet"
+        "affectionate",
+        "soft",
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -766,14 +729,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "playful",
-        "little",
-        "sweet",
         "purring",
-        "purr"
+        "purr",
+        "little",
+        "playful",
+        "sweet"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -815,8 +778,8 @@
         "snuggle"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-10T02:46:52.100663",
-      "is_new_today": true,
+      "last_seen": "2026-12-11T05:41:46.187399",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 3,
@@ -846,13 +809,13 @@
       "bosbos_score": 53,
       "color_category": "Standard",
       "cute_tags": [
-        "friendly",
         "little",
-        "loving",
-        "gentle"
+        "friendly",
+        "gentle",
+        "loving"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -881,13 +844,13 @@
       "bosbos_score": 53,
       "color_category": "Standard",
       "cute_tags": [
-        "purr",
-        "cuddle",
         "little",
+        "cuddle",
+        "purr",
         "soft"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -920,16 +883,16 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
-        "adorable",
-        "playful",
-        "little",
-        "cute",
         "purring",
-        "purr"
+        "purr",
+        "cute",
+        "little",
+        "adorable",
+        "playful"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-10T02:46:52.100663",
-      "is_new_today": true,
+      "last_seen": "2026-12-11T05:41:46.187399",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 5,
@@ -964,14 +927,14 @@
       "color_category": "Standard",
       "cute_tags": [
         "affectionate",
-        "adorable",
-        "playful",
+        "friendly",
         "little",
-        "sweet",
-        "friendly"
+        "gentle",
+        "adorable",
+        "playful"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1003,13 +966,13 @@
       "bosbos_score": 48,
       "color_category": "Standard",
       "cute_tags": [
-        "cute",
-        "friendly",
+        "little",
         "playful",
-        "little"
+        "friendly",
+        "cute"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1042,12 +1005,12 @@
       "color_category": "Standard",
       "cute_tags": [
         "little",
-        "friendly",
         "playful",
+        "friendly",
         "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1081,7 +1044,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1113,7 +1076,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-10T02:46:52.100663",
+      "last_seen": "2026-12-11T05:41:46.187399",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,

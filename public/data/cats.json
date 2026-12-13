@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-12T05:39:47.854752",
-  "updated_at_calgary": "Dec 11, 2026, 11:39 PM CST",
-  "updated_at_central": "Dec 11, 2026, 11:39 PM CST",
+  "updated_at": "2026-12-13T04:12:25.091392",
+  "updated_at_calgary": "Dec 12, 2026, 10:12 PM CST",
+  "updated_at_central": "Dec 12, 2026, 10:12 PM CST",
   "timezone": "America/Edmonton",
-  "total_candidates": 25,
+  "total_candidates": 23,
   "target_criteria": {
     "name": "Bosbos",
     "sex": "Female",
@@ -11,47 +11,6 @@
     "preferred_palette": "Bright White, Cream, Colorpoints, Light Calico/Pastel"
   },
   "cats": [
-    {
-      "id": "ttt_2000515371",
-      "name": "Solstice",
-      "shelter": "Tails to Tell Animal Rescue Shelter",
-      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
-      "shelter_phone": "(403) 946-0400",
-      "sex": "Female",
-      "age_str": "15 weeks old",
-      "age_weeks": 15.0,
-      "breed": "Domestic Mediumhair mix",
-      "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/photos/2124/b72282bf-f98c-4762-8466-2f65cdb9c562.jpg",
-      "images": [
-        "https://g.petango.com/photos/2124/b72282bf-f98c-4762-8466-2f65cdb9c562.jpg",
-        "https://g.petango.com/photos/2124/bd689ee3-92b5-4fc3-931b-a815b6154abf.jpg",
-        "https://g.petango.com/photos/2124/9e678f3c-679c-4c9d-a0b5-399dee370dec.jpg"
-      ],
-      "bio": "My name is Solstice. I am a female, black Domestic Mediumhair mix. I have been at the shelter since Nov 26, 2026. Meet Solstice, the brightest light in the dark, and the most loving little companion in the world! If you are looking for a fluffy little companion to warm your heart this Winter, Solstice is the purr-fect choice! The word \"solstice\" comes from the Latin solstitium, which means \"sun standing still\" but this fluffy little lovebug is anything but still! She loves to run, jump, play, and snuggle up to her humans and other cats. She will be happy with cats closer to her age that she can play with; but will warm the heart of an older cat as well. Solstice is small but mighty; healthy and strong. Solstice has a healthy appetite, is growing well, and is very active. Her dainty little paws suggest that she will grow to be just the right size. She loves everyone, from humans to other cats, and will easily integrate into any household. Solstice is not a vocal and demanding diva when she wants to settle in; but will just quietly climb into your lap with a loud purr, and the tiniest little squeak. Those innocent, sparkling green eyes will bring instant cheer on the coldest of days. She has a lot of love to share, and share it she does. Solstice came to Tails to Tell at 3 months old, after she was abandoned at a farm during a snowstorm. Despite such a rough start, Solstice is love incarnate. A little bit of attention will have her purring and melting hearts within seconds! She has not been around children, but I suspect she will bring the same amount of love to any child, as she has to all of the adults and cats in our home.",
-      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000515371",
-      "bosbos_score": 90,
-      "color_category": "Bright White / Cream / Point",
-      "cute_tags": [
-        "fluffy",
-        "purr",
-        "purring",
-        "loving",
-        "snuggle",
-        "little"
-      ],
-      "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-12T05:39:47.842735",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 3,
-      "local_images": [
-        "data/photos/e1a5e38bbe8647fb.jpg",
-        "data/photos/897312d38ab730d3.jpg",
-        "data/photos/cfcd84d17077335b.jpg"
-      ]
-    },
     {
       "id": "cochrane_skye",
       "name": "Skye",
@@ -74,13 +33,13 @@
       "bosbos_score": 88,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "adorable",
         "gentle",
         "sweet",
+        "adorable",
         "little"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -111,15 +70,15 @@
       "bosbos_score": 85,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
-        "purr",
-        "sweetest",
-        "purring",
-        "sweet",
         "gentle",
-        "soft"
+        "purr",
+        "sweet",
+        "purring",
+        "soft",
+        "sweetest"
       ],
       "first_seen": "2026-11-27T21:45:20.332289",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -149,14 +108,14 @@
       "bosbos_score": 80,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "sweet",
-        "cozy",
         "gentle",
+        "sweet",
         "soft",
+        "cozy",
         "little"
       ],
       "first_seen": "2026-12-08T23:25:49.201943",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -164,51 +123,6 @@
       "local_images": [
         "data/photos/33c5a65d42bf4c35.jpg",
         "data/photos/44e67c80110a9fdb.jpg"
-      ]
-    },
-    {
-      "id": "aarcs_a2000499211",
-      "name": "Elvira",
-      "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
-      "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
-      "shelter_phone": "(403) 250-7377",
-      "sex": "Female",
-      "age_str": "6 weeks",
-      "age_weeks": 6.0,
-      "breed": "Domestic Short Hair",
-      "personality": "Pending Application",
-      "image_url": "https://aarcs.ca/wp-content/uploads/2026/11/Elvira-Zheng-2.jpg",
-      "images": [
-        "https://aarcs.ca/wp-content/uploads/2026/11/Elvira-Zheng-2.jpg",
-        "https://aarcs.ca/wp-content/uploads/2026/11/Elvira-Zheng-1.jpg",
-        "https://aarcs.ca/wp-content/uploads/2026/11/Elvira-3.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/11/Elvira-2.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/11/Elvira-1.jpeg"
-      ],
-      "bio": "Some photos courtesy of Zheng Dou Photography Moderately shy Elvira is a sweet and timid black kitty with a curious nature, a love of toys, and growing confidence. She is a little sweetheart just waiting for the right person to help her blossom. Elvira is a petite girl with a curious spirit and a heart that is slowly learning that people can be kind and loving. While she\u2019s still a little timid around people, every day brings new little victories as she slowly learns to trust and feel safe. When she isn\u2019t quietly observing the world around her, Elvira loves playing with her toys and exploring her surroundings. Once playtime is over, you\u2019ll find her curled up and snoozing comfortably in her cozy cat house. Elvira will need a patient, understanding home that gives her the time and space to come out of her shell at her own pace. With a little kindness, gentle encouragement, and lots of love, this sweet girl has the potential to become a wonderful companion. Sometimes the sweetest friendships take a little time, and Elvira is worth every moment.",
-      "adoption_url": "https://aarcs.ca/animal/a2000499211/",
-      "bosbos_score": 70,
-      "color_category": "Standard",
-      "cute_tags": [
-        "sweetest",
-        "loving",
-        "sweet",
-        "cozy",
-        "gentle",
-        "little"
-      ],
-      "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 5,
-      "local_images": [
-        "data/photos/e259254c23cc4ab8.jpg",
-        "data/photos/75dd0823dd10292a.jpg",
-        "data/photos/b3ca4a90ca9ddc6d.jpg",
-        "data/photos/310dc1d593223bc5.jpg",
-        "data/photos/c5bda77893f4728e.jpg"
       ]
     },
     {
@@ -231,18 +145,52 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "friendly",
         "sweet",
+        "friendly",
         "little"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
         "data/photos/b7d44d44881066d5.jpg"
+      ]
+    },
+    {
+      "id": "cochrane_doris",
+      "name": "Doris",
+      "shelter": "Cochrane & Area Humane Society",
+      "shelter_location": "Cochrane, AB (West Calgary commuter area)",
+      "shelter_phone": "(403) 932-2072",
+      "sex": "Female",
+      "age_str": "2 Months",
+      "age_weeks": 8.7,
+      "breed": "DSH",
+      "personality": "Available for Adoption",
+      "image_url": "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b1d7551f0937ed69940a169_ab93fe8a-b321-48f9-936d-5e72f7c9480c.jpg",
+      "images": [
+        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b1d7551f0937ed69940a169_ab93fe8a-b321-48f9-936d-5e72f7c9480c.jpg"
+      ],
+      "bio": "Meet Doris! Don't let her delightfully old-fashioned name fool you \u2013 this adorable two-month-old kitten is just getting started in life! With a whole world to explore, toys to chase and plenty of mischief to get into, Doris is ready to find a family of her very own. She'll benefit from patience, gentle encouragement and lots of opportunities to play and build her confidence as she settles into her new home. If you're looking for a little companion to bring laughter, love and kitten antics into your life, come meet Doris \u2013 she's got a lifetime of adventures ahead of her! I may be able to live with other cats and/or dogs. I may be able to live with children. Email the filled-out adoption form to: adoption@cochranehumane.ca \u200d",
+      "adoption_url": "https://www.cochranehumane.ca/animals/doris-doug-dean",
+      "bosbos_score": 66,
+      "color_category": "Standard",
+      "cute_tags": [
+        "gentle",
+        "adorable",
+        "little"
+      ],
+      "first_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-13T04:12:25.044112",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/d3ffb8f8ba2ae918.jpg"
       ]
     },
     {
@@ -265,15 +213,15 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "tiny",
         "purr",
-        "sweetest",
-        "purring",
+        "sweet",
         "cuddle",
-        "sweet"
+        "purring",
+        "adorable",
+        "tiny"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -303,7 +251,7 @@
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [],
       "first_seen": "2026-11-29T21:04:05.865881",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -332,13 +280,13 @@
       "bosbos_score": 64,
       "color_category": "Standard",
       "cute_tags": [
-        "snuggle",
         "tiny",
         "little",
+        "snuggle",
         "cuddly"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -369,15 +317,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "purr",
-        "purring",
-        "sweet",
         "gentle",
-        "little",
-        "adorable"
+        "purr",
+        "sweet",
+        "purring",
+        "adorable",
+        "little"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -412,14 +360,14 @@
       "color_category": "Standard",
       "cute_tags": [
         "purr",
-        "sweetest",
-        "purring",
         "sweet",
-        "cozy",
-        "little"
+        "purring",
+        "adorable",
+        "playful",
+        "cozy"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -452,15 +400,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
+        "friendly",
         "purr",
-        "sweetest",
-        "cuddle",
         "sweet",
+        "cuddle",
         "soft",
-        "little"
+        "sweetest"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -493,7 +441,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -526,13 +474,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
+        "sweet",
         "playful",
         "adorable",
-        "sweet",
         "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -543,44 +491,6 @@
         "data/photos/9eb1e70428f3d3d9.jpg",
         "data/photos/fc72d47c74ba4463.jpg",
         "data/photos/6a2b1eb13d40f5e2.jpg"
-      ]
-    },
-    {
-      "id": "cochrane_taro",
-      "name": "Taro",
-      "shelter": "Cochrane & Area Humane Society",
-      "shelter_location": "Cochrane, AB (West Calgary commuter area)",
-      "shelter_phone": "(403) 932-2072",
-      "sex": "Female",
-      "age_str": "3 Months",
-      "age_weeks": 13.0,
-      "breed": "DLH",
-      "personality": "Available for Adoption",
-      "image_url": "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b11e08dde6ae15a670cb2aa_4db86a52-d7af-4b67-8ab1-5328983a1133.jpg",
-      "images": [
-        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b11e08dde6ae15a670cb2aa_4db86a52-d7af-4b67-8ab1-5328983a1133.jpg",
-        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b11e092aa990980330f286b_71567adf-8659-446d-8e39-f511bb990951.jpg",
-        "https://cdn.prod.website-files.com/6543fd50cfec617b4d70bf35/6b11e098de6ae15a670cb450_c3f0c626-874e-4741-b089-99e9e499ae22.jpg"
-      ],
-      "bio": "Meet Taro! Meet Taro! This beautiful 3-month-old fluffy girl may be a little cautious when meeting new people, but underneath that fluffy exterior is a little kitten waiting to find her confidence. Taro will need a patient and understanding home that allows her the time and space to settle in at her own pace. With gentle handling, kindness and plenty of love, we're hopeful she'll blossom into a confident little companion. She's still so young, with lots of growing, learning and adventures ahead of her. If you have a little patience and a lot of love to give, Taro could be the perfect addition to your family! I may be able to live with other cats and/or dogs. I may be able to live with children. Email the filled-out adoption form to:\u00a0adoption@cochranehumane.ca \u200d",
-      "adoption_url": "https://www.cochranehumane.ca/animals/taro",
-      "bosbos_score": 56,
-      "color_category": "Standard",
-      "cute_tags": [
-        "fluffy",
-        "gentle",
-        "little"
-      ],
-      "first_seen": "2026-12-04T21:17:49.083747",
-      "last_seen": "2026-12-12T05:39:47.842735",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 3,
-      "local_images": [
-        "data/photos/5582de507f100b73.jpg",
-        "data/photos/11d1338cba1e612b.jpg",
-        "data/photos/a4e413bafaaafd13.jpg"
       ]
     },
     {
@@ -606,11 +516,11 @@
         "snuggle",
         "sweet",
         "affectionate",
-        "little",
-        "playful"
+        "playful",
+        "little"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -640,15 +550,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "tiny",
-        "cuddle",
-        "sweet",
+        "friendly",
         "snuggle",
+        "sweet",
+        "soft",
         "affectionate",
-        "soft"
+        "cuddle"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -686,13 +596,13 @@
       "color_category": "Standard",
       "cute_tags": [
         "purr",
-        "purring",
         "sweet",
-        "little",
-        "playful"
+        "purring",
+        "playful",
+        "little"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -718,7 +628,7 @@
       "age_str": "18 weeks",
       "age_weeks": 18.0,
       "breed": "Domestic Long Hair",
-      "personality": "Available for Adoption",
+      "personality": "Pending Application",
       "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Tootsie.png",
       "images": [
         "https://aarcs.ca/wp-content/uploads/2026/12/Tootsie.png",
@@ -729,15 +639,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "tiny",
-        "sweet",
         "gentle",
-        "little",
-        "adorable"
+        "sweet",
+        "adorable",
+        "tiny",
+        "little"
       ],
       "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-12T05:39:47.842735",
-      "is_new_today": true,
+      "last_seen": "2026-12-13T04:12:25.044112",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 2,
@@ -772,7 +682,7 @@
         "playful"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -803,13 +713,13 @@
       "bosbos_score": 53,
       "color_category": "Standard",
       "cute_tags": [
-        "friendly",
         "gentle",
         "loving",
+        "friendly",
         "little"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -843,14 +753,14 @@
       "color_category": "Standard",
       "cute_tags": [
         "purr",
-        "purring",
-        "little",
-        "adorable",
         "cute",
-        "playful"
+        "purring",
+        "adorable",
+        "playful",
+        "little"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -883,16 +793,16 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
+        "gentle",
+        "sweet",
+        "adorable",
         "tiny",
         "loving",
-        "sweet",
-        "gentle",
-        "little",
-        "adorable"
+        "little"
       ],
       "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-12T05:39:47.842735",
-      "is_new_today": true,
+      "last_seen": "2026-12-13T04:12:25.044112",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
@@ -923,7 +833,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -955,7 +865,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-13T04:12:25.044112",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,

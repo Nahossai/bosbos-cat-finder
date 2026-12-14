@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-13T04:12:25.091392",
-  "updated_at_calgary": "Dec 12, 2026, 10:12 PM CST",
-  "updated_at_central": "Dec 12, 2026, 10:12 PM CST",
+  "updated_at": "2026-12-14T03:38:18.251087",
+  "updated_at_calgary": "Dec 13, 2026, 09:38 PM CST",
+  "updated_at_central": "Dec 13, 2026, 09:38 PM CST",
   "timezone": "America/Edmonton",
-  "total_candidates": 23,
+  "total_candidates": 21,
   "target_criteria": {
     "name": "Bosbos",
     "sex": "Female",
@@ -33,13 +33,13 @@
       "bosbos_score": 88,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "gentle",
         "sweet",
         "adorable",
-        "little"
+        "little",
+        "gentle"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -70,15 +70,15 @@
       "bosbos_score": 85,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
-        "gentle",
         "purr",
         "sweet",
-        "purring",
+        "little",
+        "gentle",
         "soft",
-        "sweetest"
+        "purring"
       ],
       "first_seen": "2026-11-27T21:45:20.332289",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -94,8 +94,8 @@
       "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
       "shelter_phone": "(403) 946-0400",
       "sex": "Female",
-      "age_str": "15 weeks old",
-      "age_weeks": 15.0,
+      "age_str": "16 weeks old",
+      "age_weeks": 16.0,
       "breed": "Domestic Shorthair mix",
       "personality": "Available for Adoption",
       "image_url": "https://g.petango.com/photos/2124/518b1c48-ee78-4a7c-b7bf-ec36b81b8644.jpg",
@@ -105,17 +105,17 @@
       ],
       "bio": "My name is Patsie. I am a female, grey and white Domestic Shorthair mix. I have been at the shelter since Nov 23, 2026. Patsie is named after the legendary Patsy Cline, this sweetheart is a gentle, soulful little lady looking for a quiet, patient home where she can truly shine. Patsie starts off very shy and timid, preferring to find a cozy hiding spot while she takes her time adjusting to new surroundings. Once she feels safe and builds trust, though, she transforms into the ultimate lap cat\u2014 happy to curl up with you for hours on end, soaking up all the love and comfort you can give. If you have a peaceful home and a soft spot for helping a sensitive kitten blossom into a deeply devoted companion, Patsie is ready to steal your heart.",
       "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000514173",
-      "bosbos_score": 80,
+      "bosbos_score": 75,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "gentle",
         "sweet",
-        "soft",
         "cozy",
-        "little"
+        "gentle",
+        "little",
+        "soft"
       ],
       "first_seen": "2026-12-08T23:25:49.201943",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -146,11 +146,11 @@
       "color_category": "Standard",
       "cute_tags": [
         "sweet",
-        "friendly",
-        "little"
+        "little",
+        "friendly"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -179,55 +179,18 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
         "adorable",
-        "little"
+        "little",
+        "gentle"
       ],
       "first_seen": "2026-12-13T04:12:25.044112",
-      "last_seen": "2026-12-13T04:12:25.044112",
-      "is_new_today": true,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 1,
-      "local_images": [
-        "data/photos/d3ffb8f8ba2ae918.jpg"
-      ]
-    },
-    {
-      "id": "ttt_2000490504",
-      "name": "Turtle",
-      "shelter": "Tails to Tell Animal Rescue Shelter",
-      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
-      "shelter_phone": "(403) 946-0400",
-      "sex": "Female",
-      "age_str": "11 weeks old",
-      "age_weeks": 11.0,
-      "breed": "Domestic Shorthair mix",
-      "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/photos/2124/b4787a20-d9af-4cb8-a59e-1cbeed36ae2b.jpg",
-      "images": [
-        "https://g.petango.com/photos/2124/b4787a20-d9af-4cb8-a59e-1cbeed36ae2b.jpg"
-      ],
-      "bio": "My name is Turtle. I am a female, grey Domestic Shorthair mix. I have been at the shelter since Sep 26, 2026. Meet Turtle! This little girl is sugary sweet and just a tiny bit nuts! She is full of energy, fiercely takes down feather toys, adores cuddle time when she's sleepy, and even gives kisses! Turtle zooms up and down the halls for hours with her siblings, Kit Kat and Rolo. Sometimes, they even get into little scuffles over their favourite pom-pom. She viciously and loudly takes down wands and other feather toys. To show off her hunting skills, she proudly brings her \"carcass\" to the adult cats because they are just SO COOL! Turtle was brought to Tails to Tell at just two days old, orphaned and without her mother. She was hand-raised by humans and has developed a few adorable quirks along the way. She LOVES giving kisses, pressing her face against yours and rubbing it all around. Turtle loves being swaddled in a blanket or tucked into a shirt. This little girl may even try to nurse on you if you're wearing fuzzy PJs, and she will sleep on you no matter what! She never stops purring and is just the sweetest thing. Turtle is fantastic with small children and other cats. She has not yet been tested with dogs. Turtle would do best in a home with other cats. She gets lonely and cries when she can't find another feline friend. Having another kitty around is important to her happiness!",
-      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000490504",
-      "bosbos_score": 66,
-      "color_category": "Standard",
-      "cute_tags": [
-        "purr",
-        "sweet",
-        "cuddle",
-        "purring",
-        "adorable",
-        "tiny"
-      ],
-      "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
-        "data/photos/463296165fdfe051.jpg"
+        "data/photos/d3ffb8f8ba2ae918.jpg"
       ]
     },
     {
@@ -237,8 +200,8 @@
       "shelter_location": "2201 Portland Street SE, Calgary, AB",
       "shelter_phone": "(403) 268-2489",
       "sex": "Female",
-      "age_str": "16 weeks old",
-      "age_weeks": 16.0,
+      "age_str": "17 weeks old",
+      "age_weeks": 17.0,
       "breed": "Domestic Shorthair",
       "personality": "Available for Adoption",
       "image_url": "https://24petconnect.com/image/722993392",
@@ -251,48 +214,13 @@
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [],
       "first_seen": "2026-11-29T21:04:05.865881",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
         "data/photos/65ff5d85ab470602.jpg"
-      ]
-    },
-    {
-      "id": "ttt_2000490506",
-      "name": "Kit Kat",
-      "shelter": "Tails to Tell Animal Rescue Shelter",
-      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
-      "shelter_phone": "(403) 946-0400",
-      "sex": "Female",
-      "age_str": "11 weeks old",
-      "age_weeks": 11.0,
-      "breed": "Domestic Shorthair mix",
-      "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/photos/2124/752d33be-1b60-4786-8608-f50964915d94.jpg",
-      "images": [
-        "https://g.petango.com/photos/2124/752d33be-1b60-4786-8608-f50964915d94.jpg"
-      ],
-      "bio": "My name is Kit Kat. I am a female, orange Domestic Shorthair mix. I have been at the shelter since Sep 26, 2026. Kit Kat is an independent yet cuddly girl. She enjoys her personal time but is always ready for a snuggle session! Kit Kat likes to wait and watch what's going on, never being the first to rush in. Once she's determined everything is safe, she'll happily join in with boundless enthusiasm, narrating her adventures with little squeaks and burbles. While she enjoys chasing feather wands and wrestling with her siblings, her absolute favourite toys are tiny Christmas ornaments that bounce wonderfully across the floor. Kit Kat was brought to Tails to Tell at just two days old, orphaned and without her mother. She was hand-raised by humans and sees us as her mom cats. She loves sleeping on laps, being held, getting pets, and having her belly rubbed. She enjoys burrowing under blankets and popping in and out of hidey-holes. Kit Kat also loves being swaddled! Since her first encounter with an adult cat, she has worshipped the ground they walk on. Kit Kat is good with small children and other cats. She has not yet been tested with dogs.",
-      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000490506",
-      "bosbos_score": 64,
-      "color_category": "Standard",
-      "cute_tags": [
-        "tiny",
-        "little",
-        "snuggle",
-        "cuddly"
-      ],
-      "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-13T04:12:25.044112",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 1,
-      "local_images": [
-        "data/photos/ffd18ce10e3c3ac2.jpg"
       ]
     },
     {
@@ -317,15 +245,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
         "purr",
-        "sweet",
-        "purring",
         "adorable",
-        "little"
+        "sweet",
+        "little",
+        "gentle",
+        "purring"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -334,88 +262,6 @@
         "data/photos/54f5cfa6ad6bde80.jpg",
         "data/photos/c0e2a74cb76efd96.jpg",
         "data/photos/6f363409d58d3526.jpg"
-      ]
-    },
-    {
-      "id": "ttt_2000487295",
-      "name": "Cayenne",
-      "shelter": "Tails to Tell Animal Rescue Shelter",
-      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
-      "shelter_phone": "(403) 946-0400",
-      "sex": "Female",
-      "age_str": "15 weeks old",
-      "age_weeks": 15.0,
-      "breed": "Domestic Shorthair mix",
-      "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/photos/2124/6d7d789a-1ea4-4479-a9bb-de8f50c6a3d2.jpg",
-      "images": [
-        "https://g.petango.com/photos/2124/6d7d789a-1ea4-4479-a9bb-de8f50c6a3d2.jpg",
-        "https://g.petango.com/photos/2124/32e8f4b0-8311-4dd3-9c80-e7157984cab6.jpg",
-        "https://g.petango.com/photos/2124/1a5b919a-6dee-41e2-89c3-aa2bfb8fb252.jpg",
-        "https://g.petango.com/photos/2124/e59662fc-94d1-4d44-afc4-1b19bd3c197c.jpg"
-      ],
-      "bio": "My name is Cayenne. I am a female, brown and orange Domestic Shorthair mix. I have been at the shelter since Sep 19, 2026. Meet Cayenne! Don't let that adorable grumpy face fool you! Cayenne may look a little serious, but she's one of the sweetest little spices you'll ever meet. She was the first of her siblings to discover the joy of purring and is always first in line when the food dish makes an appearance. This happy-go-lucky girl finds fun in just about everything, whether she's busy wrestling with her sisters, chasing after her favourite toy, or getting into a little kitten mischief. Once she's had her fill of food and playtime, Cayenne is perfectly content to curl up in a cozy spot and watch the world go by. She's a delightful little combination of playful energy, sweetness, and charm, and she's ready to bring her special flavour to a forever home!",
-      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000487295",
-      "bosbos_score": 60,
-      "color_category": "Standard",
-      "cute_tags": [
-        "purr",
-        "sweet",
-        "purring",
-        "adorable",
-        "playful",
-        "cozy"
-      ],
-      "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-13T04:12:25.044112",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 4,
-      "local_images": [
-        "data/photos/4312322e7f8d2bcb.jpg",
-        "data/photos/06e9c453c9410dcb.jpg",
-        "data/photos/74aabe9dd2e84a5f.jpg",
-        "data/photos/9a13bbfcfb6eeb18.jpg"
-      ]
-    },
-    {
-      "id": "ttt_2000496999",
-      "name": "Spadie",
-      "shelter": "Tails to Tell Animal Rescue Shelter",
-      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
-      "shelter_phone": "(403) 946-0400",
-      "sex": "Female",
-      "age_str": "15 weeks old",
-      "age_weeks": 15.0,
-      "breed": "Domestic Shorthair mix",
-      "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/photos/2124/817676b9-83fa-4fec-a897-db3b5e79848c.jpg",
-      "images": [
-        "https://g.petango.com/photos/2124/817676b9-83fa-4fec-a897-db3b5e79848c.jpg",
-        "https://g.petango.com/photos/2124/d60ec011-6f5f-47c0-be74-388926523d43.jpg"
-      ],
-      "bio": "My name is Spadie. I am a female, black Domestic Shorthair mix. I have been at the shelter since Oct 09, 2026. When Spadie came to Tails to Tell she was very shy and scared. After being introduced to the Monster\u2019s Inc. kittens she gained the confidence she needed to be her sweet self. Spadie loves to run around and play with the other kittens and any toy she can find. She has the sweetest little meow and purrs when you scratch her back. When she isn\u2019t playing you can find her cuddled up with one of her kitten friends in a soft bed. Spadie would do best in a home with another kitten or a friendly cat.",
-      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000496999",
-      "bosbos_score": 60,
-      "color_category": "Standard",
-      "cute_tags": [
-        "friendly",
-        "purr",
-        "sweet",
-        "cuddle",
-        "soft",
-        "sweetest"
-      ],
-      "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-13T04:12:25.044112",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 2,
-      "local_images": [
-        "data/photos/307af90f03c81f41.jpg",
-        "data/photos/9ac8c93fd869ee38.jpg"
       ]
     },
     {
@@ -441,7 +287,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -451,46 +297,85 @@
       ]
     },
     {
-      "id": "ttt_2000487301",
-      "name": "Cinamon",
+      "id": "ttt_2000487295",
+      "name": "Cayenne",
       "shelter": "Tails to Tell Animal Rescue Shelter",
       "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
       "shelter_phone": "(403) 946-0400",
       "sex": "Female",
-      "age_str": "15 weeks old",
-      "age_weeks": 15.0,
+      "age_str": "16 weeks old",
+      "age_weeks": 16.0,
       "breed": "Domestic Shorthair mix",
       "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/photos/2124/32dc50b3-f792-41d8-a2b4-5b1e86529f20.jpg",
+      "image_url": "https://g.petango.com/photos/2124/6d7d789a-1ea4-4479-a9bb-de8f50c6a3d2.jpg",
       "images": [
-        "https://g.petango.com/photos/2124/32dc50b3-f792-41d8-a2b4-5b1e86529f20.jpg",
-        "https://g.petango.com/photos/2124/4c1b4658-bb56-4a16-9aa8-c7aade6625dd.jpg",
-        "https://g.petango.com/photos/2124/030edad6-cbdb-4bc6-b2d8-365e40479739.jpg",
-        "https://g.petango.com/photos/2124/829d0fca-36aa-4f38-a41d-c12dcdce923a.jpg",
-        "https://g.petango.com/photos/2124/ae214e38-c6c1-4dc1-901f-a263e3576601.jpg"
+        "https://g.petango.com/photos/2124/6d7d789a-1ea4-4479-a9bb-de8f50c6a3d2.jpg",
+        "https://g.petango.com/photos/2124/32e8f4b0-8311-4dd3-9c80-e7157984cab6.jpg",
+        "https://g.petango.com/photos/2124/1a5b919a-6dee-41e2-89c3-aa2bfb8fb252.jpg",
+        "https://g.petango.com/photos/2124/e59662fc-94d1-4d44-afc4-1b19bd3c197c.jpg"
       ],
-      "bio": "My name is Cinamon. I am a female, grey and orange Domestic Shorthair mix. I have been at the shelter since Sep 19, 2026. Meet Cinnamon! Also known as \u201cCina-mini me,\u201d this adorable little girl is the spitting image of her beautiful mama! Cinnamon is an outgoing, playful kitten who loves making the most of every moment with her siblings and the other kittens in her foster home. She's always in the middle of the action, whether she's chasing her sisters or happily being chased herself! With her energetic personality and love of playtime, Cinnamon would thrive in a home with a playful feline friend her own age to keep her company and share in all her adventures. This little beauty is sure to add the perfect dash of sweetness, fun, and spice to her forever home!",
-      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000487301",
-      "bosbos_score": 58,
+      "bio": "My name is Cayenne. I am a female, brown and orange Domestic Shorthair mix. I have been at the shelter since Sep 19, 2026. Meet Cayenne! Don't let that adorable grumpy face fool you! Cayenne may look a little serious, but she's one of the sweetest little spices you'll ever meet. She was the first of her siblings to discover the joy of purring and is always first in line when the food dish makes an appearance. This happy-go-lucky girl finds fun in just about everything, whether she's busy wrestling with her sisters, chasing after her favourite toy, or getting into a little kitten mischief. Once she's had her fill of food and playtime, Cayenne is perfectly content to curl up in a cozy spot and watch the world go by. She's a delightful little combination of playful energy, sweetness, and charm, and she's ready to bring her special flavour to a forever home!",
+      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000487295",
+      "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
+        "purr",
+        "adorable",
         "sweet",
         "playful",
-        "adorable",
+        "cozy",
         "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 5,
+      "photos_count": 4,
       "local_images": [
-        "data/photos/64f9917cb01f30e6.jpg",
-        "data/photos/ab403ee56db5fa82.jpg",
-        "data/photos/9eb1e70428f3d3d9.jpg",
-        "data/photos/fc72d47c74ba4463.jpg",
-        "data/photos/6a2b1eb13d40f5e2.jpg"
+        "data/photos/4312322e7f8d2bcb.jpg",
+        "data/photos/06e9c453c9410dcb.jpg",
+        "data/photos/74aabe9dd2e84a5f.jpg",
+        "data/photos/9a13bbfcfb6eeb18.jpg"
+      ]
+    },
+    {
+      "id": "ttt_2000496999",
+      "name": "Spadie",
+      "shelter": "Tails to Tell Animal Rescue Shelter",
+      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
+      "shelter_phone": "(403) 946-0400",
+      "sex": "Female",
+      "age_str": "16 weeks old",
+      "age_weeks": 16.0,
+      "breed": "Domestic Shorthair mix",
+      "personality": "Available for Adoption",
+      "image_url": "https://g.petango.com/photos/2124/817676b9-83fa-4fec-a897-db3b5e79848c.jpg",
+      "images": [
+        "https://g.petango.com/photos/2124/817676b9-83fa-4fec-a897-db3b5e79848c.jpg",
+        "https://g.petango.com/photos/2124/d60ec011-6f5f-47c0-be74-388926523d43.jpg"
+      ],
+      "bio": "My name is Spadie. I am a female, black Domestic Shorthair mix. I have been at the shelter since Oct 09, 2026. When Spadie came to Tails to Tell she was very shy and scared. After being introduced to the Monster\u2019s Inc. kittens she gained the confidence she needed to be her sweet self. Spadie loves to run around and play with the other kittens and any toy she can find. She has the sweetest little meow and purrs when you scratch her back. When she isn\u2019t playing you can find her cuddled up with one of her kitten friends in a soft bed. Spadie would do best in a home with another kitten or a friendly cat.",
+      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000496999",
+      "bosbos_score": 55,
+      "color_category": "Standard",
+      "cute_tags": [
+        "purr",
+        "sweet",
+        "little",
+        "cuddle",
+        "friendly",
+        "soft"
+      ],
+      "first_seen": "2026-12-08T06:32:32.065084",
+      "last_seen": "2026-12-14T03:38:18.232542",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 2,
+      "local_images": [
+        "data/photos/307af90f03c81f41.jpg",
+        "data/photos/9ac8c93fd869ee38.jpg"
       ]
     },
     {
@@ -513,14 +398,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "snuggle",
         "sweet",
-        "affectionate",
         "playful",
-        "little"
+        "little",
+        "affectionate",
+        "snuggle"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -597,12 +482,12 @@
       "cute_tags": [
         "purr",
         "sweet",
-        "purring",
         "playful",
-        "little"
+        "little",
+        "purring"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -639,14 +524,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
-        "sweet",
         "adorable",
+        "sweet",
+        "little",
         "tiny",
-        "little"
+        "gentle"
       ],
       "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -663,8 +548,8 @@
       "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
       "shelter_phone": "(403) 946-0400",
       "sex": "Female",
-      "age_str": "14 weeks old",
-      "age_weeks": 14.0,
+      "age_str": "15 weeks old",
+      "age_weeks": 15.0,
       "breed": "Domestic Shorthair mix",
       "personality": "Available for Adoption",
       "image_url": "https://g.petango.com/photos/2124/2546415c-a0a2-488f-9139-5c299eb8dad5.jpg",
@@ -678,11 +563,11 @@
       "bosbos_score": 54,
       "color_category": "Standard",
       "cute_tags": [
-        "snuggle",
-        "playful"
+        "playful",
+        "snuggle"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -691,6 +576,49 @@
         "data/photos/3794e9d54252204a.jpg",
         "data/photos/a4edd09617af8307.jpg",
         "data/photos/8299aaa8725d7216.jpg"
+      ]
+    },
+    {
+      "id": "ttt_2000487301",
+      "name": "Cinamon",
+      "shelter": "Tails to Tell Animal Rescue Shelter",
+      "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
+      "shelter_phone": "(403) 946-0400",
+      "sex": "Female",
+      "age_str": "16 weeks old",
+      "age_weeks": 16.0,
+      "breed": "Domestic Shorthair mix",
+      "personality": "Available for Adoption",
+      "image_url": "https://g.petango.com/photos/2124/32dc50b3-f792-41d8-a2b4-5b1e86529f20.jpg",
+      "images": [
+        "https://g.petango.com/photos/2124/32dc50b3-f792-41d8-a2b4-5b1e86529f20.jpg",
+        "https://g.petango.com/photos/2124/4c1b4658-bb56-4a16-9aa8-c7aade6625dd.jpg",
+        "https://g.petango.com/photos/2124/030edad6-cbdb-4bc6-b2d8-365e40479739.jpg",
+        "https://g.petango.com/photos/2124/829d0fca-36aa-4f38-a41d-c12dcdce923a.jpg",
+        "https://g.petango.com/photos/2124/ae214e38-c6c1-4dc1-901f-a263e3576601.jpg"
+      ],
+      "bio": "My name is Cinamon. I am a female, grey and orange Domestic Shorthair mix. I have been at the shelter since Sep 19, 2026. Meet Cinnamon! Also known as \u201cCina-mini me,\u201d this adorable little girl is the spitting image of her beautiful mama! Cinnamon is an outgoing, playful kitten who loves making the most of every moment with her siblings and the other kittens in her foster home. She's always in the middle of the action, whether she's chasing her sisters or happily being chased herself! With her energetic personality and love of playtime, Cinnamon would thrive in a home with a playful feline friend her own age to keep her company and share in all her adventures. This little beauty is sure to add the perfect dash of sweetness, fun, and spice to her forever home!",
+      "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000487301",
+      "bosbos_score": 53,
+      "color_category": "Standard",
+      "cute_tags": [
+        "sweet",
+        "playful",
+        "adorable",
+        "little"
+      ],
+      "first_seen": "2026-12-08T06:32:32.065084",
+      "last_seen": "2026-12-14T03:38:18.232542",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 5,
+      "local_images": [
+        "data/photos/64f9917cb01f30e6.jpg",
+        "data/photos/ab403ee56db5fa82.jpg",
+        "data/photos/9eb1e70428f3d3d9.jpg",
+        "data/photos/fc72d47c74ba4463.jpg",
+        "data/photos/6a2b1eb13d40f5e2.jpg"
       ]
     },
     {
@@ -713,13 +641,13 @@
       "bosbos_score": 53,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
         "loving",
-        "friendly",
-        "little"
+        "gentle",
+        "little",
+        "friendly"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -729,14 +657,51 @@
       ]
     },
     {
+      "id": "aarcs_a2000520255",
+      "name": "Hoot",
+      "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
+      "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (PetSmart East Hills)",
+      "shelter_phone": "(403) 250-7377",
+      "sex": "Female",
+      "age_str": "19 weeks",
+      "age_weeks": 19.0,
+      "breed": "Domestic Short Hair",
+      "personality": "Pending Application",
+      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Hoot.png",
+      "images": [
+        "https://aarcs.ca/wp-content/uploads/2026/12/Hoot.png"
+      ],
+      "bio": "At just 4 months old, this precious little girl is ready to begin her next big adventure: finding a forever family to call her own! She\u2019s at that wonderful age where everything is new and exciting, with so much to discover as she grows. From exploring her surroundings and discovering favourite toys to learning all about life as a beloved family member, there\u2019s a whole world of adventures waiting for her! Like all young kittens, she\u2019ll need plenty of playtime, enrichment, socialization, and gentle guidance as she grows into her own unique personality. A patient, loving family ready for all the fun (and occasional mischief!) of kittenhood will be just what she needs. If you\u2019re ready for tiny paws, big adventures, and a sweet little companion to grow alongside, this adorable girl can\u2019t wait to meet you!",
+      "adoption_url": "https://aarcs.ca/animal/a2000520255/",
+      "bosbos_score": 50,
+      "color_category": "Standard",
+      "cute_tags": [
+        "adorable",
+        "sweet",
+        "little",
+        "tiny",
+        "gentle",
+        "loving"
+      ],
+      "first_seen": "2026-12-12T05:39:47.842735",
+      "last_seen": "2026-12-14T03:38:18.232542",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/171b8ff322b5c1f8.jpg"
+      ]
+    },
+    {
       "id": "aarcs_a2000504801",
       "name": "Alfalfa",
       "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
       "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
       "shelter_phone": "(403) 250-7377",
       "sex": "Female",
-      "age_str": "19 weeks",
-      "age_weeks": 19.0,
+      "age_str": "20 weeks",
+      "age_weeks": 20.0,
       "breed": "Domestic Short Hair",
       "personality": "Pending Application",
       "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Alfalfa-1.png",
@@ -753,14 +718,14 @@
       "color_category": "Standard",
       "cute_tags": [
         "purr",
-        "cute",
-        "purring",
         "adorable",
         "playful",
-        "little"
+        "little",
+        "cute",
+        "purring"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -771,43 +736,6 @@
         "data/photos/ee1ac08ff200972c.jpg",
         "data/photos/694d8d3581163573.jpg",
         "data/photos/45424236c5842a79.jpg"
-      ]
-    },
-    {
-      "id": "aarcs_a2000520255",
-      "name": "Hoot",
-      "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
-      "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (PetSmart East Hills)",
-      "shelter_phone": "(403) 250-7377",
-      "sex": "Female",
-      "age_str": "19 weeks",
-      "age_weeks": 19.0,
-      "breed": "Domestic Short Hair",
-      "personality": "Available for Adoption",
-      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Hoot.png",
-      "images": [
-        "https://aarcs.ca/wp-content/uploads/2026/12/Hoot.png"
-      ],
-      "bio": "At just 4 months old, this precious little girl is ready to begin her next big adventure: finding a forever family to call her own! She\u2019s at that wonderful age where everything is new and exciting, with so much to discover as she grows. From exploring her surroundings and discovering favourite toys to learning all about life as a beloved family member, there\u2019s a whole world of adventures waiting for her! Like all young kittens, she\u2019ll need plenty of playtime, enrichment, socialization, and gentle guidance as she grows into her own unique personality. A patient, loving family ready for all the fun (and occasional mischief!) of kittenhood will be just what she needs. If you\u2019re ready for tiny paws, big adventures, and a sweet little companion to grow alongside, this adorable girl can\u2019t wait to meet you!",
-      "adoption_url": "https://aarcs.ca/animal/a2000520255/",
-      "bosbos_score": 50,
-      "color_category": "Standard",
-      "cute_tags": [
-        "gentle",
-        "sweet",
-        "adorable",
-        "tiny",
-        "loving",
-        "little"
-      ],
-      "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-13T04:12:25.044112",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 1,
-      "local_images": [
-        "data/photos/171b8ff322b5c1f8.jpg"
       ]
     },
     {
@@ -833,7 +761,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -865,7 +793,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-13T04:12:25.044112",
+      "last_seen": "2026-12-14T03:38:18.232542",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,

@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-16T20:56:44.713820",
-  "updated_at_calgary": "Dec 16, 2026, 02:56 PM CST",
-  "updated_at_central": "Dec 16, 2026, 02:56 PM CST",
+  "updated_at": "2026-12-17T17:50:41.115972",
+  "updated_at_calgary": "Dec 17, 2026, 11:50 AM CST",
+  "updated_at_central": "Dec 17, 2026, 11:50 AM CST",
   "timezone": "America/Edmonton",
-  "total_candidates": 28,
+  "total_candidates": 36,
   "target_criteria": {
     "name": "Bosbos",
     "sex": "Female",
@@ -11,6 +11,53 @@
     "preferred_palette": "Bright White, Cream, Colorpoints, Light Calico/Pastel"
   },
   "cats": [
+    {
+      "id": "aarcs_a2000510431",
+      "name": "Buttercup",
+      "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
+      "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
+      "shelter_phone": "(403) 250-7377",
+      "sex": "Female",
+      "age_str": "12 weeks",
+      "age_weeks": 12.0,
+      "breed": "Domestic Long Hair",
+      "personality": "Available for Adoption",
+      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup.png",
+      "images": [
+        "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup.png",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup-5.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup-6.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup-4.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup-3.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup-2.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup-1.jpeg"
+      ],
+      "bio": "Slightly timid People tell me I\u2019m beautiful, dreamy even. Downy soft fluff, a tiny white milk moustache, dark grey around my neck, dabs of white on my toes and belly. Wanna come meet me? I want everyone to know how happy I am so I purr, purr, purrrrr. I love to be held up on your chest and walk around with you while you stroke my wispy, soft fur. I could do this forever. I also like to play pounce. My favourite trick is hiding amidst the dark shoes and boots and popping out on my foster family or the other foster kitty I live with. I also love to hang out in the front window and explore between my foster mom\u2019s plants \u2013 it\u2019s like a jungle! I love to wrestle with the other foster kitty, Mojo Jojo and with the kids in my house. I snuggle up at the foot of a kid\u2019s bed every night and like all the attention they give me. I coexist with a dog but I\u2019m not really enamoured with her and honestly, I\u2019d prefer a house without dogs. Apply today!",
+      "adoption_url": "https://aarcs.ca/animal/a2000510431/",
+      "bosbos_score": 94,
+      "color_category": "Bright White / Cream / Point",
+      "cute_tags": [
+        "snuggle",
+        "soft",
+        "tiny",
+        "purr"
+      ],
+      "first_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 7,
+      "local_images": [
+        "data/photos/900bc5f1aeaf36ae.jpg",
+        "data/photos/787998f82586f525.jpg",
+        "data/photos/672257c731488f8d.jpg",
+        "data/photos/b4265449047a647d.jpg",
+        "data/photos/68b5d3de25bb49d0.jpg",
+        "data/photos/0c1de4450130b9b3.jpg",
+        "data/photos/6f199e8503e2c6c0.jpg"
+      ]
+    },
     {
       "id": "cochrane_skye",
       "name": "Skye",
@@ -34,12 +81,12 @@
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
         "adorable",
-        "sweet",
+        "gentle",
         "little",
-        "gentle"
+        "sweet"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -72,15 +119,15 @@
       "bosbos_score": 86,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
+        "gentle",
+        "tiny",
         "sweet",
         "purr",
-        "little",
-        "playful",
-        "cuddle",
-        "gentle"
+        "purring",
+        "cuddle"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -113,13 +160,13 @@
       "bosbos_score": 84,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
+        "affectionate",
         "loving",
-        "sweet",
         "cuddle",
-        "affectionate"
+        "sweet"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -137,8 +184,8 @@
       "shelter_location": "1017 Hammond Ave, Crossfield, AB (~25 min N of Calgary)",
       "shelter_phone": "(403) 946-0400",
       "sex": "Female",
-      "age_str": "16 weeks old",
-      "age_weeks": 16.0,
+      "age_str": "4 months old",
+      "age_weeks": 17.3,
       "breed": "Domestic Shorthair mix",
       "personality": "Available for Adoption",
       "image_url": "https://g.petango.com/photos/2124/518b1c48-ee78-4a7c-b7bf-ec36b81b8644.jpg",
@@ -151,14 +198,14 @@
       "bosbos_score": 75,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "sweet",
-        "little",
-        "soft",
         "gentle",
-        "cozy"
+        "soft",
+        "cozy",
+        "sweet",
+        "little"
       ],
       "first_seen": "2026-12-08T23:25:49.201943",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -188,12 +235,12 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
         "little",
-        "friendly"
+        "friendly",
+        "sweet"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -230,11 +277,11 @@
       "color_category": "Standard",
       "cute_tags": [
         "adorable",
-        "little",
-        "gentle"
+        "gentle",
+        "little"
       ],
       "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -276,16 +323,16 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "playful",
-        "little",
-        "adorable",
         "affectionate",
-        "cozy"
+        "cozy",
+        "sweet",
+        "adorable",
+        "little",
+        "playful"
       ],
       "first_seen": "2026-12-16T20:56:44.696212",
-      "last_seen": "2026-12-16T20:56:44.696212",
-      "is_new_today": true,
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 7,
@@ -321,15 +368,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "purr",
-        "little",
-        "adorable",
         "gentle",
-        "purring"
+        "sweet",
+        "purring",
+        "adorable",
+        "purr",
+        "little"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -360,21 +407,93 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
+        "tiny",
         "sweet",
         "purr",
+        "snuggle",
         "little",
-        "sweetest",
-        "tiny",
-        "snuggle"
+        "sweetest"
       ],
       "first_seen": "2026-12-16T20:56:44.696212",
-      "last_seen": "2026-12-16T20:56:44.696212",
-      "is_new_today": true,
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
         "data/photos/09c096c1aecdd8f6.jpg"
+      ]
+    },
+    {
+      "id": "meow_14888",
+      "name": "Fax",
+      "shelter": "MEOW Foundation",
+      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
+      "shelter_phone": "(403) 230-6033",
+      "sex": "Female",
+      "age_str": "14 weeks",
+      "age_weeks": 14.0,
+      "breed": "Domestic Shorthair / Rescue Mix",
+      "personality": "Kitten",
+      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14888",
+      "images": [
+        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14888"
+      ],
+      "bio": "*I am in a foster home. *I* would never call myself a purrfect delicate little queen, I leave that to all the people around me. Grace is my middle name. Food is meant to be eaten in dainty little bites, toys are meant to be rolled with tiny, gentle taps and those paws I slowly press into your nose and mouth as I cuddle in for sleep, you guessed it, tiny little fairies dancing on your face. But there be hidden mischievousness in my (not so) depths. I love to disturb my sleeping sisters with inner ear licks before falling asleep on top of them. And there will never be an accessory (phone, glasses, buttons, cords) that I will not touch or bite or bat around (with elegant precision, of course). And sure I have a blooper reel where I lose my balance or fumble the cat tree dismount or skid a little playing with the toys, but even the most regal little girl has got to have some fun! Littermates: Print, Scan",
+      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14888",
+      "bosbos_score": 60,
+      "color_category": "Standard",
+      "cute_tags": [
+        "gentle",
+        "tiny",
+        "purr",
+        "cuddle",
+        "little"
+      ],
+      "first_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/a88ff17fd7818fa6.jpg"
+      ]
+    },
+    {
+      "id": "meow_14887",
+      "name": "Scan",
+      "shelter": "MEOW Foundation",
+      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
+      "shelter_phone": "(403) 230-6033",
+      "sex": "Female",
+      "age_str": "14 weeks",
+      "age_weeks": 14.0,
+      "breed": "Domestic Shorthair / Rescue Mix",
+      "personality": "Kitten",
+      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14887",
+      "images": [
+        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14887"
+      ],
+      "bio": "*I am in a foster home. Inside of me are two wolves. There are my high test, lemon zest moments where I bounce around all the toys at once, purrkour off all the furniture, and engage in the odd light attack on one of my sisters. And you just know a plate of wet kitty food hate to see me and my massive appetite for Life coming! Plus, I easily took the gold in the Great Escape From the Foster Room Escapade doubling my next sister's distance. I'm alert, I'm alive, I'm engaged with everything, and I've got moves you can only dream of! But lately I've discovered that sitting on the human and purring like a baby Thunderbird engine has it's own sweet pleasures, so I have temporarily retired from my wild girl ways to spend a bit of extra time soaking up all this 'love' and 'cuddles' I've been hearing about. Live Hard, Love Hard, Sleep Hard is not just a motto, it's my Way of Life! Littermates: Fax, Print",
+      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14887",
+      "bosbos_score": 60,
+      "color_category": "Standard",
+      "cute_tags": [
+        "sweet",
+        "purring",
+        "purr",
+        "cuddle",
+        "baby"
+      ],
+      "first_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/92389d8fb92945d7.jpg"
       ]
     },
     {
@@ -401,15 +520,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "playful",
-        "little",
-        "friendly",
         "gentle",
-        "cute"
+        "cute",
+        "friendly",
+        "sweet",
+        "little",
+        "playful"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -423,35 +542,142 @@
       ]
     },
     {
-      "id": "wildrose_ivy",
-      "name": "Ivy",
-      "shelter": "Wild Rose Humane Society",
-      "shelter_location": "Didsbury, AB (~45 min N of Calgary)",
-      "shelter_phone": "(403) 335-8297",
+      "id": "meow_14816",
+      "name": "Wenzday",
+      "shelter": "MEOW Foundation",
+      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
+      "shelter_phone": "(403) 230-6033",
       "sex": "Female",
-      "age_str": "12 weeks",
-      "age_weeks": 12.0,
-      "breed": "Domestic Mediumhair",
-      "personality": "Available for Adoption",
-      "image_url": "https://static.wixstatic.com/media/cf873a_5a209320e42947e7bd464f5749b1a40d~mv2.png",
+      "age_str": "15 weeks",
+      "age_weeks": 15.0,
+      "breed": "Domestic Shorthair / Rescue Mix",
+      "personality": "Kitten",
+      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14816",
       "images": [
-        "https://static.wixstatic.com/media/cf873a_5a209320e42947e7bd464f5749b1a40d~mv2.png"
+        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14816"
       ],
-      "bio": "Ivy is a female Domestic Mediumhair (12 weeks) looking for a loving home with Wild Rose Humane Society.",
-      "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/ivy",
+      "bio": "*I am in a foster home. Hi! My name is Wenzday and I am the smallest of the fun-loving black little kittens. I have silky short fur, so it will be easy to maintain, and I also have beautiful amber eyes. I enjoy playing with catnip toys, feather teasers and wrestling with my three litter mates. When I get tired I like to sit on your lap or in your arms. I will curl up, purr loudly and take a nap. If you are looking for an adorable energetic kitten that will enjoy spending time with you, I am your gal. Come and meet me today. Littermates: Gomez, Morticia, Ophelia",
+      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14816",
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "loving"
+        "adorable",
+        "little",
+        "loving",
+        "purr"
       ],
-      "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-16T20:56:44.696212",
-      "is_new_today": false,
+      "first_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": true,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
-        "data/photos/b9b650a17968a47d.jpg"
+        "data/photos/5ee5b24fe33394b8.jpg"
+      ]
+    },
+    {
+      "id": "meow_14815",
+      "name": "Morticia",
+      "shelter": "MEOW Foundation",
+      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
+      "shelter_phone": "(403) 230-6033",
+      "sex": "Female",
+      "age_str": "15 weeks",
+      "age_weeks": 15.0,
+      "breed": "Domestic Shorthair / Rescue Mix",
+      "personality": "Kitten",
+      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14815",
+      "images": [
+        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14815"
+      ],
+      "bio": "*I am in a foster home. Hi! My name is Morticia and I am a fun-loving black little kitten. I have short fur, so it will be easy to maintain, and I also have beautiful amber eyes. I enjoy playing with catnip toys, feather teasers and wrestling with my three litter mates. I am an extraordinary high jumper when I chase after feather teasers. I am also a people kitten. When I get tired I like to sit on your lap or in your arms. I will curl up, purr loudly and take a nap. If you are looking for an adorable energetic kitten that will enjoy spending time with you, I am your gal. Come and meet me today. Littermates: Wenzday, Ophelia, Gomez",
+      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14815",
+      "bosbos_score": 58,
+      "color_category": "Standard",
+      "cute_tags": [
+        "adorable",
+        "little",
+        "loving",
+        "purr"
+      ],
+      "first_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/62228a392b01e99f.jpg"
+      ]
+    },
+    {
+      "id": "meow_14817",
+      "name": "Ophilia",
+      "shelter": "MEOW Foundation",
+      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
+      "shelter_phone": "(403) 230-6033",
+      "sex": "Female",
+      "age_str": "15 weeks",
+      "age_weeks": 15.0,
+      "breed": "Domestic Shorthair / Rescue Mix",
+      "personality": "Kitten",
+      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14817",
+      "images": [
+        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14817"
+      ],
+      "bio": "*I an in a foster home. Hi! My name is Ophilia and I am a fun-loving black little kitten. I have short fur, so it will be easy to maintain, and I also have beautiful amber eyes. I enjoy playing with catnip toys, feather teasers and wrestling with my three litter mates. I like anything with a string hanging down for me to bat at. I am also a people kitten. When I get tired I like to sit on your lap or in your arms. I will curl up, purr loudly and take a nap. If you are looking for an adorable energetic kitten that will enjoy spending time with you, I am your gal. Come and meet me today. Littermates: Gomez, Morticia, Wenzday",
+      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14817",
+      "bosbos_score": 58,
+      "color_category": "Standard",
+      "cute_tags": [
+        "adorable",
+        "little",
+        "loving",
+        "purr"
+      ],
+      "first_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/6792d4311f593f45.jpg"
+      ]
+    },
+    {
+      "id": "meow_14889",
+      "name": "Print",
+      "shelter": "MEOW Foundation",
+      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
+      "shelter_phone": "(403) 230-6033",
+      "sex": "Female",
+      "age_str": "14 weeks",
+      "age_weeks": 14.0,
+      "breed": "Domestic Shorthair / Rescue Mix",
+      "personality": "Kitten",
+      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14889",
+      "images": [
+        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14889"
+      ],
+      "bio": "*I am in a foster home. The world is such a bright curiosity and I am here to explore. Open the closet door, I appear. Birdies outside are for sure worth a telescoped neck and a cocked head. And why are shoes so much fun to sit in? I also like to have a little word with the manager sometimes so that she knows I am ready for my food and daily adventures to start. But don't let my Junior Magellan badge fool you, I like to take life at a laid back pace. Sauntering is my speed, just like all the Real Cool Cats. Toys are great fun to watch and poke at but I'm not going to break a massive sweat over it. Climbing onto the human's shoulder is cardio enough for me. Because my favourite thing of all is the human. And sleeping. And sleeping with the human. Offer me any remotely flat human surface and you will find me purring away within seconds. Do not disturb! Littermates: Scan, Fax",
+      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14889",
+      "bosbos_score": 56,
+      "color_category": "Standard",
+      "cute_tags": [
+        "little",
+        "purring",
+        "purr"
+      ],
+      "first_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/ec304d26477c6234.jpg"
       ]
     },
     {
@@ -477,15 +703,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
+        "cozy",
         "sweet",
         "purr",
-        "little",
-        "playful",
-        "sweetest",
-        "adorable"
+        "purring",
+        "adorable",
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -518,15 +744,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
+        "soft",
+        "friendly",
         "sweet",
         "purr",
-        "little",
-        "friendly",
-        "sweetest",
-        "soft"
+        "cuddle",
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -537,14 +763,65 @@
       ]
     },
     {
+      "id": "aarcs_a2000511156",
+      "name": "Bianchi",
+      "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
+      "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
+      "shelter_phone": "(403) 250-7377",
+      "sex": "Female",
+      "age_str": "17 weeks",
+      "age_weeks": 17.0,
+      "breed": "Domestic Short Hair",
+      "personality": "Available for Adoption",
+      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.png",
+      "images": [
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.png",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-5-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-8.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-2-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-3-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-4-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-1-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-7.jpeg"
+      ],
+      "bio": "I am a sweet and playful kitten who loves toys and purring loudly while I snuggle with my humans Bianchi, or Bee for short, is 4 months old and has been living with our family of 4. She is extremely curious and full of fun energy. According to my youngest daughter her favorite toy is a simple string but she will play with a variety of toys. She loves to rub against our legs and cuddle/purr contently on our laps. She was a bit shy at first but it wasn\u2019t long before she was playing with the kids and taking cute naps on the windowsill. She eats very well and her fur is oh so soft to the touch. Bianchi is an extremely bright kitten that will fill your days up with joy. Please reach out to meet this cutie. Fun, curious and energetic kitten ready to be your furrrever friend",
+      "adoption_url": "https://aarcs.ca/animal/a2000511156/",
+      "bosbos_score": 55,
+      "color_category": "Standard",
+      "cute_tags": [
+        "cute",
+        "soft",
+        "sweet",
+        "purring",
+        "purr",
+        "cuddle"
+      ],
+      "first_seen": "2026-12-16T05:49:10.459181",
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 8,
+      "local_images": [
+        "data/photos/31930d6ebca27cff.jpg",
+        "data/photos/f810f204bc3aca9d.jpg",
+        "data/photos/7c3f65aa8df55c28.jpg",
+        "data/photos/2efcf06fcee70006.jpg",
+        "data/photos/d60adac475d0f382.jpg",
+        "data/photos/d036e1a7a7d09241.jpg",
+        "data/photos/c0024d49c699cff9.jpg",
+        "data/photos/c80c892d47170730.jpg"
+      ]
+    },
+    {
       "id": "aarcs_a2000518231",
       "name": "Ruby Sue",
       "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
       "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
       "shelter_phone": "(403) 250-7377",
       "sex": "Female",
-      "age_str": "16 weeks",
-      "age_weeks": 16.0,
+      "age_str": "17 weeks",
+      "age_weeks": 17.0,
       "breed": "Domestic Medium Hair",
       "personality": "Pending Application",
       "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Ruby-Sue.png",
@@ -560,16 +837,16 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
+        "affectionate",
         "sweet",
-        "playful",
         "purr",
-        "little",
         "cuddle",
-        "affectionate"
+        "little",
+        "playful"
       ],
       "first_seen": "2026-12-16T05:49:10.459181",
-      "last_seen": "2026-12-16T20:56:44.696212",
-      "is_new_today": true,
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 5,
@@ -588,8 +865,8 @@
       "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
       "shelter_phone": "(403) 250-7377",
       "sex": "Female",
-      "age_str": "16 weeks",
-      "age_weeks": 16.0,
+      "age_str": "17 weeks",
+      "age_weeks": 17.0,
       "breed": "Domestic Medium Hair",
       "personality": "Pending Application",
       "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Margo-Feature.png",
@@ -605,16 +882,16 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "playful",
-        "purr",
-        "little",
         "affectionate",
-        "loving"
+        "sweet",
+        "purr",
+        "loving",
+        "little",
+        "playful"
       ],
       "first_seen": "2026-12-16T05:49:10.459181",
-      "last_seen": "2026-12-16T20:56:44.696212",
-      "is_new_today": true,
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 5,
@@ -627,8 +904,8 @@
       ]
     },
     {
-      "id": "aarcs_a2000511156",
-      "name": "Bianchi",
+      "id": "aarcs_a2000510433",
+      "name": "Bubbles",
       "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
       "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
       "shelter_phone": "(403) 250-7377",
@@ -637,42 +914,40 @@
       "age_weeks": 17.0,
       "breed": "Domestic Short Hair",
       "personality": "Available for Adoption",
-      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.png",
+      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles.png",
       "images": [
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.png",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-6.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-2.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-1.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-4.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-3.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-5.jpeg"
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles.png",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-2.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-4.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-5.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-3.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-1.jpg"
       ],
-      "bio": "I am a sweet and playful kitten who loves toys and purring loudly while I snuggle with my humans Bianchi, or Bee for short, is 4 months old and has been living with our family of 4. She is extremely curious and full of fun energy. According to my youngest daughter her favorite toy is a simple string but she will play with a variety of toys. She loves to rub against our legs and cuddle/purr contently on our laps. She was a bit shy at first but it wasn\u2019t long before she was playing with the kids and taking cute naps on the windowsill. She eats very well and her fur is oh so soft to the touch. Bianchi is an extremely bright kitten that will fill your days up with joy. Please reach out to meet this cutie. Fun, curious and energetic kitten ready to be your furrrever friend",
-      "adoption_url": "https://aarcs.ca/animal/a2000511156/",
+      "bio": "Slightly timid Meet Your New Best Friend! \ud83d\udc3e This sweet little girl may be a bit timid at first, but once she feels comfortable, her loving personality shines! Bubbles absolutely loves being petted and will happily make biscuits to show you just how much she\u2019s enjoying the attention. \u2764\ufe0f She\u2019s a wonderful mix of sweet and independent, with a curious spirit and a playful, funny side that will keep you smiling. She enjoys exploring her surroundings, playing, and discovering new things, but she also has a cuddly side and loves soaking up affection once she feels safe and settled. With a little patience and a lot of love, this adorable girl will blossom into a wonderful companion. If you\u2019re looking for a kitten who\u2019s equal parts playful, curious, independent, and affectionate, she might just be your perfect match! Could you be the forever home she\u2019s been waiting for? \ud83c\udfe1\ud83d\udc95",
+      "adoption_url": "https://aarcs.ca/animal/a2000510433/",
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
+        "affectionate",
         "sweet",
-        "purr",
-        "playful",
-        "soft",
-        "cuddle",
-        "snuggle"
+        "cuddly",
+        "adorable",
+        "loving",
+        "little"
       ],
-      "first_seen": "2026-12-16T05:49:10.459181",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "first_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": true,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 7,
+      "photos_count": 6,
       "local_images": [
-        "data/photos/31930d6ebca27cff.jpg",
-        "data/photos/4ab55a4c23c782a5.jpg",
-        "data/photos/ae06ebc9a12334f8.jpg",
-        "data/photos/18bc73dc058272ec.jpg",
-        "data/photos/3e38b5b4d3652ab9.jpg",
-        "data/photos/4b9041670dfd45db.jpg",
-        "data/photos/99a60d47227751cf.jpg"
+        "data/photos/b05cfb6261398a86.jpg",
+        "data/photos/0283f50615961cc6.jpg",
+        "data/photos/3d1f01fb906f90a1.jpg",
+        "data/photos/0d0ba611e9ca1f42.jpg",
+        "data/photos/4491f525ac5558da.jpg",
+        "data/photos/6e99f1f9e15122b7.jpg"
       ]
     },
     {
@@ -703,13 +978,13 @@
       "color_category": "Standard",
       "cute_tags": [
         "sweet",
+        "purring",
         "purr",
         "little",
-        "playful",
-        "purring"
+        "playful"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -745,14 +1020,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "playful",
-        "little",
         "affectionate",
-        "snuggle"
+        "sweet",
+        "snuggle",
+        "little",
+        "playful"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -783,15 +1058,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "playful",
-        "little",
-        "friendly",
+        "affectionate",
+        "tiny",
         "soft",
+        "friendly",
+        "sweet",
         "cuddle"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -822,11 +1097,11 @@
       "bosbos_score": 54,
       "color_category": "Standard",
       "cute_tags": [
-        "playful",
-        "little"
+        "little",
+        "playful"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -855,11 +1130,11 @@
       "bosbos_score": 54,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "little"
+        "little",
+        "sweet"
       ],
       "first_seen": "2026-12-04T21:17:49.083747",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -894,7 +1169,7 @@
         "playful"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -930,12 +1205,12 @@
       "color_category": "Standard",
       "cute_tags": [
         "adorable",
-        "sweet",
+        "little",
         "playful",
-        "little"
+        "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -946,6 +1221,38 @@
         "data/photos/9eb1e70428f3d3d9.jpg",
         "data/photos/fc72d47c74ba4463.jpg",
         "data/photos/6a2b1eb13d40f5e2.jpg"
+      ]
+    },
+    {
+      "id": "wildrose_ivy",
+      "name": "Ivy",
+      "shelter": "Wild Rose Humane Society",
+      "shelter_location": "Didsbury, AB (~45 min N of Calgary)",
+      "shelter_phone": "(403) 335-8297",
+      "sex": "Female",
+      "age_str": "13 weeks",
+      "age_weeks": 13.0,
+      "breed": "Domestic Mediumhair",
+      "personality": "Available for Adoption",
+      "image_url": "https://static.wixstatic.com/media/cf873a_5a209320e42947e7bd464f5749b1a40d~mv2.png",
+      "images": [
+        "https://static.wixstatic.com/media/cf873a_5a209320e42947e7bd464f5749b1a40d~mv2.png"
+      ],
+      "bio": "Ivy is a female Domestic Mediumhair (13 weeks) looking for a loving home with Wild Rose Humane Society.",
+      "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/ivy",
+      "bosbos_score": 52,
+      "color_category": "Standard",
+      "cute_tags": [
+        "loving"
+      ],
+      "first_seen": "2026-12-08T06:32:32.065084",
+      "last_seen": "2026-12-17T17:50:41.085394",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/b9b650a17968a47d.jpg"
       ]
     },
     {
@@ -969,14 +1276,14 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "little",
-        "adorable",
         "gentle",
-        "tiny"
+        "tiny",
+        "sweet",
+        "adorable",
+        "little"
       ],
       "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1006,15 +1313,15 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "little",
-        "adorable",
         "gentle",
+        "tiny",
+        "sweet",
+        "adorable",
         "loving",
-        "tiny"
+        "little"
       ],
       "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1047,15 +1354,15 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
-        "playful",
+        "cute",
+        "purring",
+        "adorable",
         "purr",
         "little",
-        "adorable",
-        "purring",
-        "cute"
+        "playful"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1091,7 +1398,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1123,7 +1430,7 @@
         "loving"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-16T20:56:44.696212",
+      "last_seen": "2026-12-17T17:50:41.085394",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,

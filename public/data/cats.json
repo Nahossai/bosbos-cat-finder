@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17T17:50:41.115972",
-  "updated_at_calgary": "Dec 17, 2026, 11:50 AM CST",
-  "updated_at_central": "Dec 17, 2026, 11:50 AM CST",
+  "updated_at": "2026-12-18T17:35:53.764228",
+  "updated_at_calgary": "Dec 18, 2026, 11:35 AM CST",
+  "updated_at_central": "Dec 18, 2026, 11:35 AM CST",
   "timezone": "America/Edmonton",
-  "total_candidates": 36,
+  "total_candidates": 41,
   "target_criteria": {
     "name": "Bosbos",
     "sex": "Female",
@@ -21,7 +21,7 @@
       "age_str": "12 weeks",
       "age_weeks": 12.0,
       "breed": "Domestic Long Hair",
-      "personality": "Available for Adoption",
+      "personality": "Pending Application",
       "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup.png",
       "images": [
         "https://aarcs.ca/wp-content/uploads/2026/12/Buttercup.png",
@@ -37,14 +37,14 @@
       "bosbos_score": 94,
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
-        "snuggle",
         "soft",
         "tiny",
-        "purr"
+        "purr",
+        "snuggle"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": true,
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 7,
@@ -80,13 +80,13 @@
       "bosbos_score": 88,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "adorable",
         "gentle",
+        "adorable",
         "little",
         "sweet"
       ],
       "first_seen": "2026-11-26T22:03:07.933854",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -119,15 +119,15 @@
       "bosbos_score": 86,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "gentle",
+        "cuddle",
         "tiny",
-        "sweet",
         "purr",
-        "purring",
-        "cuddle"
+        "sweet",
+        "playful",
+        "little"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -160,13 +160,13 @@
       "bosbos_score": 84,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "affectionate",
         "loving",
         "cuddle",
+        "affectionate",
         "sweet"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -198,14 +198,14 @@
       "bosbos_score": 75,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "gentle",
-        "soft",
         "cozy",
         "sweet",
-        "little"
+        "little",
+        "gentle",
+        "soft"
       ],
       "first_seen": "2026-12-08T23:25:49.201943",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -240,7 +240,7 @@
         "sweet"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -276,12 +276,12 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "adorable",
         "gentle",
+        "adorable",
         "little"
       ],
       "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -308,42 +308,146 @@
       "age_weeks": 10.0,
       "breed": "Domestic Shorthair mix",
       "personality": "Available for Adoption",
-      "image_url": "https://g.petango.com/photos/2124/0604fd3d-a1d8-41c3-884c-fb6fcc60fef4.jpg",
+      "image_url": "https://g.petango.com/photos/2124/a85cbef6-c737-4a22-9036-8e6574633c2c.jpg",
       "images": [
+        "https://g.petango.com/photos/2124/a85cbef6-c737-4a22-9036-8e6574633c2c.jpg",
         "https://g.petango.com/photos/2124/0604fd3d-a1d8-41c3-884c-fb6fcc60fef4.jpg",
-        "https://g.petango.com/photos/2124/f6d40864-c613-48f8-adbe-f027ed6d1d85.jpg",
         "https://g.petango.com/photos/2124/80dad203-1601-4081-b592-ac145136284e.jpg",
-        "https://g.petango.com/photos/2124/e68330c1-c8af-454d-b9e6-b1c4f6cc5020.jpg",
         "https://g.petango.com/photos/2124/f18ec954-8684-4085-8753-04e547ca5afd.jpg",
         "https://g.petango.com/photos/2124/d54d3f9d-0b0e-4f18-818d-0280cad97a41.jpg",
-        "https://g.petango.com/photos/2124/8449292a-adc4-4e51-8bc6-78e35a5b5270.jpg"
+        "https://g.petango.com/photos/2124/8449292a-adc4-4e51-8bc6-78e35a5b5270.jpg",
+        "https://g.petango.com/photos/2124/f6d40864-c613-48f8-adbe-f027ed6d1d85.jpg",
+        "https://g.petango.com/photos/2124/e68330c1-c8af-454d-b9e6-b1c4f6cc5020.jpg"
       ],
       "bio": "My name is Bambie. I am a female, brown Domestic Shorthair mix. I have been at the shelter since Oct 31, 2026. Meet Bambi! Bambi is a playful, curious little girl with a big personality! She\u2019s full of energy, lightning fast, and loves to explore, play and get into all sorts of adorable kitten antics. She\u2019s particularly fond of chasing toys, especially a pompom on the end of a string. Shoes are another favourite, whether she\u2019s playing on them or climbing right inside them! When she\u2019s ready to recharge, she loves finding a cozy spot high up in her cat tree for a nap. Bambi has a sweet and rather funny side, too. She has a foster brother who\u2019s a dog, and she\u2019s even been caught trying to nurse on him! She\u2019s also learning the ropes from her resident cat siblings, who are helping teach her all about life with other animals. Bambi is a lovely combination of playful, curious and affectionate, and she\u2019s sure to bring plenty of entertainment and love to her future family.",
       "adoption_url": "https://24petconnect.com/DetailsMain/PP3482/2000504782",
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "affectionate",
         "cozy",
+        "playful",
         "sweet",
+        "affectionate",
         "adorable",
-        "little",
-        "playful"
+        "little"
       ],
       "first_seen": "2026-12-16T20:56:44.696212",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 7,
+      "photos_count": 8,
       "local_images": [
+        "data/photos/4f6aa8b8f3fd064f.jpg",
         "data/photos/c2f7cbac84bfa477.jpg",
-        "data/photos/428923a7d735c341.jpg",
         "data/photos/f366426ffbb9748f.jpg",
-        "data/photos/0440fedd4f42177c.jpg",
         "data/photos/3177cb7848eaf8bc.jpg",
         "data/photos/349c87cc2245bb08.jpg",
-        "data/photos/07ff5801ddb6fc81.jpg"
+        "data/photos/07ff5801ddb6fc81.jpg",
+        "data/photos/428923a7d735c341.jpg",
+        "data/photos/0440fedd4f42177c.jpg"
+      ]
+    },
+    {
+      "id": "wildrose_gianna",
+      "name": "Gianna",
+      "shelter": "Wild Rose Humane Society",
+      "shelter_location": "Didsbury, AB (~45 min N of Calgary)",
+      "shelter_phone": "(403) 335-8297",
+      "sex": "Female",
+      "age_str": "11 weeks",
+      "age_weeks": 11.0,
+      "breed": "Domestic Shorthair",
+      "personality": "Available for Adoption",
+      "image_url": "https://static.wixstatic.com/media/cf873a_c0198e527cb64de3bc7b170141fa5e58~mv2.jpg",
+      "images": [
+        "https://static.wixstatic.com/media/cf873a_c0198e527cb64de3bc7b170141fa5e58~mv2.jpg"
+      ],
+      "bio": "\ud83d\udc95 Meet Gianna! \ud83d\udc3e Tiny but mighty! Introducing Gianna, the smallest member of our G-litter! Don't let her petite size fool you \u2014 this little girl has a whole lot of kitten personality packed into one adorable package! Being the smallest of the bunch hasn't stopped Gianna from being ready to take on the world! She's got plenty of growing, exploring, playing, and discovering ahead of her, and we can't wait to watch her blossom into the amazing cat she's meant to be. Like any young kitten, Gianna will need a family prepared for all the fun and responsibilities that come with raising a kitten. Patience, love, proper care, playtime, and plenty of attention will help her grow into a happy and confident companion. She's looking for a family who will cheer her on, celebrate all her little milestones, and give her a safe and loving place to grow up. If you've been waiting for a little bundle of kitten love to join your family, Gianna might just be the perfect match! Could this tiny little girl be your new best friend?",
+      "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/gianna",
+      "bosbos_score": 64,
+      "color_category": "Standard",
+      "cute_tags": [
+        "loving",
+        "adorable",
+        "tiny",
+        "little"
+      ],
+      "first_seen": "2026-12-08T06:32:32.065084",
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/9fdaa2ea545c52d0.jpg"
+      ]
+    },
+    {
+      "id": "wildrose_misty",
+      "name": "Misty",
+      "shelter": "Wild Rose Humane Society",
+      "shelter_location": "Didsbury, AB (~45 min N of Calgary)",
+      "shelter_phone": "(403) 335-8297",
+      "sex": "Female",
+      "age_str": "11 weeks",
+      "age_weeks": 11.0,
+      "breed": "Domestic Longhair",
+      "personality": "Available for Adoption",
+      "image_url": "https://static.wixstatic.com/media/cf873a_239255b388a94031a92744e248f12fb7~mv2.jpg",
+      "images": [
+        "https://static.wixstatic.com/media/cf873a_239255b388a94031a92744e248f12fb7~mv2.jpg"
+      ],
+      "bio": "\ud83d\udc95 Meet Misty! \ud83d\udc3e Misty is a precious little girl with a shy and timid personality. New people and unfamiliar surroundings can be a little overwhelming, so she'll need a patient family willing to give her the time and space she needs to settle in. With kindness, consistency, and a whole lot of love, Misty deserves the chance to come out of her shell and discover just how wonderful life in a loving home can be. \u2764\ufe0f If you have a soft spot for the quiet ones and a little patience to spare, Misty might just be your perfect match! \ud83c\udfe1\ud83d\udc95",
+      "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/misty",
+      "bosbos_score": 62,
+      "color_category": "Standard",
+      "cute_tags": [
+        "soft",
+        "loving",
+        "little"
+      ],
+      "first_seen": "2026-12-08T06:32:32.065084",
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/31e6376607ad084a.jpg"
+      ]
+    },
+    {
+      "id": "wildrose_jill",
+      "name": "Jill",
+      "shelter": "Wild Rose Humane Society",
+      "shelter_location": "Didsbury, AB (~45 min N of Calgary)",
+      "shelter_phone": "(403) 335-8297",
+      "sex": "Female",
+      "age_str": "12 weeks",
+      "age_weeks": 12.0,
+      "breed": "Domestic Shorthair",
+      "personality": "Available for Adoption",
+      "image_url": "https://static.wixstatic.com/media/cf873a_5a209320e42947e7bd464f5749b1a40d~mv2.png",
+      "images": [
+        "https://static.wixstatic.com/media/cf873a_5a209320e42947e7bd464f5749b1a40d~mv2.png"
+      ],
+      "bio": "\ud83d\udc95 Meet Jill! \ud83d\udc3e Jill is a little girl who is still figuring out that life with humans might not be so bad! Originally coming into care as a feral kitten, Jill has had very little experience with people and is still learning to accept human interaction. With gentle, consistent handling, she's slowly becoming more comfortable being handled, but she has plenty of socialization ahead of her. Jill will need a home with someone who understands feral kittens and knows that transitioning to domestic life takes time, patience, and commitment. She isn't going to be an instant lap kitten, and her new family will need to be prepared to continue working with her at her own pace. For someone willing to invest the time and effort, watching Jill gradually become more comfortable with people could be a very rewarding journey. Still a little wild, still learning, and looking for a chance at a different kind of life! \ud83d\udc97\ud83d\udc3e",
+      "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/jill",
+      "bosbos_score": 60,
+      "color_category": "Standard",
+      "cute_tags": [
+        "gentle",
+        "little"
+      ],
+      "first_seen": "2026-12-08T06:32:32.065084",
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/b9b650a17968a47d.jpg"
       ]
     },
     {
@@ -368,15 +472,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
-        "sweet",
-        "purring",
-        "adorable",
         "purr",
-        "little"
+        "sweet",
+        "adorable",
+        "little",
+        "purring",
+        "gentle"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -408,14 +512,14 @@
       "color_category": "Standard",
       "cute_tags": [
         "tiny",
-        "sweet",
         "purr",
         "snuggle",
+        "sweet",
         "little",
         "sweetest"
       ],
       "first_seen": "2026-12-16T20:56:44.696212",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -444,15 +548,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
+        "cuddle",
         "tiny",
         "purr",
-        "cuddle",
-        "little"
+        "little",
+        "gentle"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": true,
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
@@ -480,15 +584,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "purring",
-        "purr",
         "cuddle",
-        "baby"
+        "purr",
+        "sweet",
+        "baby",
+        "purring"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": true,
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
@@ -561,14 +665,14 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
+        "loving",
         "adorable",
         "little",
-        "loving",
         "purr"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": true,
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
@@ -596,14 +700,14 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
+        "loving",
         "adorable",
         "little",
-        "loving",
         "purr"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": true,
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
@@ -631,14 +735,14 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
+        "loving",
         "adorable",
         "little",
-        "loving",
         "purr"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": true,
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
@@ -667,12 +771,12 @@
       "color_category": "Standard",
       "cute_tags": [
         "little",
-        "purring",
-        "purr"
+        "purr",
+        "purring"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": true,
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
@@ -704,14 +808,14 @@
       "color_category": "Standard",
       "cute_tags": [
         "cozy",
-        "sweet",
         "purr",
-        "purring",
-        "adorable",
-        "little"
+        "sweet",
+        "playful",
+        "little",
+        "adorable"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -744,15 +848,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "soft",
-        "friendly",
-        "sweet",
-        "purr",
         "cuddle",
-        "little"
+        "purr",
+        "sweet",
+        "friendly",
+        "little",
+        "soft"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -760,57 +864,6 @@
       "local_images": [
         "data/photos/307af90f03c81f41.jpg",
         "data/photos/9ac8c93fd869ee38.jpg"
-      ]
-    },
-    {
-      "id": "aarcs_a2000511156",
-      "name": "Bianchi",
-      "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
-      "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
-      "shelter_phone": "(403) 250-7377",
-      "sex": "Female",
-      "age_str": "17 weeks",
-      "age_weeks": 17.0,
-      "breed": "Domestic Short Hair",
-      "personality": "Available for Adoption",
-      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.png",
-      "images": [
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.png",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-5-1.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-8.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-2-1.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-3-1.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-4-1.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-1-1.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-7.jpeg"
-      ],
-      "bio": "I am a sweet and playful kitten who loves toys and purring loudly while I snuggle with my humans Bianchi, or Bee for short, is 4 months old and has been living with our family of 4. She is extremely curious and full of fun energy. According to my youngest daughter her favorite toy is a simple string but she will play with a variety of toys. She loves to rub against our legs and cuddle/purr contently on our laps. She was a bit shy at first but it wasn\u2019t long before she was playing with the kids and taking cute naps on the windowsill. She eats very well and her fur is oh so soft to the touch. Bianchi is an extremely bright kitten that will fill your days up with joy. Please reach out to meet this cutie. Fun, curious and energetic kitten ready to be your furrrever friend",
-      "adoption_url": "https://aarcs.ca/animal/a2000511156/",
-      "bosbos_score": 55,
-      "color_category": "Standard",
-      "cute_tags": [
-        "cute",
-        "soft",
-        "sweet",
-        "purring",
-        "purr",
-        "cuddle"
-      ],
-      "first_seen": "2026-12-16T05:49:10.459181",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": false,
-      "status": "active",
-      "likes_count": 0,
-      "photos_count": 8,
-      "local_images": [
-        "data/photos/31930d6ebca27cff.jpg",
-        "data/photos/f810f204bc3aca9d.jpg",
-        "data/photos/7c3f65aa8df55c28.jpg",
-        "data/photos/2efcf06fcee70006.jpg",
-        "data/photos/d60adac475d0f382.jpg",
-        "data/photos/d036e1a7a7d09241.jpg",
-        "data/photos/c0024d49c699cff9.jpg",
-        "data/photos/c80c892d47170730.jpg"
       ]
     },
     {
@@ -837,15 +890,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "affectionate",
-        "sweet",
-        "purr",
         "cuddle",
-        "little",
-        "playful"
+        "purr",
+        "playful",
+        "sweet",
+        "affectionate",
+        "little"
       ],
       "first_seen": "2026-12-16T05:49:10.459181",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -882,15 +935,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "affectionate",
-        "sweet",
         "purr",
+        "playful",
+        "sweet",
         "loving",
-        "little",
-        "playful"
+        "affectionate",
+        "little"
       ],
       "first_seen": "2026-12-16T05:49:10.459181",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -913,7 +966,7 @@
       "age_str": "17 weeks",
       "age_weeks": 17.0,
       "breed": "Domestic Short Hair",
-      "personality": "Available for Adoption",
+      "personality": "Pending Application",
       "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles.png",
       "images": [
         "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles.png",
@@ -928,16 +981,16 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "affectionate",
+        "playful",
         "sweet",
-        "cuddly",
-        "adorable",
         "loving",
+        "affectionate",
+        "cuddly",
         "little"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": true,
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 6,
@@ -977,14 +1030,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "purring",
         "purr",
+        "playful",
+        "sweet",
         "little",
-        "playful"
+        "purring"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1020,14 +1073,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "affectionate",
-        "sweet",
         "snuggle",
-        "little",
-        "playful"
+        "playful",
+        "sweet",
+        "affectionate",
+        "little"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1078,6 +1131,59 @@
       ]
     },
     {
+      "id": "aarcs_a2000511156",
+      "name": "Bianchi",
+      "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
+      "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
+      "shelter_phone": "(403) 250-7377",
+      "sex": "Female",
+      "age_str": "18 weeks",
+      "age_weeks": 18.0,
+      "breed": "Domestic Short Hair",
+      "personality": "Pending Application",
+      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.png",
+      "images": [
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.png",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-5-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-8.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-2-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-3-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-4-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-1-1.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-7.jpeg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-9.jpeg"
+      ],
+      "bio": "I am a sweet and playful kitten who loves toys and purring loudly while I snuggle with my humans Bianchi, or Bee for short, is 4 months old and has been living with our family of 4. She is extremely curious and full of fun energy. According to my youngest daughter her favorite toy is a simple string but she will play with a variety of toys. She loves to rub against our legs and cuddle/purr contently on our laps. She was a bit shy at first but it wasn\u2019t long before she was playing with the kids and taking cute naps on the windowsill. She eats very well and her fur is oh so soft to the touch. Bianchi is an extremely bright kitten that will fill your days up with joy. Please reach out to meet this cutie. Fun, curious and energetic kitten ready to be your furrrever friend",
+      "adoption_url": "https://aarcs.ca/animal/a2000511156/",
+      "bosbos_score": 55,
+      "color_category": "Standard",
+      "cute_tags": [
+        "cuddle",
+        "purr",
+        "snuggle",
+        "playful",
+        "sweet",
+        "purring"
+      ],
+      "first_seen": "2026-12-16T05:49:10.459181",
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 9,
+      "local_images": [
+        "data/photos/31930d6ebca27cff.jpg",
+        "data/photos/f810f204bc3aca9d.jpg",
+        "data/photos/7c3f65aa8df55c28.jpg",
+        "data/photos/2efcf06fcee70006.jpg",
+        "data/photos/d60adac475d0f382.jpg",
+        "data/photos/d036e1a7a7d09241.jpg",
+        "data/photos/c0024d49c699cff9.jpg",
+        "data/photos/c80c892d47170730.jpg",
+        "data/photos/0a21961b39b3a4ea.jpg"
+      ]
+    },
+    {
       "id": "meow_14867",
       "name": "Jack Hammer",
       "shelter": "MEOW Foundation",
@@ -1101,7 +1207,7 @@
         "playful"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1111,36 +1217,36 @@
       ]
     },
     {
-      "id": "meow_14770",
-      "name": "Temperance",
-      "shelter": "MEOW Foundation",
-      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
-      "shelter_phone": "(403) 230-6033",
+      "id": "wildrose_elsie",
+      "name": "Elsie",
+      "shelter": "Wild Rose Humane Society",
+      "shelter_location": "Didsbury, AB (~45 min N of Calgary)",
+      "shelter_phone": "(403) 335-8297",
       "sex": "Female",
-      "age_str": "15 weeks",
-      "age_weeks": 15.0,
-      "breed": "Domestic Shorthair / Rescue Mix",
-      "personality": "Kitten",
-      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14770",
+      "age_str": "13 weeks",
+      "age_weeks": 13.0,
+      "breed": "Domestic Shorthair",
+      "personality": "Available for Adoption",
+      "image_url": "https://static.wixstatic.com/media/cf873a_d0c3dd3173a042aab9032641fa9e092c~mv2.png",
       "images": [
-        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14770"
+        "https://static.wixstatic.com/media/cf873a_d0c3dd3173a042aab9032641fa9e092c~mv2.png"
       ],
-      "bio": "*I am in a foster home. Temperance \u2013 The Sophisticated Beauty This striking little girl has a gorgeous smoky coat that makes her stand out from the crowd. She's captivating, sweet-natured and ready to find her special person. Littermates: Thurston, Bradley, Prudence Pru, Penelope Pea, Preston",
-      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14770",
+      "bio": "Elsie's story is one of resilience, second chances, and just how much a little love and care can change a life. When Elsie first came into our care, she was in heartbreaking condition. She was found half-frozen and quite literally on death's door. She was rushed into our care, where she was carefully warmed in an incubator and given the chance to fight for her life. It was touch and go, but this little girl wasn't ready to give up! Fast forward to today, and Elsie is absolutely thriving! What started as a very uncertain journey has turned into a wonderful little success story. She's proof that sometimes the smallest fighters have the biggest will to survive. We're so incredibly proud of how far Elsie has come. Now that she's had her second chance, she's ready for the next big chapter: finding a loving forever family to call her own. Elsie has already overcome so much in her young life, and we can't wait to see her continue to grow, flourish, and be spoiled rotten in a home of her own. Could you be the happy ending Elsie has been waiting for? Visit wildrosehumane.ca to learn more about our adoptable animals and the adoption process. To meet Elsie, call 403-335-8297, or visit the shelter Monday through Friday from 10:00 a.m. to 12:00 p.m. We also welcome visitors by appointment outside of these hours. From fighting for her life to thriving \u2014 Elsie is ready for her happily ever after! \u2764\ufe0f",
+      "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/elsie",
       "bosbos_score": 54,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
-        "sweet"
+        "loving",
+        "little"
       ],
-      "first_seen": "2026-12-04T21:17:49.083747",
-      "last_seen": "2026-12-17T17:50:41.085394",
-      "is_new_today": false,
+      "first_seen": "2026-12-18T17:35:53.747960",
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": true,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
-        "data/photos/0598d824b87d2758.jpg"
+        "data/photos/75323e73e9cfc717.jpg"
       ]
     },
     {
@@ -1169,7 +1275,7 @@
         "playful"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1205,12 +1311,12 @@
       "color_category": "Standard",
       "cute_tags": [
         "adorable",
-        "little",
         "playful",
+        "little",
         "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1224,6 +1330,59 @@
       ]
     },
     {
+      "id": "aarcs_a2000496029",
+      "name": "Pumpkin Spice",
+      "shelter": "Alberta Animal Rescue Crew Society (AARCS)",
+      "shelter_location": "5060 74 Avenue Southeast, Calgary, AB (Calgary Foster Home)",
+      "shelter_phone": "(403) 250-7377",
+      "sex": "Female",
+      "age_str": "17 weeks",
+      "age_weeks": 17.0,
+      "breed": "Domestic Short Hair",
+      "personality": "Available for Adoption",
+      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice.png",
+      "images": [
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice.png",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-Zheng-4.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-Zheng-3.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-5.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-2.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-7.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-6.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-4.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-3.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-1.jpg"
+      ],
+      "bio": "Some photos courtesy of Zheng Dou Photography Stomp, stomp, stomp, stomp, stomp! Hi, I\u2019m Pumpkin, short for Pumpkin Spice. You\u2019ll hear me prancing all around the house~ I am an energetic kitten. I loooooove play, chasing wand toys, batting around balls. You can always engage me in play. My foster parent loves to watch me dive for my favorite toy, tumble with it, and kick it. They say it\u2019s adorable and they never get bored of it. Now, after hearing that you might be worried that I\u2019m a hunter, but fret not. I am very gentle, keep my claws to myself and while I bite to enforce boundaries, it\u2019s never to hurt. I don\u2019t break skin, I don\u2019t hurt you while nipping. I am a regal cat. Touch is earned from me. It will feel as if the clouds have parted and allowed the sunlight to stream through when I let you pet me. (P.S. I enjoy pets several times a day, especially when you come home). There is more lenience with picking me up. I\u2019m pretty okay it. I will leave you within a few minutes. I like my freedom of movement. Lastly, if you want strong bones. I\u2019ve got you. I purr like you wouldn\u2019t believe. My purr is deep like a long haul truck motor. Inconvenienced? Purr. Playing? Purr. Getting pets? Purr. I\u2019m going to sleep? Purr. Oh! On that note, if I\u2019m sharing a bed with you, I stay with you until you are ready to get up. Unless I\u2019m sleeping or need alone time, you will always have a shadow by you. Watch your feet! xo Pumpkin __________________________ Hi. Pumpkin\u2019s foster parent here. Pumpkin is positive for Feline Leukemia Virus (FeLV+). This means that Pumpkin will have an altered lifespan and require more care throughout her life. She will need to be a solo indoor cat or paired with another cat who is FeLV+. But right now, she is a perfectly normal, playful kitten who will brighten your world.",
+      "adoption_url": "https://aarcs.ca/animal/a2000496029/",
+      "bosbos_score": 53,
+      "color_category": "Standard",
+      "cute_tags": [
+        "gentle",
+        "adorable",
+        "purr",
+        "playful"
+      ],
+      "first_seen": "2026-12-18T17:35:53.747960",
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": true,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 10,
+      "local_images": [
+        "data/photos/0b7729518e879b08.jpg",
+        "data/photos/e7fc6a1c0836bdaa.jpg",
+        "data/photos/6de55394b31320d3.jpg",
+        "data/photos/60ba790258b518b4.jpg",
+        "data/photos/9d51b06479f3f05a.jpg",
+        "data/photos/f0048d3ad88d6b42.jpg",
+        "data/photos/5fdfae30f462c40d.jpg",
+        "data/photos/dca05c7178e74e35.jpg",
+        "data/photos/2d7f5467b275b72e.jpg",
+        "data/photos/36fe51a049ba83fe.jpg"
+      ]
+    },
+    {
       "id": "wildrose_ivy",
       "name": "Ivy",
       "shelter": "Wild Rose Humane Society",
@@ -1234,25 +1393,25 @@
       "age_weeks": 13.0,
       "breed": "Domestic Mediumhair",
       "personality": "Available for Adoption",
-      "image_url": "https://static.wixstatic.com/media/cf873a_5a209320e42947e7bd464f5749b1a40d~mv2.png",
+      "image_url": "https://static.wixstatic.com/media/cf873a_dadfbd99f04a40c791193fab38f0c04d~mv2.jpg",
       "images": [
-        "https://static.wixstatic.com/media/cf873a_5a209320e42947e7bd464f5749b1a40d~mv2.png"
+        "https://static.wixstatic.com/media/cf873a_dadfbd99f04a40c791193fab38f0c04d~mv2.jpg"
       ],
-      "bio": "Ivy is a female Domestic Mediumhair (13 weeks) looking for a loving home with Wild Rose Humane Society.",
+      "bio": "\ud83d\udc95 Meet Ivy! \ud83c\udf3f\ud83d\udc3e Ivy's story is one of strength, resilience, and the incredible difference a second chance can make. When Ivy first came into our care, she was in heartbreaking condition. She arrived half-frozen and fighting for her life, needing immediate warmth, care, and plenty of TLC. She was placed in an incubator to slowly warm up and given the support she desperately needed. It was a scary start, but this little girl showed us just how much fight she had in her! Thankfully, those difficult first days are behind her, and Ivy is now thriving! Watching her go from such a fragile little girl to a happy, growing kitten has been incredibly rewarding. She's come such a long way, and we couldn't be happier to see her getting the chance to simply be a kitten. Now Ivy is ready for her next adventure \u2014 finding a family who will love her, spoil her, and give her the safe and happy life she deserves. She's already proven herself to be a little fighter, and we know her future has so much more wonderful things in store. Could you be the happy ending Ivy has been waiting for? Visit wildrosehumane.ca to learn more about our adoptable animals and the adoption process. To meet Ivy, call 403-335-8297, or visit the shelter Monday through Friday from 10:00 a.m. to 12:00 p.m. We also welcome visitors by appointment outside of these hours. A little fighter with a big future ahead \u2014 Ivy is ready for her happily ever after! \u2764\ufe0f",
       "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/ivy",
       "bosbos_score": 52,
       "color_category": "Standard",
       "cute_tags": [
-        "loving"
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
-        "data/photos/b9b650a17968a47d.jpg"
+        "data/photos/aeae52d25706b8f4.jpg"
       ]
     },
     {
@@ -1276,14 +1435,14 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
         "tiny",
         "sweet",
         "adorable",
-        "little"
+        "little",
+        "gentle"
       ],
       "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1313,15 +1472,15 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
         "tiny",
         "sweet",
-        "adorable",
         "loving",
-        "little"
+        "adorable",
+        "little",
+        "gentle"
       ],
       "first_seen": "2026-12-12T05:39:47.842735",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1354,15 +1513,15 @@
       "bosbos_score": 50,
       "color_category": "Standard",
       "cute_tags": [
-        "cute",
-        "purring",
-        "adorable",
         "purr",
+        "playful",
+        "adorable",
         "little",
-        "playful"
+        "purring",
+        "cute"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1376,35 +1535,36 @@
       ]
     },
     {
-      "id": "wildrose_louise",
-      "name": "Louise",
-      "shelter": "Wild Rose Humane Society",
-      "shelter_location": "Didsbury, AB (~45 min N of Calgary)",
-      "shelter_phone": "(403) 335-8297",
+      "id": "meow_14770",
+      "name": "Temperance",
+      "shelter": "MEOW Foundation",
+      "shelter_location": "Calgary, AB (35 Skyline Cres NE)",
+      "shelter_phone": "(403) 230-6033",
       "sex": "Female",
-      "age_str": "18 weeks",
-      "age_weeks": 18.0,
-      "breed": "Domestic Shorthair",
-      "personality": "Available for Adoption",
-      "image_url": "https://static.wixstatic.com/media/cf873a_7dbb0a755edf4c2cb9d6bbd7e1eb551f~mv2.jpg",
+      "age_str": "16 weeks",
+      "age_weeks": 16.0,
+      "breed": "Domestic Shorthair / Rescue Mix",
+      "personality": "Kitten",
+      "image_url": "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14770",
       "images": [
-        "https://static.wixstatic.com/media/cf873a_7dbb0a755edf4c2cb9d6bbd7e1eb551f~mv2.jpg"
+        "https://can01e.sheltermanager.com/service?account=mf2728&method=animal_image&animalid=14770"
       ],
-      "bio": "Louise is a female Domestic Shorthair (18 weeks) looking for a loving home with Wild Rose Humane Society.",
-      "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/louise",
-      "bosbos_score": 47,
+      "bio": "*I am in a foster home. Temperance \u2013 The Sophisticated Beauty This striking little girl has a gorgeous smoky coat that makes her stand out from the crowd. She's captivating, sweet-natured and ready to find her special person. Littermates: Thurston, Bradley, Prudence Pru, Penelope Pea, Preston",
+      "adoption_url": "https://meowfoundation.com/adoptable-cats/#cat-14770",
+      "bosbos_score": 49,
       "color_category": "Standard",
       "cute_tags": [
-        "loving"
+        "little",
+        "sweet"
       ],
-      "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "first_seen": "2026-12-04T21:17:49.083747",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
-        "data/photos/2d2deebb1ea4a3ff.jpg"
+        "data/photos/0598d824b87d2758.jpg"
       ]
     },
     {
@@ -1422,21 +1582,54 @@
       "images": [
         "https://static.wixstatic.com/media/cf873a_5f5e35827a614e168d4333783a8bdab1~mv2.jpg"
       ],
-      "bio": "Thelma is a female Domestic Shorthair (18 weeks) looking for a loving home with Wild Rose Humane Society.",
+      "bio": "\ud83d\udda4 Meet Thelma! \ud83d\udc3e This sweet little girl is still figuring out this big world around her! Thelma is a shy soul who prefers to take things at her own pace. She's much happier watching from the safety of her favourite hiding spot before deciding whether you're worthy of her attention! Thelma may not be the first kitty running up to greet you, but that's okay! She's looking for someone who understands that confidence takes time, patience, and a whole lot of love. Every little step forward deserves to be celebrated, whether it's venturing out of hiding, getting a little closer, or discovering that humans might not be so bad after all! Thelma would love a patient home where she can settle in comfortably, build trust, and slowly discover just how wonderful having a family of her own can be. She shares a special bond with her sister Louise, and we'd love to see them continue their journey together if possible. Sometimes the most rewarding friendships are the ones that take a little extra time to blossom. We have a feeling Thelma will be worth every minute! Could you be the special person she's been waiting for?",
       "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/thelma",
-      "bosbos_score": 47,
+      "bosbos_score": 49,
       "color_category": "Standard",
       "cute_tags": [
-        "loving"
+        "little",
+        "sweet"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-17T17:50:41.085394",
+      "last_seen": "2026-12-18T17:35:53.747960",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 1,
       "local_images": [
         "data/photos/3f3338e16cc3d852.jpg"
+      ]
+    },
+    {
+      "id": "wildrose_louise",
+      "name": "Louise",
+      "shelter": "Wild Rose Humane Society",
+      "shelter_location": "Didsbury, AB (~45 min N of Calgary)",
+      "shelter_phone": "(403) 335-8297",
+      "sex": "Female",
+      "age_str": "18 weeks",
+      "age_weeks": 18.0,
+      "breed": "Domestic Shorthair",
+      "personality": "Available for Adoption",
+      "image_url": "https://static.wixstatic.com/media/cf873a_7dbb0a755edf4c2cb9d6bbd7e1eb551f~mv2.jpg",
+      "images": [
+        "https://static.wixstatic.com/media/cf873a_7dbb0a755edf4c2cb9d6bbd7e1eb551f~mv2.jpg"
+      ],
+      "bio": "\ud83d\udc3e Meet Louise! \ud83d\udc95 Don't let this little girl's quiet nature fool you! Louise has a whole world waiting to be discovered, she's just looking for the right person to help her feel safe enough to explore it. Louise is a shy girl who prefers to take things slowly. She's more comfortable observing from a safe hiding spot than being the centre of attention, and she'll need a family willing to let her settle in at her own pace. She's still learning that the world isn't such a scary place and that having her very own humans can be pretty wonderful! Louise will need a patient, understanding home that celebrates the little victories and doesn't expect her to become a social butterfly overnight. With time, consistency, and plenty of kindness, we're hopeful she'll continue building confidence and letting more of her personality shine. She shares a special bond with her sister Thelma, and we'd love to see them continue their journey together if possible. Not every cat shows their love right away, and sometimes the most special relationships are the ones that grow slowly. Louise deserves someone willing to give her that chance. Could you be the person to show Louise just how wonderful a forever home can be?",
+      "adoption_url": "https://www.wildrosehumane.ca/adoptable-animal/louise",
+      "bosbos_score": 47,
+      "color_category": "Standard",
+      "cute_tags": [
+        "little"
+      ],
+      "first_seen": "2026-12-08T06:32:32.065084",
+      "last_seen": "2026-12-18T17:35:53.747960",
+      "is_new_today": false,
+      "status": "active",
+      "likes_count": 0,
+      "photos_count": 1,
+      "local_images": [
+        "data/photos/2d2deebb1ea4a3ff.jpg"
       ]
     }
   ]

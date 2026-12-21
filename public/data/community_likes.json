@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "baselineLikes": {
+    "cochrane_mariposa": 1,
+    "meow_14597": 1,
+    "meow_14647": 1,
+    "meow_14645": 3,
+    "meow_14736": 2,
+    "meow_14734": 3,
+    "CLGR-A0962412": 1,
+    "meow_14639": 1,
+    "pmrf-70c2cf3a-728c-458f-b58e-d4a3e891049f": 2,
+    "pmrf-855b85d2-1ad0-400f-b3ef-2e95aa7256c8": 1,
+    "cochrane_oreo": 2,
+    "cochrane_skye": 3,
+    "meow_14735": 1,
+    "aarcs_a2000499211": 1
+  },
+  "baselineVoters": {
+    "meow_14597": [
+      "omnia"
+    ],
+    "meow_14736": [
+      "Basbousa 😂",
+      "Nona"
+    ],
+    "meow_14734": [
+      "Basbousa 😂",
+      "Nona",
+      "Coz"
+    ],
+    "cochrane_mariposa": [
+      "Basbousa 😂"
+    ],
+    "CLGR-A0962412": [
+      "Basbousa 😂"
+    ],
+    "meow_14639": [
+      "Basbousa 😂"
+    ],
+    "pmrf-70c2cf3a-728c-458f-b58e-d4a3e891049f": [
+      "Basbousa 😂",
+      "Nona"
+    ],
+    "pmrf-855b85d2-1ad0-400f-b3ef-2e95aa7256c8": [
+      "Basbousa 😂"
+    ],
+    "cochrane_skye": [
+      "Basbousa 😂",
+      "abe",
+      "Coz"
+    ],
+    "cochrane_oreo": [
+      "Nona",
+      "Basbousa 😂"
+    ],
+    "meow_14735": [
+      "Coz"
+    ]
+  },
+  "devices": {},
+  "likes": {
+    "cochrane_mariposa": 1,
+    "meow_14597": 1,
+    "meow_14647": 1,
+    "meow_14645": 3,
+    "meow_14736": 2,
+    "meow_14734": 3,
+    "CLGR-A0962412": 1,
+    "meow_14639": 1,
+    "pmrf-70c2cf3a-728c-458f-b58e-d4a3e891049f": 2,
+    "pmrf-855b85d2-1ad0-400f-b3ef-2e95aa7256c8": 1,
+    "cochrane_oreo": 2,
+    "cochrane_skye": 3,
+    "meow_14735": 1,
+    "aarcs_a2000499211": 1
+  },
+  "voters": {
+    "meow_14597": [
+      "omnia"
+    ],
+    "meow_14736": [
+      "Basbousa 😂",
+      "Nona"
+    ],
+    "meow_14734": [
+      "Basbousa 😂",
+      "Nona",
+      "Coz"
+    ],
+    "cochrane_mariposa": [
+      "Basbousa 😂"
+    ],
+    "CLGR-A0962412": [
+      "Basbousa 😂"
+    ],
+    "meow_14639": [
+      "Basbousa 😂"
+    ],
+    "pmrf-70c2cf3a-728c-458f-b58e-d4a3e891049f": [
+      "Basbousa 😂",
+      "Nona"
+    ],
+    "pmrf-855b85d2-1ad0-400f-b3ef-2e95aa7256c8": [
+      "Basbousa 😂"
+    ],
+    "cochrane_skye": [
+      "Basbousa 😂",
+      "abe",
+      "Coz"
+    ],
+    "cochrane_oreo": [
+      "Nona",
+      "Basbousa 😂"
+    ],
+    "meow_14735": [
+      "Coz"
+    ]
+  },
+  "lastUpdated": 1796713252730,
+  "compactWire": {
+    "v": 2,
+    "b": "l4098:2:Basbousa 😂,Nona",
+    "d": "",
+    "t": 1796713252
+  }
+}

@@ -19,6 +19,15 @@ const MONITORED_SHELTERS = [
 ];
 
 const CLOUD_SYNC_URL = "https://api.restful-api.dev/objects/ff808181a09d98f701a1e0ce608e33ed";
+const CLOUD_STORE_NAME = "bosbos_community_likes_store";
+const STATIC_LIKES_SNAPSHOT_URL = "data/community_likes.json";
+const MAX_CLOUD_PAYLOAD_BYTES = 850;
+const TOMBSTONE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+const VISIBILITY_SYNC_INTERVAL_MS = 180000;
+const MANUAL_SYNC_INTERVAL_MS = 30000;
+const PUSH_PREFETCH_STALE_MS = 45000;
+const BASE36 = "0123456789abcdefghijklmnopqrstuvwxyz";
+
 const FALLBACK_PHOTO = "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80";
 const ULTIMATE_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'>" +
@@ -31,8 +40,12 @@ const ULTIMATE_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURICom
 
 let allCats = [];
 let localFavorites = readJsonStorage("bosbos_favorites", []);
-let globalLikes = readJsonStorage("bosbos_community_likes", {});
-let catVoters = readJsonStorage("bosbos_cat_voters", {});
+if (!Array.isArray(localFavorites)) localFavorites = [];
+const myDeviceId = getOrCreateDeviceId();
+const key5ToCatId = new Map();
+let voteState = loadInitialVoteState();
+let globalLikes = voteState.likes || {};
+let catVoters = voteState.voters || {};
 let seenIds = readJsonStorage("bosbos_seen_ids", []);
 
 let activeTab = "all";
@@ -42,6 +55,10 @@ let maxAge = 20;
 let searchQuery = "";
 
 let cloudSyncTimeout = null;
+let voterNameSyncTimeout = null;
+let lastCloudSyncAt = 0;
+let lastCloudSyncFailed = false;
+let cloudSyncInFlight = null;
 let toastTimer = null;
 let activeModalCatId = null;
 let lastFocusedElement = null;
@@ -64,13 +81,29 @@ document.addEventListener("DOMContentLoaded", async () => {
   initFirebase();
   syncControlDefaults();
   await loadCats();
+  rebuildKey5Map();
+  voteState = recomputeDerivedTotals(voteState);
+  globalLikes = voteState.likes;
+  catVoters = voteState.voters;
   setupEventListeners();
   populateShelterDropdown();
   updateMyPicksCount();
-  checkUrlParamsForVotes();
   updateUnseenBanner();
+  updateVotesCounter();
   render();
-  await syncFromCloud();
+
+  await syncFromCloud({ allowStaticFallback: true, includeSnapshotBaseline: true });
+
+  // Auto-recover any likes saved only in this device's localStorage before v2 sync existed
+  if (localFavorites.length > 0 && !voteState.devices[myDeviceId]) {
+    registerMyDeviceVotes(localFavorites, getCurrentVoterName());
+    persistVoteState();
+    updateVotesCounter();
+    render();
+    pushToCloud();
+  }
+
+  checkUrlParamsForVotes();
   startCloudPolling();
 });
 
@@ -293,69 +326,696 @@ async function copyTextToClipboard(text) {
 }
 
 // ============================================================================
-// Cloud Synchronization & Firebase
+// Compact v2 Cloud Vote Ledger & Synchronization
 // ============================================================================
 
-async function syncFromCloud() {
-  try {
-    const res = await fetch(CLOUD_SYNC_URL, { cache: "no-store" });
-    if (!res.ok) return;
-    const json = await res.json();
-    if (json && json.data) {
-      const cloudLikes = json.data.likes || {};
-      const cloudVoters = json.data.voters || {};
-      let hasChanges = false;
+function catKey5(catId) {
+  const s = String(catId || "").trim().toLowerCase();
+  if (/^[0-9a-z]{5}$/.test(s)) return s;
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  let out = "";
+  for (let i = 0; i < 5; i++) {
+    out += BASE36[h % 36];
+    h = Math.floor(h / 36);
+  }
+  return out;
+}
 
-      Object.keys(cloudLikes).forEach(id => {
-        const cVal = Number(cloudLikes[id]) || 0;
-        const lVal = Number(globalLikes[id]) || 0;
-        if (cVal > lVal) {
-          globalLikes[id] = cVal;
-          hasChanges = true;
+function toBase36(num) {
+  let n = Math.max(0, Math.floor(Number(num) || 0));
+  if (n === 0) return "0";
+  let out = "";
+  while (n > 0) {
+    out = BASE36[n % 36] + out;
+    n = Math.floor(n / 36);
+  }
+  return out;
+}
+
+function fromBase36(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  if (!s) return 0;
+  const parsed = parseInt(s, 36);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+}
+
+function sanitizeVoterName(name, maxLen = 20) {
+  return String(name || "")
+    .replace(/[|\r\n:;,]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLen)
+    .trim();
+}
+
+function sanitizeDeviceId(devId, maxLen = 10) {
+  return String(devId || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_]/g, "")
+    .slice(0, maxLen);
+}
+
+function getOrCreateDeviceId() {
+  try {
+    const existing = sanitizeDeviceId(localStorage.getItem("bosbos_device_id"), 10);
+    if (existing.length >= 4) return existing;
+    let id = "";
+    if (window.crypto && window.crypto.getRandomValues) {
+      const buf = new Uint8Array(6);
+      window.crypto.getRandomValues(buf);
+      for (let i = 0; i < buf.length; i++) {
+        id += BASE36[buf[i] % 36];
+      }
+    } else {
+      for (let i = 0; i < 6; i++) {
+        id += BASE36[Math.floor(Math.random() * 36)];
+      }
+    }
+    localStorage.setItem("bosbos_device_id", id);
+    return id;
+  } catch (err) {
+    return "dev001";
+  }
+}
+
+function getCurrentVoterName() {
+  const voterInput = document.getElementById("voter-name-input");
+  const raw = voterInput ? voterInput.value : (localStorage.getItem("bosbos_voter_name") || "");
+  return sanitizeVoterName(raw);
+}
+
+function emptyVoteState() {
+  return {
+    version: 2,
+    baselineLikes: {},
+    baselineVoters: {},
+    devices: {},
+    likes: {},
+    voters: {},
+    lastUpdated: 0
+  };
+}
+
+function loadInitialVoteState() {
+  const saved = readJsonStorage("bosbos_vote_state_v2", null);
+  if (saved && typeof saved === "object" && saved.version === 2) {
+    return decodeCompactWire(saved);
+  }
+  return emptyVoteState();
+}
+
+function rebuildKey5Map(extraIds = []) {
+  key5ToCatId.clear();
+  allCats.forEach(c => {
+    if (c && c.id) {
+      key5ToCatId.set(catKey5(c.id), c.id);
+      key5ToCatId.set(String(c.id).toLowerCase(), c.id);
+    }
+  });
+  (extraIds || []).forEach(cid => {
+    const clean = String(cid || "").trim();
+    if (!clean) return;
+    if (!key5ToCatId.has(catKey5(clean))) {
+      key5ToCatId.set(catKey5(clean), clean);
+    }
+    if (!key5ToCatId.has(clean.toLowerCase())) {
+      key5ToCatId.set(clean.toLowerCase(), clean);
+    }
+  });
+}
+
+function resolveCatId(token) {
+  const t = String(token || "").trim();
+  if (!t) return "";
+  const tl = t.toLowerCase();
+  if (key5ToCatId.has(tl)) return key5ToCatId.get(tl);
+  const k5 = catKey5(t);
+  if (key5ToCatId.has(k5)) return key5ToCatId.get(k5);
+  return t;
+}
+
+function dedupNames(names) {
+  const out = [];
+  const seen = new Set();
+  (Array.isArray(names) ? names : []).forEach(n => {
+    const ns = String(n || "").trim();
+    if (ns && !seen.has(ns.toLowerCase())) {
+      seen.add(ns.toLowerCase());
+      out.push(ns);
+    }
+  });
+  return out;
+}
+
+function toMsTimestamp(raw) {
+  const val = Number(raw) || 0;
+  if (val <= 0 || !Number.isFinite(val)) return 0;
+  return val < 1000000000000 ? Math.floor(val * 1000) : Math.floor(val);
+}
+
+function decodeCompactWire(rawInput) {
+  const state = emptyVoteState();
+  if (!rawInput || typeof rawInput !== "object") return state;
+
+  const payload = rawInput.data && typeof rawInput.data === "object" ? rawInput.data : rawInput;
+
+  // 1. Compact flat v2 wire format {v: 2, b: "...", d: "...", t: ...}
+  if (payload.v === 2 && ("b" in payload || "d" in payload || "t" in payload)) {
+    state.lastUpdated = toMsTimestamp(payload.t);
+    const bRaw = String(payload.b || "");
+    bRaw.split(";").forEach(entry => {
+      const trimmed = entry.trim();
+      if (!trimmed) return;
+      const firstColon = trimmed.indexOf(":");
+      if (firstColon === -1) return;
+      const rawKey = trimmed.slice(0, firstColon).trim();
+      const rest = trimmed.slice(firstColon + 1);
+      const secondColon = rest.indexOf(":");
+      const countStr = secondColon === -1 ? rest : rest.slice(0, secondColon);
+      const namesCsv = secondColon === -1 ? "" : rest.slice(secondColon + 1);
+      const cnt = parseInt(countStr, 10);
+      if (!rawKey || !Number.isFinite(cnt) || cnt <= 0) return;
+
+      const cid = resolveCatId(rawKey);
+      state.baselineLikes[cid] = Math.max(state.baselineLikes[cid] || 0, cnt);
+      if (namesCsv.trim()) {
+        const names = namesCsv.split(",").map(n => n.trim()).filter(Boolean);
+        state.baselineVoters[cid] = dedupNames((state.baselineVoters[cid] || []).concat(names));
+      }
+    });
+
+    const dRaw = String(payload.d || "");
+    dRaw.split("\n").forEach(line => {
+      const trimmed = line.trim();
+      if (!trimmed) return;
+      const parts = trimmed.split("|");
+      if (parts.length < 3) return;
+      const devId = sanitizeDeviceId(parts[0]);
+      if (!devId) return;
+      const devName = sanitizeVoterName(parts[1]);
+      const updatedMs = fromBase36(parts[2]) * 1000;
+      const picksCsv = parts.length >= 4 ? parts[3] : "";
+      const picks = [];
+      const seenPicks = new Set();
+      picksCsv.split(",").forEach(tok => {
+        const cleanTok = tok.trim();
+        if (!cleanTok) return;
+        const resolved = resolveCatId(cleanTok);
+        const rk = resolved.toLowerCase();
+        if (resolved && !seenPicks.has(rk)) {
+          seenPicks.add(rk);
+          picks.push(resolved);
         }
       });
-
-      Object.keys(cloudVoters).forEach(id => {
-        if (!catVoters[id]) catVoters[id] = [];
-        (cloudVoters[id] || []).forEach(name => {
-          if (!catVoters[id].includes(name)) {
-            catVoters[id].push(name);
-            hasChanges = true;
-          }
-        });
-      });
-
-      if (hasChanges) {
-        localStorage.setItem("bosbos_community_likes", JSON.stringify(globalLikes));
-        localStorage.setItem("bosbos_cat_voters", JSON.stringify(catVoters));
-        render();
+      const prev = state.devices[devId];
+      if (!prev || updatedMs > prev.updatedAt) {
+        state.devices[devId] = {
+          name: devName,
+          picks: picks.slice(0, 60),
+          updatedAt: updatedMs
+        };
       }
-      updateVotesCounter();
-    }
-  } catch (err) {
-    console.warn("Cloud sync error (using local cache):", err);
+    });
+
+    return recomputeDerivedTotals(state);
   }
+
+  // 2. Full v2 archive format (public/data/community_likes.json & localStorage)
+  if (payload.version === 2) {
+    state.lastUpdated = toMsTimestamp(payload.lastUpdated);
+    Object.keys(payload.baselineLikes || {}).forEach(k => {
+      const cnt = Number(payload.baselineLikes[k]) || 0;
+      if (cnt > 0) {
+        const cid = resolveCatId(k);
+        state.baselineLikes[cid] = Math.max(state.baselineLikes[cid] || 0, Math.floor(cnt));
+      }
+    });
+    Object.keys(payload.baselineVoters || {}).forEach(k => {
+      const list = payload.baselineVoters[k];
+      if (Array.isArray(list)) {
+        const cid = resolveCatId(k);
+        state.baselineVoters[cid] = dedupNames((state.baselineVoters[cid] || []).concat(list));
+      }
+    });
+    Object.keys(payload.devices || {}).forEach(rawDevId => {
+      const dev = payload.devices[rawDevId];
+      if (!dev || typeof dev !== "object") return;
+      const devId = sanitizeDeviceId(rawDevId);
+      if (!devId) return;
+      const picks = [];
+      const seenPicks = new Set();
+      (Array.isArray(dev.picks) ? dev.picks : []).forEach(p => {
+        const rp = resolveCatId(p);
+        const rk = rp.toLowerCase();
+        if (rp && !seenPicks.has(rk)) {
+          seenPicks.add(rk);
+          picks.push(rp);
+        }
+      });
+      const updatedMs = toMsTimestamp(dev.updatedAt);
+      const prev = state.devices[devId];
+      if (!prev || updatedMs > prev.updatedAt) {
+        state.devices[devId] = {
+          name: sanitizeVoterName(dev.name || ""),
+          picks: picks.slice(0, 60),
+          updatedAt: updatedMs
+        };
+      }
+    });
+    return recomputeDerivedTotals(state);
+  }
+
+  // 3. Legacy v1 format {likes, voters, lastUpdated}
+  state.lastUpdated = toMsTimestamp(payload.lastUpdated);
+  Object.keys(payload.likes || {}).forEach(k => {
+    const cnt = Number(payload.likes[k]) || 0;
+    if (cnt > 0) {
+      const cid = resolveCatId(k);
+      state.baselineLikes[cid] = Math.max(state.baselineLikes[cid] || 0, Math.floor(cnt));
+    }
+  });
+  Object.keys(payload.voters || {}).forEach(k => {
+    const list = payload.voters[k];
+    if (Array.isArray(list)) {
+      const cid = resolveCatId(k);
+      state.baselineVoters[cid] = dedupNames((state.baselineVoters[cid] || []).concat(list));
+    }
+  });
+  return recomputeDerivedTotals(state);
+}
+
+function recomputeDerivedTotals(state) {
+  const baselineLikes = {};
+  Object.keys((state && state.baselineLikes) || {}).forEach(k => {
+    const cnt = Math.floor(Number(state.baselineLikes[k]) || 0);
+    if (cnt > 0) {
+      const cid = resolveCatId(k);
+      baselineLikes[cid] = Math.max(baselineLikes[cid] || 0, cnt);
+    }
+  });
+
+  const baselineVoters = {};
+  Object.keys((state && state.baselineVoters) || {}).forEach(k => {
+    const list = state.baselineVoters[k];
+    if (Array.isArray(list)) {
+      const cid = resolveCatId(k);
+      const merged = dedupNames((baselineVoters[cid] || []).concat(list));
+      if (merged.length > 0) baselineVoters[cid] = merged;
+    }
+  });
+
+  const devices = {};
+  Object.keys((state && state.devices) || {}).forEach(rawDevId => {
+    const dev = state.devices[rawDevId];
+    if (!dev || typeof dev !== "object") return;
+    const devId = sanitizeDeviceId(rawDevId);
+    if (!devId) return;
+    const picks = [];
+    const seenPicks = new Set();
+    (Array.isArray(dev.picks) ? dev.picks : []).forEach(p => {
+      const rp = resolveCatId(p);
+      const rk = rp.toLowerCase();
+      if (rp && !seenPicks.has(rk)) {
+        seenPicks.add(rk);
+        picks.push(rp);
+      }
+    });
+    devices[devId] = {
+      name: sanitizeVoterName(dev.name || ""),
+      picks: picks.slice(0, 60),
+      updatedAt: toMsTimestamp(dev.updatedAt)
+    };
+  });
+
+  const allIds = new Set([...Object.keys(baselineLikes), ...Object.keys(baselineVoters)]);
+  Object.values(devices).forEach(dev => {
+    dev.picks.forEach(p => allIds.add(p));
+  });
+
+  const likes = {};
+  const voters = {};
+  const devIdsSorted = Object.keys(devices).sort();
+
+  Array.from(allIds).sort().forEach(cid => {
+    const baseCount = baselineLikes[cid] || 0;
+    const baseNames = (baselineVoters[cid] || []).slice();
+    const baseNamesLower = new Set(baseNames.map(n => n.toLowerCase()));
+    const names = baseNames.slice();
+    const namesLower = new Set(baseNamesLower);
+    let extraCount = 0;
+
+    devIdsSorted.forEach(devId => {
+      const dev = devices[devId];
+      if (!dev.picks.includes(cid)) return;
+      const devName = dev.name;
+      if (devName && baseNamesLower.has(devName.toLowerCase())) {
+        return;
+      }
+      extraCount++;
+      if (devName && !namesLower.has(devName.toLowerCase())) {
+        namesLower.add(devName.toLowerCase());
+        names.push(devName);
+      }
+    });
+
+    const total = baseCount + extraCount;
+    if (total > 0) likes[cid] = total;
+    if (names.length > 0) voters[cid] = names;
+  });
+
+  return {
+    version: 2,
+    baselineLikes,
+    baselineVoters,
+    devices,
+    likes,
+    voters,
+    lastUpdated: toMsTimestamp(state && state.lastUpdated)
+  };
+}
+
+function mergeVoteStates(stateA, stateB) {
+  const a = decodeCompactWire(stateA);
+  const b = decodeCompactWire(stateB);
+
+  const merged = emptyVoteState();
+  merged.lastUpdated = Math.max(a.lastUpdated, b.lastUpdated);
+
+  [a, b].forEach(src => {
+    Object.keys(src.baselineLikes).forEach(cid => {
+      merged.baselineLikes[cid] = Math.max(merged.baselineLikes[cid] || 0, src.baselineLikes[cid]);
+    });
+    Object.keys(src.baselineVoters).forEach(cid => {
+      merged.baselineVoters[cid] = dedupNames((merged.baselineVoters[cid] || []).concat(src.baselineVoters[cid]));
+    });
+  });
+
+  const allDevIds = new Set([...Object.keys(a.devices), ...Object.keys(b.devices)]);
+  allDevIds.forEach(devId => {
+    const da = a.devices[devId];
+    const dbDev = b.devices[devId];
+    if (da && !dbDev) {
+      merged.devices[devId] = da;
+    } else if (dbDev && !da) {
+      merged.devices[devId] = dbDev;
+    } else if (da && dbDev) {
+      if (dbDev.updatedAt > da.updatedAt) {
+        merged.devices[devId] = dbDev;
+      } else if (da.updatedAt > dbDev.updatedAt) {
+        merged.devices[devId] = da;
+      } else if (
+        dbDev.picks.length > da.picks.length ||
+        (dbDev.picks.length === da.picks.length && dbDev.name && !da.name)
+      ) {
+        merged.devices[devId] = dbDev;
+      } else {
+        merged.devices[devId] = da;
+      }
+    }
+  });
+
+  return recomputeDerivedTotals(merged);
+}
+
+function ensureAsciiJsonByteLength(obj) {
+  const raw = JSON.stringify(obj);
+  let len = 0;
+  for (let i = 0; i < raw.length; i++) {
+    const code = raw.charCodeAt(i);
+    len += code > 0x7f ? 6 : 1;
+  }
+  return len;
+}
+
+function encodeCompactWire(state, activeCatIds = null, maxBytes = MAX_CLOUD_PAYLOAD_BYTES) {
+  const canonical = recomputeDerivedTotals(state);
+  const activeKeys = Array.isArray(activeCatIds) && activeCatIds.length > 0
+    ? new Set(activeCatIds.map(catKey5))
+    : null;
+
+  const baseByKey = new Map();
+  Object.keys(canonical.baselineLikes).forEach(cid => {
+    const k5 = catKey5(cid);
+    if (activeKeys && !activeKeys.has(k5)) return;
+    const cnt = canonical.baselineLikes[cid];
+    const names = dedupNames((canonical.baselineVoters[cid] || []).map(n => sanitizeVoterName(n)));
+    if (baseByKey.has(k5)) {
+      const prev = baseByKey.get(k5);
+      baseByKey.set(k5, {
+        cnt: Math.max(prev.cnt, cnt),
+        names: dedupNames(prev.names.concat(names))
+      });
+    } else {
+      baseByKey.set(k5, { cnt, names });
+    }
+  });
+
+  const baseEntries = Array.from(baseByKey.keys())
+    .sort()
+    .map(k5 => ({ k5, cnt: baseByKey.get(k5).cnt, names: baseByKey.get(k5).names.slice() }));
+
+  const buildB = (entries) => entries.map(e => (
+    e.names.length > 0 ? `${e.k5}:${e.cnt}:${e.names.join(",")}` : `${e.k5}:${e.cnt}`
+  )).join(";");
+
+  const tSec = Math.floor((canonical.lastUpdated || Date.now()) / 1000);
+  const wire = { v: 2, b: buildB(baseEntries), d: "", t: tSec };
+
+  while (ensureAsciiJsonByteLength({ name: CLOUD_STORE_NAME, data: wire }) > maxBytes) {
+    let removed = false;
+    for (let i = baseEntries.length - 1; i >= 0; i--) {
+      if (baseEntries[i].names.length > 0) {
+        baseEntries[i].names.pop();
+        removed = true;
+        break;
+      }
+    }
+    if (!removed) break;
+    wire.b = buildB(baseEntries);
+  }
+
+  const nowRefMs = Math.max(canonical.lastUpdated, Date.now());
+  const activeRows = [];
+  const tombstoneRows = [];
+
+  Object.keys(canonical.devices).forEach(devId => {
+    const dev = canonical.devices[devId];
+    const cleanId = sanitizeDeviceId(devId);
+    if (!cleanId) return;
+    const cleanName = sanitizeVoterName(dev.name || "");
+    const updatedMs = toMsTimestamp(dev.updatedAt);
+    const tsB36 = toBase36(Math.floor(updatedMs / 1000));
+    const keys = [];
+    const seenKeys = new Set();
+    (dev.picks || []).forEach(p => {
+      const k5 = catKey5(p);
+      if (activeKeys && !activeKeys.has(k5)) return;
+      if (!seenKeys.has(k5)) {
+        seenKeys.add(k5);
+        keys.push(k5);
+      }
+    });
+    const line = `${cleanId}|${cleanName}|${tsB36}|${keys.join(",")}`;
+    if (keys.length > 0) {
+      activeRows.push({ updatedMs, cleanId, line });
+    } else if (updatedMs > 0 && (nowRefMs - updatedMs) <= TOMBSTONE_TTL_MS) {
+      tombstoneRows.push({ updatedMs, cleanId, line });
+    }
+  });
+
+  const cmp = (x, y) => (y.updatedMs - x.updatedMs) || x.cleanId.localeCompare(y.cleanId);
+  activeRows.sort(cmp);
+  tombstoneRows.sort(cmp);
+
+  const keptLines = [];
+  activeRows.concat(tombstoneRows).forEach(row => {
+    const candidateD = keptLines.concat([row.line]).join("\n");
+    const candidatePayload = { name: CLOUD_STORE_NAME, data: { v: 2, b: wire.b, d: candidateD, t: tSec } };
+    if (ensureAsciiJsonByteLength(candidatePayload) <= maxBytes) {
+      keptLines.push(row.line);
+    }
+  });
+
+  wire.d = keptLines.join("\n");
+  return wire;
+}
+
+function persistVoteState() {
+  globalLikes = voteState.likes || {};
+  catVoters = voteState.voters || {};
+  try {
+    localStorage.setItem("bosbos_vote_state_v2", JSON.stringify(voteState));
+    localStorage.setItem("bosbos_community_likes", JSON.stringify(globalLikes));
+    localStorage.setItem("bosbos_cat_voters", JSON.stringify(catVoters));
+  } catch (err) {
+    console.warn("Unable to persist vote state:", err);
+  }
+}
+
+function registerMyDeviceVotes(picks, name) {
+  const now = Date.now();
+  const cleanPicks = [];
+  const seen = new Set();
+  (Array.isArray(picks) ? picks : []).forEach(cid => {
+    const resolved = resolveCatId(cid);
+    const rk = resolved.toLowerCase();
+    if (resolved && !seen.has(rk)) {
+      seen.add(rk);
+      cleanPicks.push(resolved);
+    }
+  });
+  voteState.devices[myDeviceId] = {
+    name: sanitizeVoterName(name),
+    picks: cleanPicks.slice(0, 60),
+    updatedAt: now
+  };
+  voteState.lastUpdated = now;
+  voteState = recomputeDerivedTotals(voteState);
+  globalLikes = voteState.likes;
+  catVoters = voteState.voters;
+}
+
+function collectSnapshotCatIds(snapshot) {
+  const ids = [];
+  if (!snapshot || typeof snapshot !== "object") return ids;
+  ["baselineLikes", "baselineVoters", "likes", "voters"].forEach(field => {
+    if (snapshot[field] && typeof snapshot[field] === "object") {
+      Object.keys(snapshot[field]).forEach(k => ids.push(k));
+    }
+  });
+  if (snapshot.devices && typeof snapshot.devices === "object") {
+    Object.values(snapshot.devices).forEach(dev => {
+      if (dev && Array.isArray(dev.picks)) {
+        dev.picks.forEach(p => ids.push(p));
+      }
+    });
+  }
+  return ids;
+}
+
+async function loadStaticLikesSnapshot() {
+  try {
+    const res = await fetch(`${STATIC_LIKES_SNAPSHOT_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    const json = await res.json();
+    rebuildKey5Map(collectSnapshotCatIds(json));
+    return json;
+  } catch (err) {
+    return null;
+  }
+}
+
+async function syncFromCloud(options = {}) {
+  if (cloudSyncInFlight) return cloudSyncInFlight;
+  const allowStaticFallback = Boolean(options.allowStaticFallback);
+  const includeSnapshotBaseline = Boolean(options.includeSnapshotBaseline);
+
+  cloudSyncInFlight = (async () => {
+    const prevSignature = JSON.stringify({ likes: globalLikes, voters: catVoters });
+    let loadedAnyRemote = false;
+
+    if (includeSnapshotBaseline) {
+      const snap = await loadStaticLikesSnapshot();
+      if (snap) {
+        voteState = mergeVoteStates(voteState, snap);
+      }
+    }
+
+    try {
+      const res = await fetch(CLOUD_SYNC_URL, { cache: "no-store" });
+      if (!res.ok) {
+        lastCloudSyncFailed = true;
+        console.warn(`Cloud sync GET returned HTTP ${res.status}`);
+        if (allowStaticFallback && !includeSnapshotBaseline) {
+          const snap = await loadStaticLikesSnapshot();
+          if (snap) voteState = mergeVoteStates(voteState, snap);
+        }
+      } else {
+        const json = await res.json();
+        lastCloudSyncAt = Date.now();
+        lastCloudSyncFailed = false;
+        loadedAnyRemote = true;
+        voteState = mergeVoteStates(voteState, json);
+      }
+    } catch (err) {
+      lastCloudSyncFailed = true;
+      console.warn("Cloud sync error (using local/snapshot cache):", err);
+      if (allowStaticFallback && !includeSnapshotBaseline) {
+        const snap = await loadStaticLikesSnapshot();
+        if (snap) voteState = mergeVoteStates(voteState, snap);
+      }
+    }
+
+    persistVoteState();
+    const nextSignature = JSON.stringify({ likes: globalLikes, voters: catVoters });
+    updateVotesCounter();
+    if (nextSignature !== prevSignature) {
+      render();
+    }
+    return loadedAnyRemote;
+  })();
+
+  try {
+    return await cloudSyncInFlight;
+  } finally {
+    cloudSyncInFlight = null;
+  }
+}
+
+function buildCloudPutBody() {
+  const activeIds = allCats.map(c => c.id).filter(Boolean);
+  const wire = encodeCompactWire(voteState, activeIds.length > 0 ? activeIds : null, MAX_CLOUD_PAYLOAD_BYTES);
+  return JSON.stringify({
+    name: CLOUD_STORE_NAME,
+    data: wire
+  });
 }
 
 function pushToCloud() {
   updateVotesCounter();
   if (cloudSyncTimeout) clearTimeout(cloudSyncTimeout);
   cloudSyncTimeout = setTimeout(async () => {
+    cloudSyncTimeout = null;
     try {
-      await fetch(CLOUD_SYNC_URL, {
+      // Only pre-flight GET when stale to cut restful-api.dev request usage in half
+      if (Date.now() - lastCloudSyncAt > PUSH_PREFETCH_STALE_MS) {
+        try {
+          const preRes = await fetch(CLOUD_SYNC_URL, { cache: "no-store" });
+          if (preRes.ok) {
+            const preJson = await preRes.json();
+            voteState = mergeVoteStates(voteState, preJson);
+            persistVoteState();
+            lastCloudSyncAt = Date.now();
+            updateVotesCounter();
+          }
+        } catch (preErr) {
+          // Proceed with local state write attempt
+        }
+      }
+
+      const res = await fetch(CLOUD_SYNC_URL, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: "bosbos_community_likes_store",
-          data: {
-            likes: globalLikes,
-            voters: catVoters,
-            lastUpdated: Date.now()
-          }
-        })
+        body: buildCloudPutBody()
       });
+
+      if (!res.ok) {
+        lastCloudSyncFailed = true;
+        console.warn(`Cloud push returned HTTP ${res.status}`);
+        showToast("Cloud sync busy — tap 'Send My Picks' to text your votes link directly!");
+      } else {
+        lastCloudSyncAt = Date.now();
+        lastCloudSyncFailed = false;
+      }
     } catch (err) {
+      lastCloudSyncFailed = true;
       console.warn("Cloud push error:", err);
+      showToast("Cloud sync busy — tap 'Send My Picks' to text your votes link directly!");
     }
 
     if (db) {
@@ -363,23 +1023,84 @@ function pushToCloud() {
         db.ref("likes").set(globalLikes);
       } catch (e) {}
     }
-  }, 350);
+  }, 1200);
+}
+
+function flushPendingCloudPush() {
+  if (!cloudSyncTimeout) return;
+  clearTimeout(cloudSyncTimeout);
+  cloudSyncTimeout = null;
+  try {
+    fetch(CLOUD_SYNC_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: buildCloudPutBody(),
+      keepalive: true
+    }).catch(() => {});
+  } catch (err) {
+    // Ignore unload errors
+  }
+}
+
+function getVoteSummaryStats() {
+  const activeIdSet = new Set(allCats.map(c => c.id));
+  let totalAllVotes = 0;
+  Object.values(globalLikes).forEach(v => {
+    totalAllVotes += Math.max(0, Number(v) || 0);
+  });
+
+  if (allCats.length === 0) {
+    return { activeVotes: totalAllVotes, activeLikedCats: 0, archivedVotes: 0 };
+  }
+
+  let activeVotes = 0;
+  let activeLikedCats = 0;
+  allCats.forEach(c => {
+    const cnt = Math.max(0, Number(globalLikes[c.id]) || 0);
+    if (cnt > 0) {
+      activeVotes += cnt;
+      activeLikedCats++;
+    }
+  });
+
+  let archivedVotes = 0;
+  Object.keys(globalLikes).forEach(id => {
+    if (!activeIdSet.has(id)) {
+      archivedVotes += Math.max(0, Number(globalLikes[id]) || 0);
+    }
+  });
+
+  return { activeVotes, activeLikedCats, archivedVotes };
 }
 
 function updateVotesCounter() {
-  const totalVotes = Object.values(globalLikes).reduce((sum, v) => sum + (Number(v) || 0), 0);
+  const { activeVotes, activeLikedCats, archivedVotes } = getVoteSummaryStats();
   const countEl = document.getElementById("community-votes-count");
   if (countEl) {
-    countEl.textContent = String(totalVotes);
+    countEl.textContent = String(activeVotes);
+  }
+  const likedTabEl = document.getElementById("liked-tab-count");
+  if (likedTabEl) {
+    likedTabEl.textContent = String(activeLikedCats);
+  }
+  const pillEl = document.getElementById("sync-status-pill");
+  if (pillEl) {
+    const vWord = activeVotes === 1 ? "vote" : "votes";
+    const cWord = activeLikedCats === 1 ? "active kitten" : "active kittens";
+    const archivedPart = archivedVotes > 0 ? ` (+${archivedVotes} on adopted kittens)` : "";
+    const statusNote = lastCloudSyncFailed ? " — offline/snapshot view" : "";
+    pillEl.title = `${activeVotes} ${vWord} across ${activeLikedCats} ${cWord}${archivedPart}${statusNote} — click to view Liked by Friends`;
   }
 }
 
 function startCloudPolling() {
-  setInterval(() => {
-    if (!document.hidden) {
+  // Quota-safe: no aggressive 10s polling loop that burns restful-api.dev's 50/day cap.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - lastCloudSyncAt >= VISIBILITY_SYNC_INTERVAL_MS) {
       syncFromCloud();
     }
-  }, 10000);
+  });
+  window.addEventListener("pagehide", flushPendingCloudPush);
 }
 
 function initFirebase() {
@@ -392,9 +1113,8 @@ function initFirebase() {
       db.ref("likes").on("value", (snapshot) => {
         const val = snapshot.val();
         if (val) {
-          Object.keys(val).forEach(k => {
-            globalLikes[k] = Math.max(globalLikes[k] || 0, val[k]);
-          });
+          voteState = mergeVoteStates(voteState, { likes: val, voters: {} });
+          persistVoteState();
           updateVotesCounter();
           render();
         }
@@ -406,68 +1126,87 @@ function initFirebase() {
 }
 
 // ============================================================================
-// URL-based Pick Sharing & Import
+// URL-based Pick Sharing & Idempotent Import
 // ============================================================================
 
 function checkUrlParamsForVotes() {
   try {
     const params = new URLSearchParams(window.location.search);
     const votesParam = params.get("votes") || params.get("picks") || params.get("likes");
-    const voterName = params.get("by") || params.get("friend") || params.get("from");
+    const voterName = sanitizeVoterName(params.get("by") || params.get("friend") || params.get("from") || "");
+    const didParam = sanitizeDeviceId(params.get("did") || "", 10);
 
     if (!votesParam) return;
 
-    const catIds = votesParam.split(",").map(id => id.trim()).filter(Boolean);
-    const importedCatNames = [];
-    let addedCount = 0;
+    const catIds = Array.from(new Set(
+      votesParam.split(",").map(id => id.trim()).filter(Boolean)
+    ));
+    if (catIds.length === 0) return;
 
-    catIds.forEach(id => {
-      const cat = allCats.find(c => c.id === id);
+    const sortedIds = catIds.slice().sort();
+    const senderKey = didParam || (
+      voterName
+        ? `s_${catKey5(voterName.toLowerCase())}`
+        : `s_${catKey5(sortedIds.join(","))}`
+    );
+
+    const existingDev = voteState.devices[senderKey];
+    const existingPicks = existingDev && Array.isArray(existingDev.picks) ? existingDev.picks : [];
+    const mergedPicksSet = new Set(existingPicks.map(resolveCatId));
+    const matchedActiveNames = [];
+
+    catIds.forEach(rawId => {
+      const resolved = resolveCatId(rawId);
+      const cat = allCats.find(c => c.id === resolved || catKey5(c.id) === catKey5(rawId));
       if (cat) {
-        importedCatNames.push(cat.name);
-        globalLikes[id] = (globalLikes[id] || 0) + 1;
-        addedCount++;
-
-        if (voterName) {
-          if (!catVoters[id]) catVoters[id] = [];
-          if (!catVoters[id].includes(voterName)) {
-            catVoters[id].push(voterName);
-          }
-        }
+        mergedPicksSet.add(cat.id);
+        matchedActiveNames.push(cat.name);
+      } else if (resolved) {
+        mergedPicksSet.add(resolved);
       }
     });
 
-    if (addedCount > 0) {
-      localStorage.setItem("bosbos_community_likes", JSON.stringify(globalLikes));
-      localStorage.setItem("bosbos_cat_voters", JSON.stringify(catVoters));
+    const now = Date.now();
+    voteState.devices[senderKey] = {
+      name: voterName || (existingDev ? existingDev.name : ""),
+      picks: Array.from(mergedPicksSet).slice(0, 60),
+      updatedAt: now
+    };
+    voteState.lastUpdated = now;
+    voteState = recomputeDerivedTotals(voteState);
+    persistVoteState();
+    updateVotesCounter();
+    render();
 
-      const bannerEl = document.getElementById("friend-picks-banner");
-      if (bannerEl) {
-        const sender = voterName ? `<strong>${escapeHtml(voterName)}</strong>` : "A friend";
-        bannerEl.innerHTML = `
-          <div class="friend-banner-content">
-            <span class="friend-banner-icon" aria-hidden="true">🎉</span>
-            <div>
-              <strong>Friend Votes Imported!</strong><br />
-              ${sender} shared their favorite picks: <strong>${escapeHtml(importedCatNames.join(", "))}</strong>. Their votes have been added to the community total.
-            </div>
+    const bannerEl = document.getElementById("friend-picks-banner");
+    if (bannerEl) {
+      const sender = voterName ? `<strong>${escapeHtml(voterName)}</strong>` : "A friend";
+      const picksSummary = matchedActiveNames.length > 0
+        ? `<strong>${escapeHtml(matchedActiveNames.join(", "))}</strong>`
+        : `<strong>${catIds.length} ${catIds.length === 1 ? "kitten" : "kittens"}</strong>`;
+      bannerEl.innerHTML = `
+        <div class="friend-banner-content">
+          <span class="friend-banner-icon" aria-hidden="true">🎉</span>
+          <div>
+            <strong>Friend Votes Imported!</strong><br />
+            ${sender} shared their favorite picks: ${picksSummary}. Their votes have been synced to the shortlist.
           </div>
-          <button type="button" class="friend-banner-close" aria-label="Dismiss imported votes banner">&times;</button>
-        `;
-        bannerEl.hidden = false;
-        const closeBtn = bannerEl.querySelector(".friend-banner-close");
-        if (closeBtn) {
-          closeBtn.addEventListener("click", () => {
-            bannerEl.hidden = true;
-          });
-        }
+        </div>
+        <button type="button" class="friend-banner-close" aria-label="Dismiss imported votes banner">&times;</button>
+      `;
+      bannerEl.hidden = false;
+      const closeBtn = bannerEl.querySelector(".friend-banner-close");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+          bannerEl.hidden = true;
+        });
       }
-
-      pushToCloud();
-
-      const cleanUrl = window.location.pathname;
-      window.history.replaceState({}, document.title, cleanUrl);
     }
+
+    pushToCloud();
+
+    const cleanUrl = window.location.pathname;
+    window.history.replaceState({}, document.title, cleanUrl);
   } catch (err) {
     console.warn("Failed checking url votes:", err);
   }
@@ -719,11 +1458,40 @@ function setupEventListeners() {
   const voterInput = document.getElementById("voter-name-input");
   if (voterInput) {
     voterInput.addEventListener("input", (e) => {
-      const cleaned = e.target.value.trim();
+      const cleaned = sanitizeVoterName(e.target.value);
       if (cleaned) {
         localStorage.setItem("bosbos_voter_name", cleaned);
       } else {
         localStorage.removeItem("bosbos_voter_name");
+      }
+      if (localFavorites.length > 0) {
+        if (voterNameSyncTimeout) clearTimeout(voterNameSyncTimeout);
+        voterNameSyncTimeout = setTimeout(() => {
+          voterNameSyncTimeout = null;
+          registerMyDeviceVotes(localFavorites, cleaned);
+          persistVoteState();
+          updateVotesCounter();
+          render();
+          pushToCloud();
+        }, 800);
+      }
+    });
+  }
+
+  const syncPill = document.getElementById("sync-status-pill");
+  if (syncPill) {
+    const activateLikedTab = () => {
+      setActiveTab("liked");
+      render();
+      if (Date.now() - lastCloudSyncAt >= MANUAL_SYNC_INTERVAL_MS) {
+        syncFromCloud();
+      }
+    };
+    syncPill.addEventListener("click", activateLikedTab);
+    syncPill.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activateLikedTab();
       }
     });
   }
@@ -1220,9 +1988,7 @@ function closeModal() {
 
 function toggleLike(catId) {
   const isCurrentlyFav = localFavorites.includes(catId);
-  const currentLikes = Number(globalLikes[catId]) || 0;
-  const voterInput = document.getElementById("voter-name-input");
-  const voterName = (voterInput ? voterInput.value : localStorage.getItem("bosbos_voter_name") || "").trim();
+  const voterName = getCurrentVoterName();
 
   if (voterName) {
     localStorage.setItem("bosbos_voter_name", voterName);
@@ -1230,25 +1996,13 @@ function toggleLike(catId) {
 
   if (isCurrentlyFav) {
     localFavorites = localFavorites.filter(id => id !== catId);
-    globalLikes[catId] = Math.max(0, currentLikes - 1);
-    if (voterName && catVoters[catId]) {
-      catVoters[catId] = catVoters[catId].filter(n => n !== voterName);
-    }
   } else {
     localFavorites.push(catId);
-    globalLikes[catId] = currentLikes + 1;
-
-    if (voterName) {
-      if (!catVoters[catId]) catVoters[catId] = [];
-      if (!catVoters[catId].includes(voterName)) {
-        catVoters[catId].push(voterName);
-      }
-    }
   }
 
   localStorage.setItem("bosbos_favorites", JSON.stringify(localFavorites));
-  localStorage.setItem("bosbos_community_likes", JSON.stringify(globalLikes));
-  localStorage.setItem("bosbos_cat_voters", JSON.stringify(catVoters));
+  registerMyDeviceVotes(localFavorites, voterName);
+  persistVoteState();
 
   updateMyPicksCount();
   pushToCloud();
@@ -1266,14 +2020,13 @@ async function shareMyPicks() {
     return;
   }
 
-  const voterInput = document.getElementById("voter-name-input");
-  const voterName = (voterInput ? voterInput.value : localStorage.getItem("bosbos_voter_name") || "").trim();
+  const voterName = getCurrentVoterName();
   if (voterName) {
     localStorage.setItem("bosbos_voter_name", voterName);
   }
 
   const base = window.location.origin + window.location.pathname;
-  const shareUrl = `${base}?picks=${localFavorites.join(",")}${voterName ? `&by=${encodeURIComponent(voterName)}` : ""}`;
+  const shareUrl = `${base}?picks=${localFavorites.join(",")}${voterName ? `&by=${encodeURIComponent(voterName)}` : ""}&did=${encodeURIComponent(myDeviceId)}`;
 
   const shareData = {
     title: "My favorite kittens for Bosbos!",
@@ -1424,6 +2177,21 @@ function render() {
 
   // 3. Render Cards
   if (filtered.length === 0) {
+    if (activeTab === "liked") {
+      const { archivedVotes } = getVoteSummaryStats();
+      const archivedMsg = archivedVotes > 0
+        ? ` Earlier liked kittens (${archivedVotes} past votes) have been adopted and rotated off the active shortlist.`
+        : "";
+      gridEl.innerHTML = `
+        <div class="empty-state">
+          <h3>No active kittens liked yet 🤍</h3>
+          <p>Tap the heart on any kitten you love, or ask friends to refresh and tap <strong>💌 Send My Picks</strong> to share their favorites.${archivedMsg}</p>
+          <button type="button" class="btn-reset" data-action="reset-filters">View All Active Kittens</button>
+        </div>
+      `;
+      return;
+    }
+
     gridEl.innerHTML = `
       <div class="empty-state">
         <h3>No kittens matching current filters 🐾</h3>
@@ -1461,9 +2229,22 @@ function render() {
       .join("");
 
     const voters = catVoters[cat.id] || [];
-    const votersHtml = voters.length > 0
-      ? `<div class="voters-tag" title="Voted by ${escapeHtml(voters.join(", "))}">👥 Liked by ${escapeHtml(voters.slice(0, 3).join(", "))}${voters.length > 3 ? ` +${voters.length - 3}` : ""}</div>`
-      : "";
+    let votersHtml = "";
+    if (voters.length > 0) {
+      const unnamedExtra = Math.max(0, likesCount - voters.length);
+      const visibleNames = escapeHtml(voters.slice(0, 3).join(", "));
+      const overflowNames = voters.length > 3 ? ` +${voters.length - 3}` : "";
+      const anonSuffix = unnamedExtra > 0
+        ? ` +${unnamedExtra} ${unnamedExtra === 1 ? "friend" : "friends"}`
+        : "";
+      votersHtml = `<div class="voters-tag" title="Voted by ${escapeHtml(voters.join(", "))}${anonSuffix}">👥 Liked by ${visibleNames}${overflowNames}${anonSuffix}</div>`;
+    } else if (likesCount > 0) {
+      const friendAnonCount = isLiked ? Math.max(0, likesCount - 1) : likesCount;
+      if (friendAnonCount > 0) {
+        const fWord = friendAnonCount === 1 ? "friend" : "friends";
+        votersHtml = `<div class="voters-tag">👥 Liked by ${friendAnonCount} ${fWord}${isLiked ? " &amp; you" : ""}</div>`;
+      }
+    }
 
     const ageLabel = cat.age_weeks
       ? `~${Math.round(Number(cat.age_weeks))} wks`

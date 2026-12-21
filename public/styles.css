@@ -253,6 +253,20 @@ body {
   color: var(--primary);
 }
 
+.stat-pill.stat-pill-live {
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.stat-pill.stat-pill-live:hover,
+.stat-pill.stat-pill-live:focus-visible {
+  border-color: var(--emerald);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.14);
+  outline: none;
+}
+
 .stat-pill.stat-pill-live strong {
   color: var(--emerald);
 }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261208-3">
+  <link rel="stylesheet" href="styles.css?v=20261221-1">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>">
 
   <!-- Firebase SDKs for Realtime Community Likes -->
@@ -58,7 +58,7 @@
           <span>Shelters Monitored</span>
           <strong id="shelters-monitored-count">15 Live</strong>
         </div>
-        <div class="stat-pill stat-pill-live" id="sync-status-pill">
+        <div class="stat-pill stat-pill-live" id="sync-status-pill" role="button" tabindex="0" aria-label="View kittens liked by friends" title="Click to view kittens liked by friends">
           <span>Live Votes</span>
           <strong id="community-votes-count">0</strong>
         </div>
@@ -132,7 +132,7 @@
         <button type="button" class="tab-btn" data-tab="unseen" role="tab" aria-selected="false">Unseen <span class="tab-count" id="unseen-tab-count">0</span></button>
         <button type="button" class="tab-btn" data-tab="white" role="tab" aria-selected="false">Bright White / Cream</button>
         <button type="button" class="tab-btn" data-tab="favorites" role="tab" aria-selected="false">My Favorites</button>
-        <button type="button" class="tab-btn" data-tab="liked" role="tab" aria-selected="false">Liked by Friends</button>
+        <button type="button" class="tab-btn" data-tab="liked" role="tab" aria-selected="false">Liked by Friends <span class="tab-count" id="liked-tab-count">0</span></button>
       </div>
 
       <div class="controls-footer">
@@ -170,6 +170,6 @@
   <!-- Toast Notification -->
   <div id="toast-notification" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="app.js?v=20261208-3"></script>
+  <script src="app.js?v=20261221-1"></script>
 </body>
 </html>

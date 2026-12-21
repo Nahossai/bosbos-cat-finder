@@ -58,7 +58,16 @@
       "Coz"
     ]
   },
-  "devices": {},
+  "devices": {
+    "lhau7q": {
+      "name": "",
+      "picks": [
+        "meow_14889",
+        "wildrose_elsie"
+      ],
+      "updatedAt": 1797869215000
+    }
+  },
   "likes": {
     "CLGR-A0962412": 1,
     "aarcs_a2000499211": 1,
@@ -72,8 +81,10 @@
     "meow_14734": 3,
     "meow_14735": 1,
     "meow_14736": 2,
+    "meow_14889": 1,
     "pmrf-70c2cf3a-728c-458f-b58e-d4a3e891049f": 2,
-    "pmrf-855b85d2-1ad0-400f-b3ef-2e95aa7256c8": 1
+    "pmrf-855b85d2-1ad0-400f-b3ef-2e95aa7256c8": 1,
+    "wildrose_elsie": 1
   },
   "voters": {
     "CLGR-A0962412": [
@@ -117,11 +128,11 @@
       "Basbousa 😂"
     ]
   },
-  "lastUpdated": 1796713252730,
+  "lastUpdated": 1797869215000,
   "compactWire": {
     "v": 2,
     "b": "l4098:2:Basbousa 😂,Nona",
-    "d": "",
-    "t": 1796713252
+    "d": "lhau7q||tqekrj|uei2t,t13ya",
+    "t": 1797869215
   }
 }

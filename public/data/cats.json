@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T07:06:20.177431",
-  "updated_at_calgary": "Dec 21, 2026, 01:06 AM CST",
-  "updated_at_central": "Dec 21, 2026, 01:06 AM CST",
+  "updated_at": "2026-12-21T20:58:25.574043",
+  "updated_at_calgary": "Dec 21, 2026, 02:58 PM CST",
+  "updated_at_central": "Dec 21, 2026, 02:58 PM CST",
   "timezone": "America/Edmonton",
   "total_candidates": 35,
   "target_criteria": {
@@ -38,12 +38,12 @@
       "color_category": "Bright White / Cream / Point",
       "cute_tags": [
         "snuggle",
-        "tiny",
         "purr",
-        "soft"
+        "soft",
+        "tiny"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -80,15 +80,15 @@
       "bosbos_score": 86,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "purring",
-        "sweet",
-        "cuddle",
-        "gentle",
+        "playful",
         "purr",
-        "playful"
+        "cuddle",
+        "little",
+        "purring",
+        "tiny"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -121,13 +121,13 @@
       "bosbos_score": 84,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "loving",
-        "cuddle",
         "affectionate",
+        "cuddle",
+        "loving",
         "sweet"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -159,14 +159,14 @@
       "bosbos_score": 75,
       "color_category": "Pastel / Calico / Light Mix",
       "cute_tags": [
-        "sweet",
-        "gentle",
+        "soft",
         "cozy",
         "little",
-        "soft"
+        "gentle",
+        "sweet"
       ],
       "first_seen": "2026-12-08T23:25:49.201943",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -197,12 +197,12 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
         "cute",
-        "adorable"
+        "adorable",
+        "little"
       ],
       "first_seen": "2026-12-19T16:51:18.471585",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -239,15 +239,15 @@
       "bosbos_score": 66,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "affectionate",
-        "cozy",
         "playful",
+        "cozy",
+        "affectionate",
         "little",
-        "adorable"
+        "adorable",
+        "sweet"
       ],
       "first_seen": "2026-12-16T20:56:44.696212",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -283,13 +283,13 @@
       "bosbos_score": 64,
       "color_category": "Standard",
       "cute_tags": [
+        "adorable",
         "loving",
-        "little",
         "tiny",
-        "adorable"
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -319,11 +319,11 @@
       "color_category": "Standard",
       "cute_tags": [
         "loving",
-        "little",
-        "soft"
+        "soft",
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -352,11 +352,11 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
-        "gentle"
+        "gentle",
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -387,15 +387,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "purring",
-        "sweet",
-        "gentle",
         "purr",
+        "purring",
         "little",
-        "adorable"
+        "adorable",
+        "gentle",
+        "sweet"
       ],
       "first_seen": "2026-11-15T20:51:21.054219",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -430,15 +430,15 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
+        "playful",
         "cute",
-        "sweet",
+        "little",
         "gentle",
         "friendly",
-        "playful",
-        "little"
+        "sweet"
       ],
       "first_seen": "2026-12-15T09:55:24.806621",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -471,14 +471,14 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
-        "cuddle",
-        "gentle",
         "purr",
+        "cuddle",
         "little",
-        "tiny"
+        "tiny",
+        "gentle"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -507,14 +507,14 @@
       "bosbos_score": 60,
       "color_category": "Standard",
       "cute_tags": [
+        "purr",
+        "cuddle",
         "baby",
         "purring",
-        "sweet",
-        "cuddle",
-        "purr"
+        "sweet"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -533,7 +533,7 @@
       "age_str": "14 weeks",
       "age_weeks": 14.0,
       "breed": "Domestic Short Hair",
-      "personality": "Available for Adoption",
+      "personality": "Pending Application",
       "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Nevada.png",
       "images": [
         "https://aarcs.ca/wp-content/uploads/2026/12/Nevada.png",
@@ -547,13 +547,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "cuddle",
         "purr",
-        "snuggles",
-        "snuggle"
+        "snuggle",
+        "cuddle",
+        "snuggles"
       ],
       "first_seen": "2026-12-19T16:51:18.471585",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -586,13 +586,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "loving",
-        "little",
         "purr",
-        "adorable"
+        "loving",
+        "adorable",
+        "little"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -621,13 +621,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "loving",
-        "little",
         "purr",
-        "adorable"
+        "loving",
+        "adorable",
+        "little"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -656,13 +656,13 @@
       "bosbos_score": 58,
       "color_category": "Standard",
       "cute_tags": [
-        "loving",
-        "little",
         "purr",
-        "adorable"
+        "loving",
+        "adorable",
+        "little"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -691,12 +691,12 @@
       "bosbos_score": 56,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
         "friendly",
-        "sweet"
+        "sweet",
+        "little"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -725,12 +725,12 @@
       "bosbos_score": 56,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
         "purr",
-        "purring"
+        "purring",
+        "little"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -763,15 +763,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "cuddle",
-        "purr",
         "playful",
+        "purr",
+        "cuddle",
+        "affectionate",
         "little",
-        "affectionate"
+        "sweet"
       ],
       "first_seen": "2026-12-16T05:49:10.459181",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -795,37 +795,37 @@
       "age_weeks": 17.0,
       "breed": "Domestic Short Hair",
       "personality": "Available for Adoption",
-      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles.png",
+      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-1-e1797876745439.png",
       "images": [
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles.png",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-1-e1797876745439.png",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-1.png",
         "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-2.jpg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-4.jpg",
         "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-5.jpg",
         "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-3.jpg",
         "https://aarcs.ca/wp-content/uploads/2026/12/Bubbles-1.jpg"
       ],
-      "bio": "Slightly timid Meet Your New Best Friend! \ud83d\udc3e This sweet little girl may be a bit timid at first, but once she feels comfortable, her loving personality shines! Bubbles absolutely loves being petted and will happily make biscuits to show you just how much she\u2019s enjoying the attention. \u2764\ufe0f She\u2019s a wonderful mix of sweet and independent, with a curious spirit and a playful, funny side that will keep you smiling. She enjoys exploring her surroundings, playing, and discovering new things, but she also has a cuddly side and loves soaking up affection once she feels safe and settled. With a little patience and a lot of love, this adorable girl will blossom into a wonderful companion. If you\u2019re looking for a kitten who\u2019s equal parts playful, curious, independent, and affectionate, she might just be your perfect match! Could you be the forever home she\u2019s been waiting for? \ud83c\udfe1\ud83d\udc95",
+      "bio": "Meet Your New Best Friend! \ud83d\udc3e This sweet little girl may be a bit timid at first, but once she feels comfortable, her loving personality shines! Bubbles absolutely loves being petted and will happily make biscuits to show you just how much she\u2019s enjoying the attention. She\u2019s a wonderful mix of sweet and independent, with a curious spirit and a playful, funny side that will keep you smiling. She enjoys exploring her surroundings, playing, and discovering new things, but she also has a cuddly side and loves soaking up affection once she feels safe and settled. With a little patience and a lot of love, this adorable girl will blossom into a wonderful companion. If you\u2019re looking for a kitten who\u2019s equal parts playful, curious, independent, and affectionate, she might just be your perfect match! Could you be the forever home she\u2019s been waiting for? \ud83c\udfe1\ud83d\udc95",
       "adoption_url": "https://aarcs.ca/animal/a2000510433/",
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "affectionate",
-        "loving",
         "playful",
+        "affectionate",
+        "cuddly",
         "little",
-        "cuddly"
+        "loving",
+        "adorable"
       ],
       "first_seen": "2026-12-17T17:50:41.085394",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
       "photos_count": 6,
       "local_images": [
-        "data/photos/b05cfb6261398a86.jpg",
+        "data/photos/45edf82246df0f8d.jpg",
+        "data/photos/b795ce399488d33e.jpg",
         "data/photos/0283f50615961cc6.jpg",
-        "data/photos/3d1f01fb906f90a1.jpg",
         "data/photos/0d0ba611e9ca1f42.jpg",
         "data/photos/4491f525ac5558da.jpg",
         "data/photos/6e99f1f9e15122b7.jpg"
@@ -858,14 +858,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "purring",
-        "sweet",
-        "purr",
         "playful",
-        "little"
+        "purr",
+        "purring",
+        "little",
+        "sweet"
       ],
       "first_seen": "2026-11-21T19:53:46.193790",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -904,15 +904,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "purring",
-        "sweet",
-        "sweetest",
+        "playful",
         "purr",
+        "sweetest",
         "cozy",
-        "playful"
+        "purring",
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -945,15 +945,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
+        "purr",
         "cuddle",
         "sweetest",
-        "purr",
-        "friendly",
-        "little"
+        "soft",
+        "little",
+        "friendly"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -983,14 +983,14 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "snuggle",
         "playful",
+        "affectionate",
         "little",
-        "affectionate"
+        "snuggle",
+        "sweet"
       ],
       "first_seen": "2026-12-08T02:43:28.638047",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1021,15 +1021,15 @@
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "sweet",
-        "affectionate",
+        "playful",
         "cuddle",
-        "snuggle",
-        "friendly",
-        "playful"
+        "soft",
+        "affectionate",
+        "little",
+        "tiny"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1051,46 +1051,42 @@
       "age_weeks": 18.0,
       "breed": "Domestic Short Hair",
       "personality": "Available for Adoption",
-      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-1.png",
+      "image_url": "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-9.jpeg",
       "images": [
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-1.png",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-9.jpeg",
         "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-2-2.jpeg",
         "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-5-1.jpeg",
         "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-8.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-2-1.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-3-1.jpeg",
         "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-7.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-9.jpeg",
-        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi-3-2.jpeg"
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.jpg",
+        "https://aarcs.ca/wp-content/uploads/2026/12/Bianchi.png"
       ],
-      "bio": "I am a sweet and playful kitten who loves toys and purring loudly while I snuggle with my humans Bianchi, or Bee for short, is 4 months old and has been living with our family of 4. She is extremely curious and full of fun energy. According to my youngest daughter her favorite toy is a simple string but she will play with a variety of toys. She loves to rub against our legs and cuddle/purr contently on our laps. She was a bit shy at first but it wasn\u2019t long before she was playing with the kids and taking cute naps on the windowsill. She eats very well and her fur is oh so soft to the touch. Bianchi is an extremely bright kitten that will fill your days up with joy. Please reach out to meet this cutie. Fun, curious and energetic kitten ready to be your furrrever friend",
+      "bio": "A busy little bee with plenty of love to share! At just four months old, Bianchi, or Bee for short, is a curious, energetic and playful little girl who has been thriving in her foster home with a family of four. She\u2019s always ready for a little adventure and loves exploring everything around her. A simple piece of string is her favourite toy, although she\u2019s happy to play with just about anything! Bee is equally enthusiastic about affection. She loves rubbing against your legs, curling up in your lap and treating you to the sweetest, loudest little purrs. And with her incredibly soft fur, it\u2019s hard to resist giving her a few extra cuddles! Although she was a little shy when she first arrived, it didn\u2019t take long for her to settle in, enjoy playing with the kids and discover her favourite napping spots along the windowsill. She\u2019s a good little eater and a bright, inquisitive kitten who brings so much joy to her foster family. Bianchi would love a home where she can continue exploring, playing and growing into the wonderful companion she\u2019s already showing herself to be. If you\u2019re looking for a fun-loving little sidekick who will happily end her adventures curled up in your lap, Bee might just be your girl!",
       "adoption_url": "https://aarcs.ca/animal/a2000511156/",
       "bosbos_score": 55,
       "color_category": "Standard",
       "cute_tags": [
-        "purring",
-        "cute",
-        "sweet",
-        "cuddle",
+        "playful",
         "purr",
-        "snuggle"
+        "cuddle",
+        "sweetest",
+        "soft",
+        "little"
       ],
       "first_seen": "2026-12-16T05:49:10.459181",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
-      "photos_count": 9,
+      "photos_count": 7,
       "local_images": [
-        "data/photos/d1b1b7bca2b05836.jpg",
+        "data/photos/0a21961b39b3a4ea.jpg",
         "data/photos/f5397e6c58c576a8.jpg",
         "data/photos/f810f204bc3aca9d.jpg",
         "data/photos/7c3f65aa8df55c28.jpg",
-        "data/photos/2efcf06fcee70006.jpg",
-        "data/photos/d60adac475d0f382.jpg",
         "data/photos/c80c892d47170730.jpg",
-        "data/photos/0a21961b39b3a4ea.jpg",
-        "data/photos/50095d23590c7355.jpg"
+        "data/photos/609cacde9518492b.jpg",
+        "data/photos/31930d6ebca27cff.jpg"
       ]
     },
     {
@@ -1117,7 +1113,7 @@
         "little"
       ],
       "first_seen": "2026-12-18T17:35:53.747960",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1150,13 +1146,13 @@
       "bosbos_score": 53,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
         "playful",
+        "sweet",
         "adorable",
-        "sweet"
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1193,18 +1189,18 @@
         "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-3.jpg",
         "https://aarcs.ca/wp-content/uploads/2026/12/Pumpkin-Spice-1.jpg"
       ],
-      "bio": "Some photos courtesy of Zheng Dou Photography Stomp, stomp, stomp, stomp, stomp! Hi, I\u2019m Pumpkin, short for Pumpkin Spice. You\u2019ll hear me prancing all around the house~ I am an energetic kitten. I loooooove play, chasing wand toys, batting around balls. You can always engage me in play. My foster parent loves to watch me dive for my favorite toy, tumble with it, and kick it. They say it\u2019s adorable and they never get bored of it. Now, after hearing that you might be worried that I\u2019m a hunter, but fret not. I am very gentle, keep my claws to myself and while I bite to enforce boundaries, it\u2019s never to hurt. I don\u2019t break skin, I don\u2019t hurt you while nipping. I am a regal cat. Touch is earned from me. It will feel as if the clouds have parted and allowed the sunlight to stream through when I let you pet me. (P.S. I enjoy pets several times a day, especially when you come home). There is more lenience with picking me up. I\u2019m pretty okay it. I will leave you within a few minutes. I like my freedom of movement. Lastly, if you want strong bones. I\u2019ve got you. I purr like you wouldn\u2019t believe. My purr is deep like a long haul truck motor. Inconvenienced? Purr. Playing? Purr. Getting pets? Purr. I\u2019m going to sleep? Purr. Oh! On that note, if I\u2019m sharing a bed with you, I stay with you until you are ready to get up. Unless I\u2019m sleeping or need alone time, you will always have a shadow by you. Watch your feet! xo Pumpkin __________________________ Hi. Pumpkin\u2019s foster parent here. Pumpkin is positive for Feline Leukemia Virus (FeLV+). This means that Pumpkin will have an altered lifespan and require more care throughout her life. She will need to be a solo indoor cat or paired with another cat who is FeLV+. But right now, she is a perfectly normal, playful kitten who will brighten your world.",
+      "bio": "Some photos courtesy of Zheng Dou Photography A little bit of spice, a whole lot of personality, and a purr you can hear from across the room! Stomp, stomp, stomp! Hi, I\u2019m Pumpkin, short for Pumpkin Spice! You\u2019ll almost certainly hear me prancing around the house before you see me. I\u2019m an energetic little lady who absolutely LOVES to play . Wand toys, little balls, anything I can chase or pounce on \u2013 count me in! My foster parent gets endless entertainment from watching me dive after my favourite toy, tumble around with it and give it a good bunny kick. Despite my enthusiastic approach to playtime, I\u2019m quite gentle and tend to keep my claws to myself. I may give you a little warning nip when I\u2019ve had enough attention, but that\u2019s just my way of communicating my boundaries. I\u2019m a rather regal girl who likes to decide when it\u2019s time for pets. Don\u2019t worry, though, those moments happen several times a day, especially when you come home! I\u2019m also quite comfortable being picked up for short periods, but I do enjoy my independence and prefer the freedom to come and go as I please. I\u2019m also an excellent bedtime companion . If I\u2019m sharing your bed, I\u2019m happy to stay curled up with you until you\u2019re ready to start your day. When I\u2019m not napping or enjoying a little alone time, you\u2019ll likely find me following you around the house like your very own furry shadow. Just be sure to watch where you\u2019re stepping! I may have a little independent streak, but I have a big personality and so much companionship to offer. Life with me is sure to be entertaining! Love, Pumpkin xo __________________________ A little note from my foster family: Pumpkin is positive for Feline Leukemia Virus (FeLV+). Pumpkin will need to live exclusively indoors, either as the only cat in the household or alongside another FeLV+ kitty. Her future family should be prepared to support her ongoing health and well-being through regular veterinary care. Right now, Pumpkin is a happy, energetic, playful kitten who is thoroughly enjoying life. She doesn\u2019t know she\u2019s any different from other kittens, and she deserves every opportunity to experience the love, comfort and happiness of a forever home. Our adoption team would be happy to share more information about FeLV+ and what adopting this wonderful little girl would look like. She truly has so much joy to bring to someone\u2019s life!",
       "adoption_url": "https://aarcs.ca/animal/a2000496029/",
       "bosbos_score": 53,
       "color_category": "Standard",
       "cute_tags": [
-        "gentle",
+        "playful",
         "purr",
-        "adorable",
-        "playful"
+        "gentle",
+        "little"
       ],
       "first_seen": "2026-12-18T17:35:53.747960",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1245,7 +1241,7 @@
         "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1274,11 +1270,11 @@
       "bosbos_score": 49,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
-        "sweet"
+        "sweet",
+        "little"
       ],
       "first_seen": "2026-12-04T21:17:49.083747",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1309,11 +1305,11 @@
       "bosbos_score": 49,
       "color_category": "Standard",
       "cute_tags": [
-        "snuggle",
-        "playful"
+        "playful",
+        "snuggle"
       ],
       "first_seen": "2026-12-10T02:46:52.100663",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1344,11 +1340,11 @@
       "bosbos_score": 44,
       "color_category": "Standard",
       "cute_tags": [
-        "little",
-        "sweet"
+        "sweet",
+        "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,
@@ -1380,7 +1376,7 @@
         "little"
       ],
       "first_seen": "2026-12-08T06:32:32.065084",
-      "last_seen": "2026-12-21T07:06:20.154867",
+      "last_seen": "2026-12-21T20:58:25.541579",
       "is_new_today": false,
       "status": "active",
       "likes_count": 0,

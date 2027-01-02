@@ -400,6 +400,12 @@ body {
   animation: slideDownFade 0.25s ease;
 }
 
+.retired-banner {
+  background: #f0fdf4;
+  border-color: rgba(5, 150, 105, 0.28);
+  border-left-color: var(--emerald);
+}
+
 @keyframes slideDownFade {
   from {
     opacity: 0;

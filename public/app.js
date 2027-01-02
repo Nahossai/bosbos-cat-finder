@@ -18,6 +18,7 @@ const MONITORED_SHELTERS = [
   "Bow Valley SPCA"
 ];
 
+const PROJECT_RETIRED = true;
 const CLOUD_SYNC_URL = "https://api.restful-api.dev/objects/ff808181a09d98f701a1e0ce608e33ed";
 const CLOUD_STORE_NAME = "bosbos_community_likes_store";
 const STATIC_LIKES_SNAPSHOT_URL = "data/community_likes.json";
@@ -915,6 +916,24 @@ async function syncFromCloud(options = {}) {
   const allowStaticFallback = Boolean(options.allowStaticFallback);
   const includeSnapshotBaseline = Boolean(options.includeSnapshotBaseline);
 
+  if (PROJECT_RETIRED) {
+    if (lastCloudSyncAt > 0) return false;
+    const prevSignature = JSON.stringify({ likes: globalLikes, voters: catVoters });
+    const snap = await loadStaticLikesSnapshot();
+    if (snap) {
+      voteState = mergeVoteStates(voteState, snap);
+    }
+    lastCloudSyncAt = Date.now();
+    lastCloudSyncFailed = false;
+    persistVoteState();
+    const nextSignature = JSON.stringify({ likes: globalLikes, voters: catVoters });
+    updateVotesCounter();
+    if (nextSignature !== prevSignature) {
+      render();
+    }
+    return false;
+  }
+
   cloudSyncInFlight = (async () => {
     const prevSignature = JSON.stringify({ likes: globalLikes, voters: catVoters });
     let loadedAnyRemote = false;
@@ -978,6 +997,7 @@ function buildCloudPutBody() {
 
 function pushToCloud() {
   updateVotesCounter();
+  if (PROJECT_RETIRED) return;
   if (cloudSyncTimeout) clearTimeout(cloudSyncTimeout);
   cloudSyncTimeout = setTimeout(async () => {
     cloudSyncTimeout = null;
@@ -1027,6 +1047,7 @@ function pushToCloud() {
 }
 
 function flushPendingCloudPush() {
+  if (PROJECT_RETIRED) return;
   if (!cloudSyncTimeout) return;
   clearTimeout(cloudSyncTimeout);
   cloudSyncTimeout = null;
@@ -1094,6 +1115,7 @@ function updateVotesCounter() {
 }
 
 function startCloudPolling() {
+  if (PROJECT_RETIRED) return;
   // Quota-safe: no aggressive 10s polling loop that burns restful-api.dev's 50/day cap.
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && Date.now() - lastCloudSyncAt >= VISIBILITY_SYNC_INTERVAL_MS) {
@@ -1104,6 +1126,7 @@ function startCloudPolling() {
 }
 
 function initFirebase() {
+  if (PROJECT_RETIRED) return;
   try {
     if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.projectId && window.firebase) {
       if (!firebase.apps.length) {
@@ -1256,7 +1279,9 @@ async function loadCats() {
     ]);
     const sheltersMonitoredEl = document.getElementById("shelters-monitored-count");
     if (sheltersMonitoredEl) {
-      sheltersMonitoredEl.textContent = `${monitoredSet.size} Live`;
+      sheltersMonitoredEl.textContent = PROJECT_RETIRED
+        ? `${monitoredSet.size} Archived`
+        : `${monitoredSet.size} Live`;
     }
 
     const updatedEl = document.getElementById("last-updated");

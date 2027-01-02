@@ -8,12 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261221-1">
+  <link rel="stylesheet" href="styles.css?v=20270102-1">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>">
 
-  <!-- Firebase SDKs for Realtime Community Likes -->
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <!-- Local Firebase config retained (external SDKs retired) -->
   <script src="firebase-config.js"></script>
 </head>
 <body>
@@ -29,7 +27,7 @@
           <a href="index.html" class="nav-link active" aria-current="page">Daily Shortlist</a>
           <a href="shelters.html" class="nav-link">Shelters &amp; Fees (15)</a>
         </div>
-        <span class="nav-schedule-badge" title="Automated shelter sync schedule">Daily 6:00 AM CT</span>
+        <span class="nav-schedule-badge" title="Search complete — automated daily scraping retired">Retired Archive 🐾</span>
       </div>
     </nav>
 
@@ -56,7 +54,7 @@
         </div>
         <div class="stat-pill">
           <span>Shelters Monitored</span>
-          <strong id="shelters-monitored-count">15 Live</strong>
+          <strong id="shelters-monitored-count">15 Archived</strong>
         </div>
         <div class="stat-pill stat-pill-live" id="sync-status-pill" role="button" tabindex="0" aria-label="View kittens liked by friends" title="Click to view kittens liked by friends">
           <span>Live Votes</span>
@@ -68,6 +66,17 @@
         </div>
       </div>
     </header>
+
+    <!-- Project Retired Archive Notice -->
+    <section class="friend-banner retired-banner" aria-label="Project retired notice">
+      <div class="friend-banner-content">
+        <span class="friend-banner-icon" aria-hidden="true">🎉</span>
+        <div>
+          <strong>Search Complete — Bosbos Found!</strong><br />
+          Automated daily shelter scraping and live cloud polling have been retired. This shortlist is preserved as a static archive.
+        </div>
+      </div>
+    </section>
 
     <!-- Social Action Bar -->
     <section class="actions-bar" aria-label="Friend voting and sharing">
@@ -153,7 +162,7 @@
     </main>
 
     <footer class="site-footer">
-      <span>Finding Bosbos • Automated daily check at 6:00 AM CT across 15 Calgary &amp; regional rescues.</span>
+      <span>Finding Bosbos • Retired static archive (Jan 2027) across 15 Calgary &amp; regional rescues.</span>
       <a href="shelters.html">Compare all 15 shelters, fees &amp; inclusions →</a>
     </footer>
   </div>
@@ -170,6 +179,6 @@
   <!-- Toast Notification -->
   <div id="toast-notification" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="app.js?v=20261221-1"></script>
+  <script src="app.js?v=20270102-1"></script>
 </body>
 </html>

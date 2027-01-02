@@ -1,5 +1,8 @@
 # 🐾 Bosbos Cat Finder
 
+> 🎉 **Status: Retired (January 2027) — Search Complete!**
+> Automated daily GitHub Actions scraping and external cloud polling have been disabled now that the search is over. All source code, tests, shelter guides, and the final kitten shortlist snapshot remain preserved as a static archive on [GitHub Pages](https://nahossai.github.io/bosbos-cat-finder/).
+
 > Automated daily scraper & interactive dashboard designed to find **Bosbos** — a female kitten ($\le 20\text{ weeks}$, the younger the better) with bright/white colors and cute features across **15 Calgary and surrounding Alberta adoption centers and rescues**.
 
 ---
